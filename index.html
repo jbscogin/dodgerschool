@@ -793,7 +793,17 @@ const score=()=>S.ans.filter(Boolean).length;
 const mini=html=>html.replace('class="scene ','class="scene mini ');
 function go(v){S.view=v;render();window.scrollTo(0,0)}
 const cta=(btns,extra='',cls='')=>`<div class="dock cta"><div class="next ${cls}">${btns}</div>${extra}</div>`;
-function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
+const BACK={
+  down:{rk:'Back to Tumbleweed Junction. Same dusty field, same pitching machine, still no shade, and the Jackrabbits kept your locker. Get 4 of 5 to earn your way back up.',
+    a:'Back in Fog City, and the Giants fans remember you. They have a fresh batch of questions about the times the Giants beat L.A. Get 4 of 5 to escape to Double-A again.',
+    aa:'Back with the Rancho Revenge. Good news: it is still nothing but Dodgers wins over the Giants. Get 4 of 5 to climb back to Triple-A.',
+    aaa:'Optioned back to Burbank, and the paparazzi caught the whole thing. Know your gossip: 4 of 5 earns you another call-up.'},
+  up:{a:'Promoted back to Fog City. The locals have new questions about the Giants beating L.A. Get 4 of 5 to escape to Double-A.',
+    aa:'Back up with the Rancho Revenge. More Dodgers wins over the Giants, so enjoy it. Get 4 of 5 to move up to Triple-A.',
+    aaa:'Back in Burbank and one phone call from the show again. Know your gossip: 4 of 5 earns the call-up.',
+    mlb:'Your second shot at the big leagues. The crowd remembers you. Get 9 of 12 to stick this time and graduate from Dodger School.'}};
+function introFor(lv,up){const seen=store.get('ds-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
+function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
 function render(){clearTimeout(draftT);document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',S.view==='draft'||S.view==='signin');document.body.classList.toggle('batting',S.view==='minors');({signin,draft,home,quiz,result,flight,minors}[S.view]||home)()}
 
 /* ---------- DRAFT DAY CELEBRATION ---------- */
@@ -962,7 +972,7 @@ function flight(){
   const f=S.flight,T2=LV[f.to];
   hdr.textContent=`Flight to ${T2.city}`;
   app.innerHTML=`<div class="fly">`+sFly(f.up)+`<div class="wrap docked"><h2>${f.up?(f.to==='mlb'?'Wheels up. Next stop, the big leagues.':`Wheels up. Next stop, ${esc(T2.city)}.`):`Now landing in ${esc(T2.city)}.`}</h2>
-    <p class="lede">${esc(T2.intro)}</p>
+    <p class="lede">${esc(introFor(f.to,f.up))}</p>
     ${cta(`<button class="btn pulse" id="st">${f.to==='mlb'?'Start the final exam':`Start the ${T2.name} exam`}</button>`)}</div></div>`;
   document.getElementById('st').onclick=()=>{sfx.charge();startQuiz(f.to)};
   sfx.whoosh();
