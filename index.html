@@ -204,7 +204,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .draft.still{cursor:default}
 .signin{display:grid;justify-items:center;gap:10px;width:min(520px,100%)}
 .sh{margin:6px 0 0!important;font-size:clamp(26px,7vw,40px)!important}
-.sinfo{color:#d5e5f7;font-size:16px;max-width:40ch}
+.sinfo{color:#d5e5f7;font-size:16px;line-height:1.45;max-width:46ch}
 .draft.still .sun{animation:none}
 .signin input{width:100%;font:700 22px/1.2 Archivo,sans-serif;text-align:center;padding:14px 16px;border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);background:var(--paper);color:var(--ink);margin-top:6px}
 .signin input:focus{outline:4px solid var(--gold);outline-offset:2px}
@@ -758,7 +758,7 @@ function signin(){
     <form class="dstack signin" id="sf" autocomplete="on">
       <p class="d1">Class of ${new Date().getFullYear()} · Draft eligible</p>
       <h1 class="sh">Enter your name into the draft.</h1>
-      <p class="sinfo">You’re a high school kid with a decent arm and very big dreams. Scouts have been at your games all spring. Put your name in and see who calls it.</p>
+      <p class="sinfo">You are a once-in-a-generation athlete with a projectable frame, explosive bat speed and all five tools, the kind of prospect scouts say could play in the big leagues for fifteen years. Your raw talent is so obvious that the only question is how high you’ll go in the draft.</p>
       <input type="text" id="sn" maxlength="28" autocomplete="name" placeholder="First and last name" aria-label="Your name" value="${esc(S.name||'')}">
       <p class="note" id="se" aria-live="polite"></p>
       <button class="btn pulse" type="submit">Enter draft</button>
