@@ -211,6 +211,9 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .signin .note{min-height:1.2em;margin:0;color:var(--gold)}
 .d4{overflow-wrap:anywhere}
 .linkish{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
+.reset{text-align:center;margin:56px 0 8px;font-size:12px;opacity:.5}
+.reset .linkish{color:#9fb3c8}
+.wbrow{justify-content:center;margin-top:8px}
 .howto{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}
 .howto li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
 .howto b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 20px/1 Bungee,sans-serif}
@@ -804,7 +807,20 @@ const BACK={
     mlb:'Your second shot at the big leagues. The crowd remembers you. Get 9 of 12 to stick this time and graduate from Dodger School.'}};
 function introFor(lv,up){const seen=store.get('ds-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
 function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-function render(){clearTimeout(draftT);document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',S.view==='draft'||S.view==='signin');document.body.classList.toggle('batting',S.view==='minors');({signin,draft,home,quiz,result,flight,minors}[S.view]||home)()}
+function render(){clearTimeout(draftT);document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');({signin,draft,welcome,home,quiz,result,flight,minors}[S.view]||home)();saveState()}
+function saveState(){if(['signin','draft','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
+function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  S={view:all?'signin':'draft',lv:'rk',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,minors:null,trips:0,flight:null}}
+function where(sv){const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} in ${L.name}.`;if(sv.view==='flight'&&sv.flight)return `You were boarding a flight to ${LV[sv.flight.to].name}.`;if(sv.view==='home')return `You were about to report to ${L.name==='The Majors'?'the Majors':L.name}.`;return `You were in ${L.name==='The Majors'?'the Majors':L.name}.`}
+function welcome(){
+  hdr.textContent='Welcome back';const sv=S.saved;
+  app.innerHTML=`<div class="draft still"><div class="sun"></div><div class="bulbs"></div>
+    <div class="dstack signin wb"><h1 class="sh">Welcome back, ${esc((S.name||'rookie').split(' ')[0])}.</h1>
+      <p class="sinfo">${esc(where(sv))}${sv.trips?` Flights to the minors so far: ${sv.trips}.`:''} Pick up where you left off, or start the climb over from Rookie Ball?</p>
+      <div class="row wbrow"><button class="btn pulse" id="wc">Continue</button><button class="btn ghost" id="ws">Start over</button></div></div></div>`;
+  document.getElementById('wc').onclick=()=>{sfx.charge();S={...sv,busy:false,enter:true};render()};
+  document.getElementById('ws').onclick=()=>{sfx.click();resetProgress(false);render()};
+}
 
 /* ---------- DRAFT DAY CELEBRATION ---------- */
 let draftT=0;
@@ -875,6 +891,7 @@ function home(){
   document.getElementById('go').onclick=()=>{sfx.charge();startQuiz('rk')};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.charge();startQuiz(cont)};
   const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
+  const rs=document.getElementById('rst');if(rs)rs.onclick=()=>{if(rs.dataset.arm){resetProgress(true);render();return}rs.dataset.arm=1;rs.textContent='Tap again to erase your name, levels and progress';setTimeout(()=>{if(document.body.contains(rs)){delete rs.dataset.arm;rs.textContent='Clear my progress'}},5000)};
 }
 
 const FB={
@@ -907,6 +924,7 @@ function quiz(){
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
   const lk=document.getElementById('lock');if(lk)lk.onclick=()=>{S.fxAt=center(lk);lock()};
   const nx=document.getElementById('nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+  saveState();
 }
 function choose(i,el){
   if(S.locked)return;const q=S.quiz[S.i];
@@ -935,7 +953,7 @@ function result(){
     hdr.textContent='Backfields';
     app.innerHTML=`<div class="res fly">`+sA()+`<div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">BACK-<br>FIELDS</div></div><h2>Report to the backfields.</h2>
       <p class="lede">You needed ${L.need}. There is no lower league, so the Jackrabbits’ manager wants you in batting practice. Win it and you can retake Rookie Ball.</p>
-      ${recap}${cta('<button class="btn pulse" id="bp">Grab a bat</button>')}</div></div>`;
+      ${recap}${cta('<button class="btn pulse" id="bp">Grab a bat</button>')}</div></div><p class="reset"><button class="linkish" id="rst">Clear my progress</button></p>`;
     document.getElementById('bp').onclick=()=>{sfx.click();S.minors={n:0,hits:0,log:[]};go('minors')};afterScore(false);return;
   }
   const to=DOWN[S.lv],T2=LV[to];
@@ -1099,7 +1117,7 @@ document.addEventListener('keydown',e=>{
 document.getElementById('home').onclick=()=>{cancelAnimationFrame(raf);go(S.name?'home':'signin')};
 
 window.claude?.hot?.snapshot?.(()=>({S:{...S,view:S.view==='minors'?'result':S.view}}));
-const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}render()};
+const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('ds-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','draft','welcome'].includes(sv.view)){S.saved=sv;S.view='welcome'}}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
