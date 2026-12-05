@@ -202,7 +202,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .d0{font:600 clamp(15px,4vw,18px)/1.35 Archivo,sans-serif;color:#9fb3c8;font-style:italic;margin-top:12px!important;animation:rise .6s .7s backwards}
 .draft.still{cursor:default}
-.signin{display:grid;justify-items:center;gap:10px;width:min(520px,100%)}
+.signin{display:grid;justify-items:center;gap:10px;width:min(480px,100%);padding:0 clamp(26px,7vw,40px)}
 .sh{margin:6px 0 0!important;font-size:clamp(26px,7vw,40px)!important}
 .sinfo{color:#d5e5f7;font-size:16px;line-height:1.45;max-width:46ch}
 .draft.still .sun{animation:none}
@@ -763,9 +763,8 @@ function signin(){
   hdr.textContent='Draft day';
   app.innerHTML=`<div class="draft still"><div class="sun"></div><div class="bulbs"></div>
     <form class="dstack signin" id="sf" autocomplete="on">
-      <p class="d1">Class of ${new Date().getFullYear()} · Draft eligible</p>
       <h1 class="sh">Enter your name into the draft.</h1>
-      <p class="sinfo">You are a once-in-a-generation athlete with a projectable frame, explosive bat speed and all five tools, the kind of prospect scouts say could play in the big leagues for fifteen years. Your raw talent is so obvious that the only question is how high you’ll go in the draft.</p>
+      <p class="sinfo">You’re a once-in-a-generation athlete with a projectable frame, explosive bat speed and all five tools. Scouts say you could play fifteen years in the big leagues. The only question is how high you’ll go in the draft.</p>
       <input type="text" id="sn" maxlength="28" autocomplete="name" placeholder="First and last name" aria-label="Your name" value="${esc(S.name||'')}">
       <p class="note" id="se" aria-live="polite"></p>
       <button class="btn pulse" type="submit">Enter draft</button>
