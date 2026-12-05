@@ -753,7 +753,7 @@ function sFly(up,cls){
   <g class="plane"><g transform="rotate(${up?-6:6} 600 200)"><g><animateTransform class="mo" attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/>
    <path d="M392 193L-320 186V200ZM400 211L-320 216V226Z" fill="#fff" opacity=".5"/>
    <path d="M610 190L566 142H590L676 190Z" fill="#9daabb" ${O}/><path d="M408 190L384 164H402L436 190Z" fill="#9daabb" ${O}/>
-   <path d="M400 196 L362 120 H396 L452 178Z" fill="#005A9C" ${O}/><path d="M371 138H410" stroke="#E03A3E" stroke-width="4"/><text x="398" y="166" font-family="Yellowtail, cursive" font-size="28" fill="#fff">DS</text>
+   <clipPath id="tailclip"><path d="M400 196 L362 120 H396 L452 178Z"/></clipPath><path d="M400 196 L362 120 H396 L452 178Z" fill="#005A9C"/><g clip-path="url(#tailclip)"><path d="M366 131H420" stroke="#E03A3E" stroke-width="4"/><g transform="translate(381 139) scale(1.25)">${HFLAGS[2].e}</g></g><path d="M400 196 L362 120 H396 L452 178Z" fill="none" ${O}/>
    <path d="M380 200 Q380 178 420 176 H760 Q824 178 846 198 Q824 218 760 220 H420 Q380 220 380 200Z" fill="#fff" ${O}/>
    <path d="M383 205 H842 Q822 218 760 219 H420 Q386 219 383 205Z" fill="#dce4ec"/>
    <rect x="420" y="203" width="402" height="5" fill="#E03A3E"/><rect x="420" y="209.5" width="396" height="2.4" fill="#005A9C"/>
