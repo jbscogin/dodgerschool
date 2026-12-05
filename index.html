@@ -52,7 +52,10 @@ p{margin:0 0 14px}
 .btn:active:not(:disabled){transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
 .btn.alt{background:var(--blue)}
 .btn.ghost{background:var(--paper);color:var(--ink);text-shadow:none}
-.btn.share{background:var(--gold);color:var(--ink);text-shadow:none;border-style:dashed;border-radius:14px}
+.btn.share{background:var(--paper);color:var(--blue);text-shadow:none;padding-left:9px;padding-right:22px;box-shadow:5px 5px 0 var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--blue)}
+.btn.share:hover:not(:disabled){box-shadow:7px 7px 0 var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--blue)}
+.btn.share:active:not(:disabled){box-shadow:0 0 0 var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--blue)}
+.btn.share .bi{width:34px;height:34px;padding:7px;box-sizing:border-box;background:var(--blue);color:#fff;border-radius:50%;margin-right:.5em}
 .btn .bi{width:1.15em;height:1.15em;margin-right:.45em;flex:none;vertical-align:-.2em}
 .btn:has(.bi){display:inline-flex;align-items:center;justify-content:center}
 .btn:disabled{opacity:.55;cursor:default}
@@ -103,6 +106,7 @@ p{margin:0 0 14px}
 input[type=text]{font:600 17px Archivo,sans-serif;min-height:52px;padding:0 14px;border-radius:8px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);width:min(100%,420px)}
 .cert{width:100%;height:auto;display:block;border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);margin:18px 0 22px;background:#fff}
 .note{font-size:15px;color:var(--soft);margin-top:10px}
+#msg:empty{display:none}
 details{margin-top:26px}
 summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .recap{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
@@ -1174,8 +1178,8 @@ function passed(L,s,N,recap){
   const top=S.lv==='mlb',to=UP[S.lv];
   hdr.textContent=top?'Graduated':`${L.name} passed`;
   const head=top?'You climbed all the way. Congratulations, you graduated from Dodger School.':S.lv==='aa'?'Payback complete. Go tell a Giants fan.':S.lv==='a'?'You survived Rivalry Week. A Giants fan somewhere is smiling.':`You passed ${L.name}!`;
-  const after=top?`<p class="note">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div><div class="row subrow"><button class="btn ghost" id="again">Climb again from Rookie Ball</button></div>`
-    :`<div class="row acts"><button class="btn share" id="share"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Share it</button><button class="btn alt" id="save">Download certificate</button></div><p class="note" id="msg">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div>
+  const after=top?`<div id="shr"></div><div class="row subrow"><button class="btn ghost" id="again">Climb again from Rookie Ball</button></div>`
+    :`<div class="row acts"><button class="btn share" id="share"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Share it</button><button class="btn alt" id="save">Download certificate</button></div><p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>
       <h3 class="promo">${to==='mlb'?'Called up to the Majors!':`Promoted to ${LV[to].name}!`}</h3>
       <p class="lede">The ${esc(L.team)} are sad to see you go. Your flight to ${esc(LV[to].city)} is boarding.</p>
       ${boarding(S.lv,to,true)}`;
@@ -1185,7 +1189,7 @@ function passed(L,s,N,recap){
     <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}${bar}</div></div>`;
   const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'Rookie',s,N);prepFile(cv)};
   document.fonts.ready.then(draw);Promise.all(["78px 'Herr Von Muellerhoff'",'44px Bungee','160px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
-  if(phoneShare()){const sv=document.getElementById('save');if(sv)sv.remove();const m=document.getElementById('msg');if(m&&!top)m.textContent='Share it to your socials or by text. To keep a copy, tap Save Image in the share menu.'}
+  if(phoneShare()){const sv=document.getElementById('save');if(sv)sv.remove()}
   else document.getElementById('save').onclick=()=>save(L);
   document.getElementById('share').onclick=()=>share(L,s,N);
   const ag=document.getElementById('again');if(ag)ag.onclick=()=>{sfx.charge();S.trips=0;startQuiz('rk')};
