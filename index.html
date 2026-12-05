@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dodger School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Bungee&family=Alex+Brush&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a gag gift that plays like a 1970s TV game show staged inside a ballpark, loud and a little smug
+   IDEA the show's set: marquee bulbs, contestant podium buttons, an LED scoreboard, a lit question board, judges' cards
+   PICTURE an illustrated ballpark per league as the stage backdrop, plus a plane and boarding pass between levels
+   COLOUR stage navy #0a2149 with faint sunburst, Dodger blue board #005A9C, marquee gold #ffd24a, buzzer red #E03A3E, ink #0d1f33, paper #fffaf0
+   TYPE Bungee for show lettering and numbers, Archivo for reading, Yellowtail for the school name
+   LAYOUT marquee header, scene band, centred stage column: scoreboard, lit question board, podium answers; stacks on phones */
+:root{color-scheme:dark;--stage:#0a2149;--ink:#0d1f33;--paper:#fffaf0;--blue:#005A9C;--red:#E03A3E;--gold:#ffd24a;--good:#2fae5f;--txt:#f4f7fb;--soft:#c3d1e6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--txt);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;background:var(--stage) repeating-conic-gradient(from 0deg at 50% 0%,#0c2656 0deg 7deg,#0a2149 7deg 14deg) fixed}
+header{position:relative;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) 22px;border-bottom:4px solid var(--ink)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:10px;background:radial-gradient(circle,#fff6c2 0 3px,#c99a1e 3.5px 4px,transparent 4.5px) 0 50%/22px 10px repeat-x;animation:chase .9s steps(2) infinite}
+.logo{font:400 38px/1 Yellowtail,cursive;color:#fff;text-shadow:3px 3px 0 var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.hd-r-wrap{display:flex;align-items:center;gap:12px}
+.hd-r{font:400 14px/1.2 Bungee,sans-serif;color:var(--gold);text-align:right;text-shadow:2px 2px 0 var(--ink)}
+.mute{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--gold);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.mute:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.mute:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.mute svg{width:22px;height:22px}
+main{flex:1}
+.scene{display:block;width:100%;height:clamp(220px,42vh,400px);border-bottom:4px solid var(--ink)}
+.scene.mini{height:clamp(110px,17vh,160px)}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(22px,4vw,40px) max(4vw,16px) 56px}
+h1{font:400 clamp(30px,4.8vw,50px)/1.1 Bungee,sans-serif;color:#fff;margin:0 0 14px;text-shadow:4px 4px 0 var(--ink);text-wrap:balance}
+h2{font:400 clamp(24px,3.6vw,36px)/1.12 Bungee,sans-serif;color:#fff;margin:0 0 10px;text-shadow:3px 3px 0 var(--ink);text-wrap:balance}
+h3{font:400 22px/1.15 Bungee,sans-serif;color:var(--gold);margin:30px 0 6px;text-shadow:2px 2px 0 var(--ink)}
+p{margin:0 0 14px}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+.home{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:start}
+.rules{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);padding:10px 20px;margin:0;list-style:none}
+.rules li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:3px dotted #d9cfb8}
+.rules li:last-child{border:0}
+.rules b{font:400 26px/1 Bungee,sans-serif;color:var(--red);text-align:center}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 0}
+.rung{border:4px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);padding:12px;color:#fff;transition:transform .12s}
+.rung:hover{transform:translate(-2px,-3px) rotate(-1deg)}
+.rung b{display:block;font:400 15px/1.15 Bungee,sans-serif;margin-bottom:4px}
+.rung span{font-size:14px;line-height:1.35;display:block}
+.r4{background:#4a90cf}.r3{background:#3a80c2}.r5{background:#2a70b4}.r2{background:#1765a8}.r1{background:#005A9C}.rung b,.rung span{text-shadow:1px 1px 0 #0d1f3399}
+.btn{font:400 17px/1 Bungee,sans-serif;min-height:56px;padding:0 28px;border-radius:999px;border:4px solid var(--ink);background:var(--red);color:#fff;cursor:pointer;box-shadow:5px 5px 0 var(--ink);text-shadow:2px 2px 0 #0006;transition:transform .08s,box-shadow .08s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.btn.alt{background:var(--blue)}
+.btn.ghost{background:var(--paper);color:var(--ink);text-shadow:none}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,.logo:focus-visible,.mute:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.pulse{animation:pulse 1.4s infinite}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#121212;border:4px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;margin-bottom:16px}
+.board div{padding:8px 6px;text-align:center;border-right:2px solid #2c2c2c}
+.board div:last-child{border:0}
+.board small{display:block;font:600 12px/1.2 Archivo,sans-serif;color:#9da7b3}
+.board b{font:400 26px/1.15 Bungee,sans-serif;color:#ffb02e;text-shadow:0 0 10px #ffb02e99;font-variant-numeric:tabular-nums}
+.board .lvl{color:var(--gold)}
+.board .bump b{display:inline-block;animation:bump .55s}
+.board .heat1{background:#5a2414}
+.board .heat2{background:#a8361c}
+.board .heat3{background:#d9261c;animation:glow .7s infinite alternate}
+.board .heat2 b,.board .heat3 b{color:#fff6c2}
+.bar{height:14px;background:#121212;border:3px solid var(--ink);border-radius:99px;margin:0 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--gold) 0 10px,#f0b400 10px 20px);transition:width .35s}
+.card{position:relative;background:var(--blue);color:#fff;border:4px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);padding:clamp(26px,4vw,38px)}
+.card::before{content:"";position:absolute;inset:8px;border:4px dotted var(--gold);border-radius:6px;pointer-events:none;animation:twinkle 1.1s steps(2) infinite}
+.tag{display:inline-block;font:400 13px/1 Bungee,sans-serif;padding:7px 10px;border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);color:#fff;margin-bottom:14px;transform:rotate(-2deg)}
+.tag.e{background:var(--good)}.tag.m{background:var(--gold);color:var(--ink)}.tag.h{background:var(--red)}
+.hint{font-size:15px;color:#d5e5f7;margin-left:10px}
+.q{position:relative;font:800 clamp(21px,2.7vw,27px)/1.28 Archivo,sans-serif;margin:0 0 22px;text-wrap:pretty}
+.opts{position:relative;display:grid;gap:14px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;min-height:60px;padding:10px 16px;border-radius:10px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);font:600 18px/1.3 Archivo,sans-serif;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .15s}
+.opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.opt:active:not(:disabled){transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:400 15px/1 Bungee,sans-serif;background:#e7dec8;border:3px solid var(--ink);color:var(--ink);transition:background .15s,box-shadow .15s}
+.opt:hover:not(:disabled) .k{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.opt.sel{background:#fff1bf}
+.opt.sel .k{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.opt.ok{background:#d6f5e0;animation:okpop .45s}
+.opt.ok .k{background:var(--good);color:#fff;box-shadow:0 0 14px var(--good)}
+.opt.no{background:#ffdede;animation:shake .4s}
+.opt.no .k{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{position:relative;margin-top:22px;padding:14px 18px;border-radius:8px;border:4px solid var(--ink);border-left:14px solid var(--good);background:var(--paper);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.fb.bad{border-left-color:var(--red)}
+.fb strong{font:400 17px/1.25 Bungee,sans-serif;display:block;margin-bottom:6px}
+.next{position:relative;margin-top:20px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.big{font:400 clamp(60px,12vw,110px)/1 Bungee,sans-serif;color:var(--red);text-shadow:6px 6px 0 var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.big.win{color:var(--gold)}
+.field{display:grid;gap:8px;margin:16px 0}
+.field label{font-weight:700}
+input[type=text]{font:600 17px Archivo,sans-serif;min-height:52px;padding:0 14px;border-radius:8px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);width:min(100%,420px)}
+.cert{width:100%;height:auto;display:block;border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);margin:18px 0 22px;background:#fff}
+.note{font-size:15px;color:var(--soft);margin-top:10px}
+details{margin-top:26px}
+summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.recap{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.recap li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
+.recap span{font-weight:800}
+.recap .y{color:#6fe39a}.recap .n{color:#ff8a8a}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:#fff;color:#0d1f33;border:4px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);margin:20px 0 26px;max-width:680px}
+.pmain{padding:0 0 16px}
+.ptop{background:var(--blue);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:3px solid var(--ink)}
+.ptop b{font:400 28px/1 Yellowtail,cursive}
+.ptop span{font:400 13px/1 Bungee,sans-serif}
+.route{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:14px 18px 6px}
+.route div{font:400 clamp(36px,7vw,52px)/1 Bungee,sans-serif}
+.route small{display:block;font:500 13px/1.3 Archivo,sans-serif;color:#4b5d72;margin-top:4px}
+.route .to{text-align:right}
+.route svg{width:46px;height:30px}
+.pinfo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 18px 0}
+.pinfo small{display:block;font:600 12px/1.2 Archivo,sans-serif;color:#4b5d72}
+.pinfo b{font:700 16px/1.2 Archivo,sans-serif;overflow-wrap:anywhere}
+.pstub{border-left:3px dashed #9fb3c8;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:#f2f7fc}
+.pstub b{font:400 32px/1 Bungee,sans-serif;color:var(--red)}
+.pstub small{font:600 12px/1.2 Archivo,sans-serif;color:#4b5d72}
+.code{height:62px;background:repeating-linear-gradient(90deg,#0d1f33 0 2px,transparent 2px 4px,#0d1f33 4px 7px,transparent 7px 9px,#0d1f33 9px 10px,transparent 10px 13px)}
+.lane{position:relative;height:170px;border:4px solid var(--ink);border-radius:12px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:linear-gradient(#e9b77a,#d99c5c);margin:16px 0 22px}
+.lane .dirt{position:absolute;left:0;right:0;bottom:0;height:56px;background:#b9804c}
+.lane .zone{position:absolute;left:10%;width:13%;top:18px;bottom:18px;border:3px dashed #ffffffdd;border-radius:10px;background:#ffffff22}
+.lane .bat{position:absolute;left:3%;bottom:40px;width:12px;height:92px;background:#8a5a32;border-radius:6px;transform-origin:50% 100%;transform:rotate(-35deg);transition:transform .12s}
+.lane .bat.sw{transform:rotate(70deg)}
+.lane .mound{position:absolute;right:6%;bottom:44px;width:70px;height:22px;border-radius:50%;background:#a86c3c}
+.lane .ball{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#fff;box-shadow:inset -4px -3px 0 #d8d8d8;border:2px solid #e04848;left:90%}
+.lane .call{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(24px,5vw,40px)/1.05 Bungee,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink);pointer-events:none;text-align:center;padding:0 12px}
+.dots{display:flex;gap:8px;margin:6px 0 14px}
+.dots i{width:24px;height:24px;border-radius:50%;border:3px solid var(--ink);background:#ffffff22}
+.dots i.h{background:var(--good)}
+.dots i.m{background:var(--red)}
+.swing{width:100%;min-height:68px;font-size:26px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.pop{position:fixed;left:50%;top:40%;z-index:61;pointer-events:none;font:400 clamp(40px,10vw,92px)/1 Bungee,sans-serif;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);white-space:nowrap;transform:translate(-50%,-50%)}
+.pop.bad{color:var(--red)}
+.pop.hot{color:var(--gold)}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:59}
+.flyball{position:fixed;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;border:2px solid #e04848;box-shadow:inset -4px -3px 0 #d8d8d8,0 4px 10px #0004;z-index:61;pointer-events:none}
+.card.enter{animation:slidein .45s cubic-bezier(.2,.8,.3,1.15)}
+.enter .q{animation:rise .45s .05s backwards}
+.enter .opt{animation:rise .4s backwards}
+.enter .opt:nth-child(1){animation-delay:.1s}.enter .opt:nth-child(2){animation-delay:.16s}.enter .opt:nth-child(3){animation-delay:.22s}.enter .opt:nth-child(4){animation-delay:.28s}
+.card.out{animation:slideout .22s forwards}
+.card.hit{outline:6px solid var(--good);outline-offset:4px}
+.card.miss{animation:shake .45s;outline:6px solid var(--red);outline-offset:4px}
+.px{transition:transform .3s ease-out}
+.cert-wrap{position:relative}
+.cert.drop{animation:drop .8s cubic-bezier(.2,.9,.3,1.15)}
+.stamp{position:absolute;left:3%;top:5%;width:clamp(74px,15%,140px);aspect-ratio:1;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font:400 clamp(12px,2.2vw,20px)/1.05 Bungee,sans-serif;transform:rotate(-14deg);background:#ffffffe0;animation:stamp .35s 1s backwards cubic-bezier(.3,1.6,.5,1)}
+.stamp.big{position:relative;left:auto;top:auto;display:inline-grid;width:132px;margin:4px 0 14px;font-size:20px}
+.pass{animation:rise .6s .4s backwards}
+.plane{animation:takeoff 1.8s cubic-bezier(.2,.8,.3,1)}
+.drift{animation:drift 34s linear infinite alternate}
+.lane.shake{animation:shake .4s}
+@keyframes chase{to{background-position:11px 50%}}
+@keyframes twinkle{50%{opacity:.4}}
+@keyframes pulse{0%{box-shadow:5px 5px 0 var(--ink),0 0 0 0 #ffd24acc}70%{box-shadow:5px 5px 0 var(--ink),0 0 0 16px #ffd24a00}100%{box-shadow:5px 5px 0 var(--ink),0 0 0 0 #ffd24a00}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes slidein{from{opacity:0;transform:translateX(70px) rotate(1.5deg)}}
+@keyframes slideout{to{opacity:0;transform:translateX(-70px) rotate(-1.5deg)}}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes okpop{40%{transform:scale(1.04)}}
+@keyframes bump{40%{transform:scale(1.45)}}
+@keyframes glow{to{filter:brightness(1.3)}}
+@keyframes drop{from{opacity:0;transform:translateY(-90px) rotate(-5deg) scale(.92)}}
+@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(3.2)}}
+@keyframes takeoff{from{transform:translate(-950px,160px)}}
+@keyframes drift{to{transform:translateX(-180px)}}
+.fl{transform-box:fill-box;transform-origin:0 50%;animation:wave 1.7s ease-in-out infinite alternate}
+.tw{animation:glim 2.6s ease-in-out infinite}
+.fz{animation:flashz 3.4s steps(1) infinite}
+.fw{transform-box:fill-box;transform-origin:center;animation:fwk 3s ease-out infinite}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+@keyframes wave{from{transform:skewY(-9deg)}to{transform:skewY(9deg) scaleX(.88)}}
+@keyframes glim{50%{opacity:.45}}
+@keyframes flashz{0%{opacity:1}9%,100%{opacity:0}}
+@keyframes fwk{0%{transform:scale(.15);opacity:0}15%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
+@media(max-width:820px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.home{grid-template-columns:minmax(0,1fr)}.board b{font-size:20px}.board small{font-size:11px}.opts.tf{grid-template-columns:1fr}.pass{grid-template-columns:minmax(0,1fr)}.pstub{border-left:0;border-top:3px dashed #9fb3c8;flex-direction:row;align-items:center;gap:12px}.code{flex:1;height:40px}.pinfo{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{font-size:30px}.hd-r{font-size:12px}}
+@media(max-width:480px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder .r1{grid-column:1/-1}.board div{padding:6px 2px}}
+.draft{position:relative;min-height:calc(100dvh - 90px);display:grid;place-items:center;overflow:hidden;cursor:pointer;padding:24px 16px 40px;text-align:center}
+.draft .sun{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,#0f3a7a 0deg 9deg,#0a2149 9deg 18deg);animation:spin 40s linear infinite;opacity:.9}
+.draft .bulbs{position:absolute;inset:10px;border:6px dotted var(--gold);border-radius:14px;animation:twinkle 1.1s steps(2) infinite;pointer-events:none}
+.dstack{position:relative;max-width:720px}
+.draft p{margin:0}
+.d1{font:400 clamp(12px,3.2vw,16px)/1.3 Bungee,sans-serif;color:var(--gold);letter-spacing:.06em;animation:rise .5s .2s backwards}
+.d2{font:800 clamp(20px,5vw,30px)/1.25 Archivo,sans-serif;color:#fff;margin-top:18px!important;animation:rise .6s 1.9s backwards}
+.d3{font:800 clamp(20px,5vw,30px)/1.25 Archivo,sans-serif;color:#d5e5f7;animation:rise .6s 2.8s backwards}
+.d4{font:400 clamp(84px,24vw,180px)/1 Bungee,sans-serif;color:#fff;text-shadow:6px 6px 0 var(--red),12px 12px 0 var(--ink);margin:10px 0 4px;animation:slam .55s 4s cubic-bezier(.2,1.6,.4,1) backwards}
+.d5{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;animation:rise .6s 4.7s backwards}
+.d5 p{font:700 clamp(16px,4.2vw,20px)/1.35 Archivo,sans-serif;color:#fff;text-align:left}
+.jersey{width:clamp(84px,22vw,120px);height:auto;transform:rotate(-6deg);filter:drop-shadow(5px 5px 0 #0d1f33)}
+.d6{margin-top:22px;animation:rise .5s 5.4s backwards,pulse 1.4s 6s infinite}
+.skip{position:absolute;bottom:22px;left:0;right:0;font:400 11px Bungee,sans-serif;color:#9fb3c8;letter-spacing:.08em;animation:rise .4s 1.2s backwards}
+@keyframes slam{0%{transform:scale(4) rotate(-12deg);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.d0{font:600 clamp(15px,4vw,18px)/1.35 Archivo,sans-serif;color:#9fb3c8;font-style:italic;margin-top:12px!important;animation:rise .6s .7s backwards}
+.draft.still{cursor:default}
+.signin{display:grid;justify-items:center;gap:10px;width:min(520px,100%)}
+.sh{margin:6px 0 0!important;font-size:clamp(26px,7vw,40px)!important}
+.sp{color:#d5e5f7;font-size:16px;max-width:40ch}
+.signin input{width:100%;font:700 22px/1.2 Archivo,sans-serif;text-align:center;padding:14px 16px;border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);background:var(--paper);color:var(--ink);margin-top:6px}
+.signin input:focus{outline:4px solid var(--gold);outline-offset:2px}
+.signin .note{min-height:1.2em;margin:0;color:var(--gold)}
+.d4{overflow-wrap:anywhere}
+.linkish{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
+.howto{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}
+.howto li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.howto b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 20px/1 Bungee,sans-serif}
+.howto span{font-size:16px;line-height:1.45;color:#e6eef8;padding-top:2px}
+.howto strong{color:#fff}
+.contract{padding:0;overflow:hidden}
+.contract .ctop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:var(--red);color:#fff;font:400 20px/1 Bungee,sans-serif;padding:12px 18px;border-bottom:4px solid var(--ink);text-shadow:2px 2px 0 var(--ink)}
+.contract .ctop span{font:italic 600 13px/1 Archivo,sans-serif;text-shadow:none;opacity:.9}
+.contract ul{list-style:none;margin:0;padding:4px 18px}
+.contract li{grid-template-columns:96px minmax(0,1fr);padding:9px 0}
+.contract b{font:400 13px/1.2 Bungee,sans-serif;text-align:left;color:var(--red)}
+.contract span{font-size:15px;line-height:1.35}
+.contract .fine{margin:0;padding:10px 18px 14px;border-top:3px solid var(--ink);font-size:13px;line-height:1.4;color:#4b5d72;background:#f3ead4}
+.sharebox{margin-top:14px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px}
+.sharebox b{font:400 15px/1.2 Bungee,sans-serif}.sharebox p{margin:6px 0 10px}.sharebox .note{color:#4b5d72;margin:8px 0 0}
+.sharebox textarea{width:100%;font:500 16px/1.4 Archivo,sans-serif;padding:10px;border:3px solid var(--ink);border-radius:8px;resize:none;background:#fff;color:var(--ink)}
+.sharebox .row{margin-top:10px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.dock{position:relative}
+@media(max-width:700px){
+ body.quizzing header{padding:6px 12px 15px}
+ body.quizzing .logo{font-size:25px;white-space:nowrap}
+ body.quizzing .hd-r{font-size:11px}
+ body.quizzing .mute{width:36px;height:36px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+ body.quizzing .mute svg{width:18px;height:18px}
+ body.quizzing .scene.mini{display:none}
+ body.quizzing .wrap{padding:10px 12px 18px}
+ body.quizzing .wrap:has(.dock){padding-bottom:210px}
+ .board{margin-bottom:8px;box-shadow:4px 4px 0 var(--ink);border-width:3px}
+ .board div{padding:3px 2px}
+ .board small{font-size:9px;line-height:1.2}
+ .board b{font-size:17px}
+ .bar{height:9px;border-width:2px;margin:0 0 10px}
+ .card{padding:14px 13px 16px;box-shadow:5px 5px 0 var(--ink);border-width:3px}
+ .card::before{inset:5px;border-width:3px}
+ .tag{font-size:11px;padding:5px 8px;margin-bottom:8px;box-shadow:2px 2px 0 var(--ink);border-width:2px}
+ .hint{font-size:13px;margin-left:6px}
+ .q{font-size:clamp(17px,4.9vw,20px);line-height:1.25;margin:0 0 12px}
+ .opts{gap:9px}
+ .opt{min-height:48px;padding:7px 11px;gap:10px;font-size:16px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+ .opt .k{width:30px;height:30px;font-size:13px;border-width:2px}
+ .opts.done .opt:not(.ok):not(.no){display:none}
+ .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1e40;border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(0,0,0,.25);padding:10px 12px calc(10px + env(safe-area-inset-bottom));max-height:52dvh;overflow:auto;animation:dockup .25s ease-out}
+ .dock .fb{margin:0;padding:9px 12px;font-size:14.5px;line-height:1.4;border-width:3px;border-left-width:10px;box-shadow:3px 3px 0 var(--ink)}
+ .dock .next{margin-top:10px}
+ .dock .next .btn{width:100%}
+}
+@keyframes dockup{from{transform:translateY(100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="logo" id="home" aria-label="Dodger School home">Dodger School</button>
+  <div class="hd-r-wrap"><div class="hd-r" id="hdr">Draft day</div><button class="mute" id="mute" aria-label="Sound on" aria-pressed="false"></button></div>
+</header>
+<main id="app"><div class="wrap"><h1>Loading Dodger School…</h1></div></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+/* ---------- QUESTION BANKS ----------
+   Entry: id (unique across banks), d (e/m/h), t (mc = one answer, tf = true/false, ms = pick all), q, o (options), c (correct index or array; tf: 0 = True, 1 = False), w (explanation).
+   Q = The Majors (Dodgers), G = Triple-A (gossip), R = Single-A (Giants rivalry, Giants-favorable), T = Rookie Ball (basics). Add freely; quizzes draw by difficulty. */
+const Q=[
+{id:'e1',d:'e',t:'mc',q:'Before moving to Los Angeles, the Dodgers played in which city?',o:['Brooklyn','Boston','St. Louis','Philadelphia'],c:0,w:'The Brooklyn Dodgers moved west and played their first L.A. season in 1958.'},
+{id:'e2',d:'e',t:'tf',q:'Dodger Stadium sits in Chavez Ravine.',c:0,w:'True. The ballpark was built in Chavez Ravine, near Elysian Park and downtown L.A.'},
+{id:'e3',d:'e',t:'mc',q:'What exactly is a Dodger Dog?',o:['A 10-inch hot dog sold at the ballpark','The team’s costumed mascot','A dugout dance after a win','A nickname for the bullpen'],c:0,w:'The Dodger Dog is the stadium’s famous 10-inch frank. Mustard optional, attendance required.'},
+{id:'e4',d:'e',t:'mc',q:'Every MLB team has retired one number in honor of a Dodger legend. Which number?',o:['42','24','32','1'],c:0,w:'Jackie Robinson’s 42 was retired across all of baseball in 1997.'},
+{id:'e5',d:'e',t:'tf',q:'The Dodgers’ biggest rival is the San Francisco Giants.',c:0,w:'True. The rivalry started in New York and both teams moved to California for the 1958 season.'},
+{id:'e6',d:'e',t:'mc',q:'Who opened broadcasts with “It’s time for Dodger baseball!”?',o:['Vin Scully','Bob Uecker','Harry Caray','Jack Buck'],c:0,w:'Vin Scully, the voice of the Dodgers.'},
+{id:'e7',d:'e',t:'mc',q:'Which song blasts at Dodger Stadium after a home win?',o:['“I Love L.A.”','“Hotel California”','“California Girls”','“Take Me Home, Country Roads”'],c:0,w:'Randy Newman’s “I Love L.A.” is the post-win anthem.'},
+{id:'e8',d:'e',t:'tf',q:'Tommy Lasorda famously claimed he bleeds Dodger blue.',c:0,w:'True. The Hall of Fame manager said if you cut him, he would bleed Dodger blue.'},
+{id:'e9',d:'e',t:'ms',q:'Which colors show up on the Dodgers’ classic home uniform? Pick all that apply.',o:['Blue','White','Red','Orange'],c:[0,1,2],w:'Blue script, white jersey and the red number on the front. Orange belongs to the team up north.'},
+{id:'e10',d:'e',t:'mc',q:'What makes Shohei Ohtani so unusual?',o:['He is an elite pitcher and an elite hitter','He only bunts','He throws exclusively knuckleballs','He plays every position in one game'],c:0,w:'Ohtani is a true two-way star: big-league ace and big-league slugger.'},
+{id:'e11',d:'e',t:'tf',q:'The name “Dodgers” comes from Brooklyn fans dodging trolley cars.',c:0,w:'True. Brooklyn residents were known as “trolley dodgers,” and the name stuck.'},
+{id:'e12',d:'e',t:'mc',q:'A beach ball starts bouncing around the outfield pavilion. What usually happens next?',o:['Security confiscates it and the crowd boos','It gets a minor league contract','Vin Scully’s statue catches it','The game is paused for a vote'],c:0,w:'The beach ball is Dodger Stadium’s most persecuted visitor. The boos are tradition.'},
+{id:'e13',d:'e',t:'tf',q:'Clayton Kershaw pitches left-handed.',c:0,w:'True. Kershaw is one of the greatest lefties in baseball history.'},
+{id:'e14',d:'e',t:'mc',q:'The Dodgers’ signature shade has its own famous name. What is it?',o:['Dodger Blue','Chavez Cobalt','Brooklyn Navy','Ravine Royal'],c:0,w:'Dodger Blue. It even has a Wikipedia page.'},
+{id:'m1',d:'m',t:'mc',q:'Before Dodger Stadium opened, where did the L.A. Dodgers play home games?',o:['Los Angeles Memorial Coliseum','The Rose Bowl','Angel Stadium','Hollywood Bowl'],c:0,w:'They played at the Coliseum from 1958 to 1961, with a famously short left field.'},
+{id:'m2',d:'m',t:'mc',q:'What year did Dodger Stadium open?',o:['1962','1958','1966','1972'],c:0,w:'Dodger Stadium opened in 1962. It is MLB’s third-oldest park, behind Fenway and Wrigley.'},
+{id:'m3',d:'m',t:'mc',q:'Kirk Gibson limped around the bases after his 1988 World Series homer. Who did the Dodgers beat that year?',o:['Oakland Athletics','New York Yankees','Boston Red Sox','New York Mets'],c:0,w:'The Dodgers beat the A’s in five games.'},
+{id:'m4',d:'m',t:'mc',q:'“Fernandomania” swept Los Angeles in which season?',o:['1981','1974','1988','1995'],c:0,w:'Rookie Fernando Valenzuela took over the city in 1981.'},
+{id:'m5',d:'m',t:'tf',q:'Vin Scully called Dodger games for 67 seasons.',c:0,w:'True. From 1950 to 2016, the longest run for any broadcaster with one team.'},
+{id:'m6',d:'m',t:'ms',q:'Which of these numbers have the Dodgers retired? Pick all that apply.',o:['32','34','42','99'],c:[0,1,2],w:'32 is Sandy Koufax, 34 is Fernando Valenzuela, 42 is Jackie Robinson. Nobody has retired 99 for a Dodger.'},
+{id:'m7',d:'m',t:'mc',q:'In 2024, Shohei Ohtani did something no player had ever done. What?',o:['50 home runs and 50 stolen bases in one season','Pitched and caught in the same inning','Hit for the cycle twice in one game','Stole home five times in a week'],c:0,w:'Ohtani created the 50/50 club in 2024, then kept going past 50.'},
+{id:'m8',d:'m',t:'mc',q:'In 2025 the Dodgers celebrated big hits by sliding two pinched fingers across their eyes. Where did that move come from?',o:['An Ohtani skincare commercial','A Lakers playoff dance','A Vin Scully call','A sushi chef in Little Tokyo'],c:0,w:'It copied Ohtani’s ad for the skincare brand Decorté. Ohtani started it after a walk-off homer.'},
+{id:'m9',d:'m',t:'tf',q:'Teoscar Hernández is known for showering teammates with sunflower seeds after a homer.',c:0,w:'True. That is why they call him “Mr. Seeds.”'},
+{id:'m10',d:'m',t:'mc',q:'Which owner moved the Dodgers from Brooklyn to Los Angeles?',o:['Walter O’Malley','Branch Rickey','Frank McCourt','Magic Johnson'],c:0,w:'Walter O’Malley moved the club west for 1958. Brooklyn has not forgiven him.'},
+{id:'m11',d:'m',t:'tf',q:'The Dodgers have an official costumed mascot named Dodgy Dan.',c:1,w:'False. The Dodgers are famous for having no official costumed mascot. Dodgy Dan is a figment.'},
+{id:'m12',d:'m',t:'mc',q:'Dodger Stadium holds about 56,000 fans. How does that rank in MLB?',o:['Largest capacity in the majors','Fifth largest','Right in the middle','Smallest in the majors'],c:0,w:'It has the biggest seating capacity of any MLB ballpark.'},
+{id:'m13',d:'m',t:'mc',q:'How did Freddie Freeman end Game 1 of the 2024 World Series?',o:['A walk-off grand slam','A suicide squeeze','A steal of home','An inside-the-park homer'],c:0,w:'It was the first walk-off grand slam in World Series history.'},
+{id:'m14',d:'m',t:'ms',q:'Which of these Hall of Famers played for the Brooklyn Dodgers? Pick all that apply.',o:['Jackie Robinson','Duke Snider','Roy Campanella','Willie Mays'],c:[0,1,2],w:'Robinson, Snider and Campanella were Brooklyn Dodgers. Willie Mays was a Giant, so no.'},
+{id:'m15',d:'m',t:'mc',q:'Jackie Robinson broke baseball’s color barrier with Brooklyn in which year?',o:['1947','1945','1950','1952'],c:0,w:'He debuted on April 15, 1947. Every player now wears 42 on that date.'},
+{id:'m16',d:'m',t:'tf',q:'Clayton Kershaw spent his entire big-league career with the Dodgers.',c:0,w:'True. One team, one uniform, three Cy Young awards.'},
+{id:'h1',d:'h',t:'mc',q:'Dodger blue is commonly matched to which Pantone color?',o:['PMS 294 C','PMS 286 C','PMS 300 C','PMS 2945 C'],c:0,w:'PMS 294 C, roughly hex #005A9C. Frame this one.'},
+{id:'h2',d:'h',t:'mc',q:'Kirk Gibson’s 1988 pinch-hit walk-off homer came off which Hall of Fame closer?',o:['Dennis Eckersley','Goose Gossage','Rollie Fingers','Lee Smith'],c:0,w:'Eckersley. Scully: “In a year that has been so improbable, the impossible has happened.”'},
+{id:'h3',d:'h',t:'mc',q:'Orel Hershiser set the record for consecutive scoreless innings in 1988. How many?',o:['59','44','56','62'],c:0,w:'59 straight scoreless innings, breaking Don Drysdale’s record of 58.'},
+{id:'h4',d:'h',t:'mc',q:'Sandy Koufax threw a perfect game in 1965 against which team?',o:['Chicago Cubs','San Francisco Giants','New York Mets','Philadelphia Phillies'],c:0,w:'The Cubs, on September 9, 1965. It was his fourth no-hitter.'},
+{id:'h5',d:'h',t:'tf',q:'Fernando Valenzuela won Rookie of the Year and the Cy Young in the same season.',c:0,w:'True. He did both in 1981, the first player ever to pull that off.'},
+{id:'h6',d:'h',t:'mc',q:'Mike Piazza was drafted by the Dodgers in which round?',o:['62nd','1st','10th','33rd'],c:0,w:'The 62nd round, pick 1,390, partly as a favor to Tommy Lasorda. He made the Hall of Fame.'},
+{id:'h7',d:'h',t:'mc',q:'Brooklyn won its only World Series title in which year?',o:['1955','1941','1947','1956'],c:0,w:'1955, over the Yankees. “Wait till next year” finally came.'},
+{id:'h8',d:'h',t:'mc',q:'Dodger Stadium’s official address is 1000 ______.',o:['Vin Scully Avenue','Lasorda Lane','Jackie Robinson Way','Chavez Ravine Drive'],c:0,w:'The street was renamed Vin Scully Avenue in 2016.'},
+{id:'h9',d:'h',t:'tf',q:'Ohtani’s dog, Decoy, once threw a ceremonial first pitch at Dodger Stadium.',c:0,w:'True. Decoy delivered a strike to Ohtani in August 2024 and got his own bobblehead.'},
+{id:'h10',d:'h',t:'ms',q:'Which teams have the Dodgers beaten in a World Series? Pick all that apply.',o:['New York Yankees','Oakland Athletics','Tampa Bay Rays','Seattle Mariners'],c:[0,1,2],w:'Yankees (several times), A’s in 1988, Rays in 2020. The Mariners have never reached a World Series.'},
+{id:'h11',d:'h',t:'mc',q:'The Dodgers won their first World Series in Los Angeles in which year?',o:['1959','1963','1965','1958'],c:0,w:'1959, over the Chicago White Sox, just their second season in L.A.'},
+{id:'h12',d:'h',t:'mc',q:'Before managing the Dodgers, Dave Roberts was most famous as a player for what?',o:['A pinch-run stolen base for the 2004 Red Sox','A no-hitter for the Padres','A batting title with the Giants','Catching a foul ball in the stands'],c:0,w:'His steal in the 2004 ALCS sparked Boston’s comeback from 0-3 against the Yankees.'}
+];
+const G=[
+{id:'g1',d:'e',t:'mc',q:'Which Lakers legend is part of the Dodgers’ ownership group?',o:['Magic Johnson','Shaquille O’Neal','Kareem Abdul-Jabbar','Jerry West'],c:0,w:'Magic joined the group that bought the Dodgers in 2012.'},
+{id:'g2',d:'e',t:'tf',q:'The Dodgers have a catcher who shares his name with a famous Hollywood actor.',c:0,w:'True. Catcher Will Smith. No, not that one.'},
+{id:'g3',d:'e',t:'mc',q:'In 1975, which pop star played Dodger Stadium wearing a sequined Dodgers uniform?',o:['Elton John','Michael Jackson','Madonna','Prince'],c:0,w:'Elton John, two sold-out shows in October 1975. The sequins are legendary.'},
+{id:'g4',d:'e',t:'mc',q:'What is the name of Shohei Ohtani’s famous dog?',o:['Decoy','Sushi','Homer','Bobble'],c:0,w:'Decoy, the most famous dog in baseball.'},
+{id:'g5',d:'m',t:'mc',q:'Which band played Dodger Stadium in August 1966?',o:['The Beatles','The Rolling Stones','The Beach Boys','The Doors'],c:0,w:'The Beatles, near the end of their final U.S. tour.'},
+{id:'g6',d:'m',t:'mc',q:'In February 2024, Ohtani shocked fans with an Instagram post announcing what?',o:['He had gotten married','He was learning the cello','He bought a minor league team','He was switching to catcher'],c:0,w:'He announced his marriage to Mamiko Tanaka with zero warning.'},
+{id:'g7',d:'m',t:'mc',q:'Ohtani’s record $700 million contract defers most of the money. Roughly how much?',o:['$680 million','$100 million','$350 million','None of it'],c:0,w:'About $680 million is paid out after the deal ends, which gave the Dodgers room to keep spending.'},
+{id:'g8',d:'m',t:'tf',q:'Mookie Betts has bowled perfect 300 games.',c:0,w:'True. He has rolled multiple 300s and even competed in a pro bowling event.'},
+{id:'g9',d:'m',t:'mc',q:'Mookie Betts’ real name is Markus Lynn Betts. What do his initials spell?',o:['MLB','NBA','NFL','USA'],c:0,w:'MLB. He was born for this.'},
+{id:'g10',d:'m',t:'mc',q:'In high school, Clayton Kershaw snapped the football to which future NFL quarterback?',o:['Matthew Stafford','Patrick Mahomes','Drew Brees','Andrew Luck'],c:0,w:'Stafford. They were teammates at Highland Park High in Dallas.'},
+{id:'g11',d:'m',t:'mc',q:'Kershaw’s charity throws a celebrity tournament in which sport?',o:['Ping-pong','Bowling','Golf','Cornhole'],c:0,w:'Ping Pong 4 Purpose, at Dodger Stadium.'},
+{id:'g12',d:'m',t:'mc',q:'Yasiel Puig had a famous habit at the plate. What did he do?',o:['Licked his bat','Sang to the umpire','Wore two helmets','Bowed to the pitcher'],c:0,w:'Puig licked his bat. Nobody asked why.'},
+{id:'g13',d:'m',t:'mc',q:'When Manny Ramirez arrived in 2008, the Dodgers renamed part of left field. To what?',o:['Mannywood','Manny Land','Dreadlock Deck','Ramirez Row'],c:0,w:'Mannywood. Dreadlock wigs were extremely available.'},
+{id:'g14',d:'m',t:'mc',q:'Tommy Lasorda was the celebrity face of which diet brand?',o:['Slim-Fast','Jenny Craig','Weight Watchers','Atkins'],c:0,w:'Slim-Fast. The pasta-loving manager drank the shakes on TV.'},
+{id:'g15',d:'m',t:'mc',q:'Pitcher Yoshinobu Yamamoto is famous for an unusual training tool. What is it?',o:['A javelin','A bowling ball','A sumo partner','A pogo stick'],c:0,w:'He throws a javelin as part of his routine to build smooth throwing mechanics.'},
+{id:'g16',d:'m',t:'tf',q:'Decoy, Ohtani’s dog, got his own bobblehead giveaway.',c:0,w:'True. Decoy bobblehead night was a sellout.'},
+{id:'g17',d:'h',t:'mc',q:'Ohtani’s wife, Mamiko Tanaka, played which sport professionally in Japan?',o:['Basketball','Volleyball','Softball','Tennis'],c:0,w:'Basketball. A very tall power couple.'},
+{id:'g18',d:'h',t:'mc',q:'What breed is Decoy?',o:['Kooikerhondje','Shiba Inu','Corgi','Golden Retriever'],c:0,w:'A Kooikerhondje, a Dutch breed. Fans had to learn to spell it.'},
+{id:'g19',d:'h',t:'mc',q:'Ohtani’s 50/50 home run ball sold at auction in 2024. For about how much?',o:['$4.4 million','$440,000','$44 million','$44,000'],c:0,w:'About $4.39 million, a record for a baseball.'},
+{id:'g20',d:'h',t:'mc',q:'Kershaw and his wife Ellen’s charity built a home for orphans in which country?',o:['Zambia','Kenya','Peru','Haiti'],c:0,w:'Zambia. Kershaw’s Challenge built Hope’s Home in Lusaka.'},
+{id:'g21',d:'h',t:'mc',q:'Vin Scully gave Yasiel Puig which nickname?',o:['The Wild Horse','Wild Thing','The Machine','Mr. October'],c:0,w:'The Wild Horse. Accurate.'},
+{id:'g22',d:'h',t:'mc',q:'Which longtime Entertainment Tonight host was a fixture in the seats behind home plate?',o:['Mary Hart','Oprah Winfrey','Ryan Seacrest','Pat Sajak'],c:0,w:'Mary Hart, so famous for her seat that TV viewers looked for her every pitch.'},
+{id:'g23',d:'h',t:'tf',q:'Pope John Paul II once celebrated Mass at Dodger Stadium.',c:0,w:'True, in September 1987. Holiest night in Chavez Ravine history.'}
+];
+const R=[
+{id:'r1',d:'e',t:'mc',q:'Bobby Thomson’s 1951 pennant-winning homer against Brooklyn has a famous name. What is it?',o:['The Shot Heard ’Round the World','The Catch','The Called Shot','The Bat Flip'],c:0,w:'The Shot Heard ’Round the World. Giants win the pennant. Dodger fans still flinch.'},
+{id:'r2',d:'e',t:'tf',q:'Giants fans love to chant “Beat L.A.”',c:0,w:'True. Loudly, and often.'},
+{id:'r3',d:'e',t:'mc',q:'Which Giants legend was known as the “Say Hey Kid”?',o:['Willie Mays','Barry Bonds','Buster Posey','Will Clark'],c:0,w:'Willie Mays, arguably the greatest player ever. Arguably.'},
+{id:'r4',d:'e',t:'mc',q:'The Giants won three World Series titles in five seasons. Which years?',o:['2010, 2012 and 2014','2009, 2011 and 2013','2002, 2004 and 2006','2015, 2017 and 2019'],c:0,w:'Even years. Dodger fans may want to sit down for this one.'},
+{id:'r5',d:'e',t:'tf',q:'The Giants and Dodgers moved to California for the very same season.',c:0,w:'True, 1958. The Giants simply could not let the Dodgers have the West Coast alone.'},
+{id:'r6',d:'m',t:'mc',q:'Which Brooklyn pitcher gave up Bobby Thomson’s 1951 homer?',o:['Ralph Branca','Don Newcombe','Carl Erskine','Preacher Roe'],c:0,w:'Ralph Branca, who wore No. 13. Of course he did.'},
+{id:'r7',d:'m',t:'mc',q:'After Thomson’s homer, Giants announcer Russ Hodges yelled “The Giants win the pennant!” how many times in a row?',o:['4','2','7','1'],c:0,w:'Four times, then “And they’re going crazy!” So were the Giants fans.'},
+{id:'r8',d:'m',t:'mc',q:'In August 1951, how far behind the Dodgers were the Giants before their famous comeback?',o:['13½ games','3 games','25 games','7 games'],c:0,w:'13½ games back. Then the Giants caught them anyway.'},
+{id:'r9',d:'m',t:'mc',q:'The first MLB game ever on the West Coast was Giants vs. Dodgers on April 15, 1958. Who won?',o:['Giants, 8-0','Dodgers, 8-0','It ended in a tie','It was rained out'],c:0,w:'Giants 8, Dodgers 0, at Seals Stadium. Starting as they meant to go on.'},
+{id:'r10',d:'m',t:'mc',q:'In 1962 the Dodgers accused the Giants of doing what at Candlestick Park to slow down Maury Wills?',o:['Soaking the basepaths with water','Stealing signs with a telescope','Hiding the bases','Serving him extra garlic fries'],c:0,w:'The infield got very wet. Giants manager Alvin Dark earned the nickname “the Swamp Fox.”'},
+{id:'r11',d:'m',t:'mc',q:'The Giants and Dodgers tied for the 1962 pennant. How did the playoff end?',o:['The Giants scored four in the 9th of Game 3 at Dodger Stadium','The Dodgers swept two straight','A coin flip','The Giants forfeited'],c:0,w:'A ninth-inning rally in L.A. sent the Giants to the World Series.'},
+{id:'r12',d:'m',t:'tf',q:'In 2021, the Giants won the NL West and finished one game ahead of the Dodgers.',c:0,w:'True: 107 wins to 106. Let’s not bring up what happened next.'},
+{id:'r13',d:'m',t:'mc',q:'Bobby Thomson’s 1951 homer happened at which ballpark?',o:['The Polo Grounds','Ebbets Field','Yankee Stadium','Candlestick Park'],c:0,w:'The Polo Grounds, the Giants’ home in Manhattan.'},
+{id:'r14',d:'h',t:'mc',q:'On the final day of 1982, whose three-run homer knocked the Dodgers out of the pennant race?',o:['Joe Morgan','Will Clark','Jack Clark','Darrell Evans'],c:0,w:'Joe Morgan, at Candlestick. Season over, L.A.'},
+{id:'r15',d:'h',t:'mc',q:'Barry Bonds broke the single-season home run record with No. 71 in 2001. Against which team?',o:['Dodgers','Padres','Rockies','Astros'],c:0,w:'The Dodgers. He hit No. 72 in the same game too.'},
+{id:'r16',d:'h',t:'mc',q:'Giants pitcher Juan Marichal and Dodgers catcher John Roseboro were in an infamous 1965 brawl. How did their story end?',o:['They became friends, and Roseboro backed Marichal for the Hall of Fame','They never spoke again','They became broadcast partners','They opened a restaurant together'],c:0,w:'They reconciled. Rivalry with a happy ending.'},
+{id:'r17',d:'h',t:'mc',q:'Giants ace Tim Lincecum, “The Freak,” won back-to-back Cy Young awards in which years?',o:['2008 and 2009','2010 and 2011','2012 and 2013','2006 and 2007'],c:0,w:'2008 and 2009. Then he collected three rings.'},
+{id:'r18',d:'h',t:'tf',q:'Giants closer Brian Wilson, famous for “Fear the Beard,” later pitched for the Dodgers.',c:0,w:'True, in 2013. The beard learned from the best, then left.'}
+];
+const T=[
+{id:'t1',d:'e',t:'mc',q:'How many strikes make a strikeout?',o:['3','4','2','5'],c:0,w:'Three strikes, you’re out.'},
+{id:'t2',d:'e',t:'mc',q:'How many balls earn a walk?',o:['4','3','5','6'],c:0,w:'Four balls and you take your base.'},
+{id:'t3',d:'e',t:'mc',q:'How many players does a team have on the field on defense?',o:['9','10','8','11'],c:0,w:'Nine: pitcher, catcher, four infielders, three outfielders.'},
+{id:'t4',d:'e',t:'tf',q:'A regulation big-league game is 9 innings.',c:0,w:'True, unless it is tied. Then bring snacks.'},
+{id:'t5',d:'e',t:'mc',q:'How many outs does each team get in its half of an inning?',o:['3','2','4','5'],c:0,w:'Three outs, then switch sides.'},
+{id:'t6',d:'e',t:'mc',q:'After hitting the ball, which base do you run to first?',o:['First base','Third base','Second base','Wherever looks open'],c:0,w:'First base. Run to the right. Always to the right.'},
+{id:'t7',d:'e',t:'mc',q:'A home run with the bases loaded is called a what?',o:['Grand slam','Hat trick','Triple crown','Cycle'],c:0,w:'A grand slam, worth four runs.'},
+{id:'t8',d:'e',t:'mc',q:'What do you call a left-handed pitcher?',o:['Southpaw','Northpaw','Leftover','Mudcat'],c:0,w:'Southpaw.'},
+{id:'t9',d:'e',t:'mc',q:'Which song does the crowd sing during the seventh-inning stretch?',o:['“Take Me Out to the Ball Game”','“Sweet Caroline”','“We Will Rock You”','“Happy Birthday”'],c:0,w:'“Take Me Out to the Ball Game.” Buy me some peanuts.'},
+{id:'t10',d:'e',t:'tf',q:'The home team bats in the bottom of each inning.',c:0,w:'True. The visitors bat first.'},
+{id:'t11',d:'e',t:'mc',q:'How many teams are in Major League Baseball?',o:['30','28','32','24'],c:0,w:'Thirty teams, split into the American and National Leagues.'},
+{id:'t12',d:'m',t:'mc',q:'How far is it from home plate to first base?',o:['90 feet','60 feet','100 feet','75 feet'],c:0,w:'90 feet, and the same between every base.'},
+{id:'t13',d:'m',t:'mc',q:'How far is the pitcher’s rubber from home plate?',o:['60 feet, 6 inches','50 feet','66 feet','90 feet'],c:0,w:'60 feet, 6 inches. That odd half foot is real.'},
+{id:'t14',d:'m',t:'mc',q:'Where is the Baseball Hall of Fame?',o:['Cooperstown, New York','Chicago, Illinois','Boston, Massachusetts','Kansas City, Missouri'],c:0,w:'Cooperstown, New York.'},
+{id:'t15',d:'m',t:'tf',q:'A ball that hits the foul pole is a foul ball.',c:1,w:'False. Despite the name, the foul pole is fair. It is a home run.'},
+{id:'t16',d:'m',t:'mc',q:'What is a “can of corn”?',o:['An easy fly ball','A hot dog with relish','A slow curveball','A bloop single'],c:0,w:'An easy, lazy fly ball.'},
+{id:'t17',d:'m',t:'mc',q:'What makes a game a perfect game?',o:['No opposing batter reaches base','No hits, walks are fine','Every out is a strikeout','No pitch misses the zone'],c:0,w:'27 up, 27 down. No hits, walks, hit batters or errors.'},
+{id:'t18',d:'m',t:'mc',q:'How many bases does a runner touch to score, counting home plate?',o:['4','3','5','6'],c:0,w:'First, second, third and home.'},
+{id:'t19',d:'m',t:'mc',q:'Who holds MLB’s career home run record?',o:['Barry Bonds','Hank Aaron','Babe Ruth','Willie Mays'],c:0,w:'Barry Bonds, with 762.'},
+{id:'t20',d:'m',t:'mc',q:'Cal Ripken Jr. is famous for what record?',o:['Most consecutive games played','Most career home runs','Most stolen bases','Most pitching wins'],c:0,w:'2,632 games in a row. The Iron Man.'}
+];
+
+/* ---------- LEAGUES ---------- */
+const D=[
+{id:'d1',d:'e',t:'mc',q:'In 2004, Steve Finley clinched the NL West against the Giants with what?',o:['A walk-off grand slam','A suicide squeeze','A steal of home','A bases-loaded walk'],c:0,w:'A walk-off grand slam in the 9th. Giants fans went home quietly.'},
+{id:'d2',d:'e',t:'tf',q:'The first time the Dodgers and Giants ever met in the postseason, in 2021, the Dodgers won.',c:0,w:'True. Dodgers in five. The 107-win Giants went home early.'},
+{id:'d3',d:'e',t:'mc',q:'After Madison Bumgarner yelled at him for admiring a homer into the bay in 2019, what did Max Muncy say?',o:['“Go get it out of the ocean.”','“Sorry, won’t happen again.”','“Nice pitch, though.”','“See you in October.”'],c:0,w:'“If you don’t want me to watch the ball, go get it out of the ocean.” A classic.'},
+{id:'d4',d:'e',t:'mc',q:'Since both teams moved west in 1958, through 2025, who has more World Series titles?',o:['Dodgers, 8 to 3','Giants, 5 to 4','Tied, 3 apiece','Giants, 8 to 3'],c:0,w:'Dodgers 8, Giants 3. Count them slowly to a Giants fan.'},
+{id:'d5',d:'e',t:'tf',q:'The Giants won 107 games in 2021 and still got knocked out of the playoffs by the Dodgers.',c:0,w:'True. The regular season is just a warm-up.'},
+{id:'d6',d:'m',t:'mc',q:'How did the 2021 NLDS between the Dodgers and Giants end?',o:['Max Scherzer struck out Wilmer Flores','A Giants walk-off homer','A rain-shortened game','A triple play'],c:0,w:'Scherzer got Flores on a check swing. Giants fans are still arguing about it.'},
+{id:'d7',d:'m',t:'mc',q:'Who drove in the go-ahead run in the 9th inning of Game 5 of the 2021 NLDS?',o:['Cody Bellinger','Mookie Betts','Justin Turner','Will Smith'],c:0,w:'Cody Bellinger, with a single to right. Dodgers won 2-1.'},
+{id:'d8',d:'m',t:'mc',q:'The 1993 Giants won 103 games. What happened to them on the final day?',o:['The Dodgers crushed them 12-1 and they missed the playoffs','They clinched the division','The game was rained out','They won the pennant'],c:0,w:'Dodgers 12, Giants 1. 103 wins and no playoffs.'},
+{id:'d9',d:'m',t:'mc',q:'On Opening Day 2013 against the Giants, Clayton Kershaw threw a shutout and also did what?',o:['Hit his first career home run','Stole home','Played shortstop for an inning','Caught the ceremonial first pitch'],c:0,w:'He homered to break a scoreless tie. Pitching AND hitting the Giants.'},
+{id:'d10',d:'m',t:'mc',q:'Starting in 2013, how many NL West titles in a row did the Dodgers win?',o:['8','3','5','12'],c:0,w:'Eight straight, 2013 to 2020. The Giants watched.'},
+{id:'d11',d:'m',t:'tf',q:'Max Muncy’s “Get it out of the ocean” line became a hit T-shirt in Los Angeles.',c:0,w:'True. L.A. bought a lot of those shirts.'},
+{id:'d12',d:'m',t:'tf',q:'In 1965, the Dodgers beat out the Giants for the pennant and then won the World Series.',c:0,w:'True. Koufax and the Dodgers took the title over the Twins.'},
+{id:'d13',d:'h',t:'mc',q:'Which Dodger catcher homered twice to bury the 103-win Giants on the last day of 1993?',o:['Mike Piazza','Mike Scioscia','Paul Lo Duca','Russell Martin'],c:0,w:'Mike Piazza, the 62nd-round pick, ended the Giants’ season.'},
+{id:'d14',d:'h',t:'mc',q:'Brooklyn traded Jackie Robinson to the Giants after the 1956 season. What did he do?',o:['Retired rather than play for them','Became the Giants’ captain','Demanded a trade to the Yankees','Played one season and quit'],c:0,w:'He retired. Even Jackie would not be a Giant.'},
+{id:'d15',d:'h',t:'mc',q:'Who called Steve Finley’s division-clinching grand slam against the Giants in 2004?',o:['Vin Scully','Jon Miller','Joe Buck','Bob Costas'],c:0,w:'Vin Scully, of course.'},
+{id:'d16',d:'h',t:'mc',q:'Max Scherzer closed out the 2021 NLDS against the Giants. What was special about that?',o:['It was his first career save','It was his first career start','It was his last game ever','He pitched left-handed'],c:0,w:'His first save ever, and it eliminated the Giants.'}
+];
+const LV={
+  mlb:{bank:Q,mix:{e:4,m:4,h:4},need:9,name:'The Majors',team:'Dodger School',code:'LAX',city:'Los Angeles',scene:c=>sMLB(c),
+    intro:'This is it: your Major League debut. Dodger history, legends and quirks in front of a sold-out crowd. Get 9 of 12 to stick in the big leagues and graduate from Dodger School.',
+    cert:{c1:'#005A9C',c2:'#E03A3E',title:'DIPLOMA OF TRUE BLUE FANDOM',l1:'climbed all the way from Rookie Ball and passed the final exam with {s} out of {n}',l2:'and is hereby entitled to bleed Dodger blue, boo beach balls, and eat Dodger Dogs.',seal:['TRUE','BLUE'],sign:'Vin Scully’s Microphone',role:'“IT’S TIME FOR DODGER BASEBALL!”'}},
+  aaa:{bank:G,mix:{e:1,m:2,h:2},need:4,name:'Triple-A',team:'Burbank Paparazzi',code:'BUR',city:'Burbank',scene:c=>sAAA(c),
+    intro:'Triple-A in Burbank. You are one phone call from the show, and the paparazzi already know your name. Celebrity fans, player stories and stadium headlines. Get 4 of 5 to earn the call-up.',
+    cert:{c1:'#1b2a52',c2:'#E03A3E',title:'TRIPLE-A CALL-UP: CERTIFICATE OF GOSSIP',l1:'aced the Burbank Paparazzi gossip exam with {s} out of {n} and is called up to the Majors',l2:'and may now discuss Decoy, Mookie’s bowling and Elton’s sequins with total authority.',l3:'Next stop: The Show. Bring sunglasses. The paparazzi will.',seal:['HOT','GOSSIP'],sign:'Mary Hart’s Seat',role:'“SEE YOU BEHIND HOME PLATE”'}},
+  aa:{bank:D,mix:{e:1,m:2,h:2},need:4,name:'Double-A',team:'Rancho Revenge',code:'REV',city:'Rancho Revenge',scene:c=>sAA(c),
+    intro:'Welcome to the Rancho Revenge, where every night feels like 1993. Every question is a Dodgers win over the Giants, so enjoy this one. Get 4 of 5 to move up to Triple-A.',
+    cert:{c1:'#003a70',c2:'#e0a800',title:'DOUBLE-A CERTIFICATE OF BRAGGING RIGHTS',l1:'relived the Dodgers’ greatest wins over the Giants, scored {s} out of {n}, and is promoted to Triple-A',l2:'and is hereby licensed to remind any Giants fan about 1993, 2021 and the ocean.',l3:'P.S. Eight World Series titles since 1958. Read that number to a Giants fan. Slowly.',l4:'Not valid in San Francisco. Especially not in McCovey Cove.',seal:['BEAT','S.F.'],sign:'Bobby Thomson’s Bat',role:'“THE GIANTS WIN THE PENNANT!” 1951. STILL SMUG.'}},
+  a:{bank:R,mix:{e:1,m:2,h:2},need:4,name:'Single-A',team:'Fog City Sea Lions',code:'FOG',city:'Fog City',scene:c=>sFog(c),
+    intro:'Your first promotion lands you in Fog City, deep in Giants country. The locals quiz every new Dodger prospect on the times the Giants beat L.A. It builds character. Get 4 of 5 to escape to Double-A.',
+    cert:{c1:'#1c1c1c',c2:'#FD5A1E',title:'SINGLE-A CERTIFICATE OF HUMBLE PIE',l1:'survived Giants Week with {s} out of {n} and is promoted to Double-A, where revenge is served',l2:'and hereby admits the Giants have lived rent-free in Dodger heads since 1951.',l3:'P.S. 2010, 2012, 2014. Three rings in five years. Look it up.',l4:'Valid only while wearing orange. Void in Chavez Ravine. Beat L.A.',seal:['BEAT','L.A.'],sign:'Max Muncy’s Splash Ball',role:'“GO GET IT OUT OF THE OCEAN.” 2019'}},
+  rk:{bank:T,mix:{e:3,m:2},need:4,name:'Rookie Ball',team:'Tumbleweed Junction Jackrabbits',code:'TWJ',city:'Tumbleweed Junction',scene:c=>sA(c),
+    intro:'Signing day is over. Welcome to the Tumbleweed Junction Jackrabbits: one dusty field, one pitching machine, zero shade. Prove you know the basics. Get 4 of 5 to earn your first promotion.',
+    cert:{c1:'#8a4b2a',c2:'#e0952f',title:'ROOKIE BALL PROMOTION PAPERS',l1:'passed Rookie Ball with {s} out of {n} and is promoted to Single-A',l2:'and can confirm that first base is 90 feet away. Every legend starts somewhere.',l3:'Warning: Single-A is Giants territory. Pack a thick skin.',seal:['ROOKIE','BALL'],sign:'Tommy Lasorda’s Blue Blood',role:'“IF YOU CUT ME, I BLEED DODGER BLUE”'}}
+};
+const DOWN={mlb:'aaa',aaa:'aa',aa:'a',a:'rk'}, UP={rk:'a',a:'aa',aa:'aaa',aaa:'mlb'};
+const NAMES={e:'Rookie',m:'Starter',h:'All-Star'};
+const app=document.getElementById('app'), hdr=document.getElementById('hdr');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rng=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const total=lv=>Object.values(LV[lv].mix).reduce((a,b)=>a+b,0);
+let S={view:store.get('ds-name','')?'draft':'signin',lv:'mlb',quiz:[],i:0,ans:[],sel:[],locked:false,name:store.get('ds-name',''),minors:null,trips:0,flight:null};
+let dl=null;
+try{window.claude?.use?.('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+
+/* ---------- JUICE: sound, confetti, call-outs ---------- */
+const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:false;
+let muted=store.get('ds-mute',false),ac=null;
+const SPK_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const SPK_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const muteBtn=document.getElementById('mute');
+const setMute=()=>{muteBtn.innerHTML=muted?SPK_OFF:SPK_ON;muteBtn.setAttribute('aria-label',muted?'Sound off':'Sound on');muteBtn.setAttribute('aria-pressed',String(muted))};
+setMute();muteBtn.onclick=()=>{muted=!muted;store.set('ds-mute',muted);setMute();if(!muted)sfx.click()};
+function audio(){if(muted)return null;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,d,o={}){const a=audio();if(!a)return;const{type='square',vol=.12,at=0,to=null}=o,t=a.currentTime+at,os=a.createOscillator(),g=a.createGain();os.type=type;os.frequency.setValueAtTime(f,t);if(to)os.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g).connect(a.destination);os.start(t);os.stop(t+d+.05)}
+function noise(d,o={}){const a=audio();if(!a)return;const{vol=.2,at=0,f=1200,q=.7,type='bandpass',to=null}=o,t=a.currentTime+at,n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
+  const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type=type;fl.frequency.setValueAtTime(f,t);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+d);fl.Q.value=q;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+d*.15);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl).connect(g).connect(a.destination);s.start(t);s.stop(t+d)}
+const sfx={
+  click(){tone(900,.05,{type:'triangle',vol:.08})},
+  tick(){tone(1300,.03,{type:'square',vol:.035})},
+  right(){[392,523,659,784].forEach((f,i)=>tone(f,.16,{type:'triangle',vol:.14,at:i*.08}));noise(.9,{vol:.13,f:900,q:.5,at:.15})},
+  hot(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,{type:'square',vol:.08,at:i*.07}));noise(1.5,{vol:.2,f:1000,q:.4,at:.1})},
+  wrong(){tone(170,.45,{type:'sawtooth',vol:.11,to:65});noise(.25,{vol:.07,f:300})},
+  charge(){org.charge()},
+  stamp(){tone(95,.28,{type:'sine',vol:.4,to:45});noise(.12,{vol:.25,f:400})},
+  whoosh(){noise(1.3,{vol:.22,f:300,to:2600,q:1.2})},
+  crack(){noise(.08,{vol:.55,f:3000,type:'highpass'});tone(1500,.05,{type:'square',vol:.08});noise(1,{vol:.14,f:900,q:.5,at:.12})},
+  whiff(){noise(.3,{vol:.16,f:500,to:1800,q:2})},
+  fanfare(){const ts=[0,.12,.24,.36,.62,.86,.98];[523,523,523,659,784,659,784].forEach((f,i)=>tone(f,i>4?.38:.12,{type:'square',vol:.08,at:ts[i]}));noise(2.2,{vol:.22,f:1000,q:.4,at:.3})}
+};
+/* ---------- BALLPARK ORGAN (original stings, synthesized) ---------- */
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+function organ(n,at,d,o={}){const a=audio();if(!a)return;const{vol=.05,bend=0}=o,t=a.currentTime+at,f=NOTE(n),out=a.createGain(),lfo=a.createOscillator(),lg=a.createGain();
+  lfo.frequency.value=6.2;lg.gain.value=f*.006;lfo.connect(lg);
+  out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(vol,t+.012);out.gain.setValueAtTime(vol,t+Math.max(.02,d-.06));out.gain.linearRampToValueAtTime(.0001,t+d+.04);out.connect(a.destination);
+  [[1,1],[2,.55],[3,.35],[4,.25],[6,.12],[8,.1]].forEach(([h,g])=>{const os=a.createOscillator(),gg=a.createGain();os.type='sine';os.frequency.setValueAtTime(f*h,t);if(bend)os.frequency.linearRampToValueAtTime(f*h*Math.pow(2,bend/12),t+d);lg.connect(os.frequency);gg.gain.value=g;os.connect(gg).connect(out);os.start(t);os.stop(t+d+.08)});
+  lfo.start(t);lfo.stop(t+d+.08)}
+const chord=(ns,at,d,v=.035)=>ns.forEach(n=>organ(n,at,d,{vol:v}));
+const org={
+  charge(){[[67,0,.14],[72,.15,.14],[76,.3,.14],[79,.45,.3],[76,.8,.12],[79,.95,.6]].forEach(([n,t,d])=>organ(n,t,d,{vol:.06}));chord([55,60,64],.95,.6,.025)},
+  promote(){[60,62,64,65,67,69,71].forEach((n,i)=>organ(n,i*.06,.08,{vol:.045}));chord([65,69,72],.5,.18);chord([67,71,74],.72,.18);chord([60,64,67,72],.95,.9,.04)},
+  grad(){[[60,0],[64,.16],[67,.32],[72,.48]].forEach(([n,t])=>organ(n,t,.15,{vol:.055}));chord([65,69,72,77],.7,.3);chord([67,71,74,79],1.05,.3);chord([60,64,67,72,76],1.4,1.6,.04);organ(84,1.4,1.6,{vol:.03})},
+  down(){[[67,0,.32],[66,.36,.32],[65,.72,.32],[64,1.08,1.1]].forEach(([n,t,d],i)=>organ(n-12,t,d,{vol:.06,bend:i===3?-1:0}))}
+};
+const FXC={aa:['#005A9C','#ffffff','#ffd24a','#7fb8ea'],mlb:['#005A9C','#ffffff','#E03A3E','#7fb8ea'],aaa:['#f6c343','#ffffff','#E03A3E','#3b5bab'],a:['#FD5A1E','#1c1c1c','#f3ead8'],rk:['#e0952f','#8a4b2a','#9bb35a','#ffffff']};
+const fx=document.getElementById('fx'),fc=fx.getContext('2d');let parts=[],fxRaf=0;
+function sizeFx(){const d=window.devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d}
+sizeFx();window.addEventListener('resize',sizeFx);
+function burst(x,y,n=40,cols=FXC.mlb,power=9){if(RM)return;const d=window.devicePixelRatio||1;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=power*(.4+Math.random());parts.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:(Math.sin(a)*v-power*.6)*d,r:(3+Math.random()*5)*d,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:1,sq:Math.random()<.6})}if(!fxRaf)fxRaf=requestAnimationFrame(fxStep)}
+function fxStep(){const d=window.devicePixelRatio||1;fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0&&p.y<fx.height+60);
+  for(const p of parts){p.vy+=.33*d;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=.008;fc.save();fc.globalAlpha=Math.max(0,Math.min(1,p.life*1.6));fc.translate(p.x,p.y);fc.rotate(p.rot);fc.fillStyle=p.c;if(p.sq)fc.fillRect(-p.r,-p.r*.5,p.r*2,p.r);else{fc.beginPath();fc.arc(0,0,p.r*.7,0,7);fc.fill()}fc.restore()}
+  fxRaf=parts.length?requestAnimationFrame(fxStep):0}
+function fireworks(cols,times=5){for(let i=0;i<times;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35),60,cols,11),i*260)}
+function pop(text,cls=''){if(RM)return;const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;document.body.appendChild(el);
+  const a=el.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-3deg)',opacity:1,offset:.3},{transform:'translate(-50%,-50%) scale(1) rotate(-3deg)',opacity:1,offset:.7},{transform:'translate(-50%,-90%) scale(1) rotate(-3deg)',opacity:0}],{duration:1150,easing:'ease-out'});a.onfinish=()=>el.remove()}
+function flash(col){if(RM)return;const el=document.createElement('div');el.className='flash';el.style.background=`radial-gradient(ellipse at center,transparent 35%,${col} 100%)`;document.body.appendChild(el);el.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:650}).onfinish=()=>el.remove()}
+function flyBall(x,y){if(RM)return;const b=document.createElement('div');b.className='flyball';b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);const dx=innerWidth-x+80,dy=-y-100;
+  b.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.45}px,${dy*1.1}px) scale(1.4) rotate(360deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.5) rotate(720deg)`}],{duration:950,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>b.remove()}
+const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+function countUp(el,to){if(RM||!to){el.textContent=el.dataset.final;return}let n=0;const step=Math.max(45,900/to),t=setInterval(()=>{n++;el.textContent=n+el.dataset.rest;sfx.tick();if(n>=to){clearInterval(t);el.textContent=el.dataset.final}},step)}
+function afterScore(win){const el=document.getElementById('sc');if(el)countUp(el,parseInt(el.dataset.final,10));
+  setTimeout(()=>{if(win){(S.lv==='mlb'?org.grad:org.promote)();noise(2.2,{vol:.18,f:1000,q:.4,at:.3});fireworks(FXC[S.lv],6)}else{sfx.wrong();setTimeout(org.down,500)}},RM?0:950);setTimeout(()=>sfx.stamp(),1150)}
+document.addEventListener('pointermove',e=>{if(S.view!=='home'||RM)return;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;document.querySelectorAll('.px').forEach(g=>{const d=+g.dataset.d;g.style.transform=`translate(${(-dx*d).toFixed(1)}px,${(-dy*d*.5).toFixed(1)}px)`})});
+
+/* ---------- SCENES ---------- */
+const INK='#0d1f33',f0=n=>n.toFixed(0);
+const lg=(id,...s)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${s.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a==null?'':` stop-opacity="${a}"`}/>`).join('')}</linearGradient>`;
+const GLOW=`<radialGradient id="glow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".6"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>`;
+function palm(x,y,s,h=140,c='#2f6b3a',c2='#245a30',t='#6b4f35'){
+  const fr=(a,b,k,col)=>`<path d="M0 0Q${a*.45} ${k} ${a} ${b}Q${a*.5} ${(k*.3+b*.4).toFixed(1)} 0 0Z" fill="${col}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C6 ${-h*.35} -4 ${-h*.7} 4 ${-h}" stroke="${t}" stroke-width="6" fill="none" stroke-linecap="round"/><g transform="translate(4 ${-h})">${fr(-42,18,-22,c2)}${fr(42,18,-22,c2)}${fr(-38,-4,-27,c)}${fr(38,-4,-27,c)}${fr(-20,-25,-30,c)}${fr(20,-25,-30,c)}<ellipse cy="-15" rx="6" ry="17" fill="${c2}"/><circle r="4.5" fill="${t}"/></g></g>`}
+function tower(x,y,glow,d=0){let b='';for(let i=0;i<10;i++)b+=`<circle cx="${x-16+i%5*8}" cy="${y+7+(i>4)*8}" r="2.6"/>`;
+  return `${glow?`<circle class="tw" style="animation-delay:-${d}s" cx="${x}" cy="${y+11}" r="62" fill="url(#glow)"/>`:''}<path d="M${x-2.5} ${y+20}H${x+2.5}L${x+5} 300H${x-5}Z" fill="#c9d1d9"/><path d="M${x} ${y+20}H${x+2.5}L${x+5} 300H${x}Z" fill="#8f9aa6"/><path d="M${x-15} ${y+23}L${x} ${y+36}L${x+15} ${y+23}" stroke="#8f9aa6" stroke-width="2.5" fill="none"/><rect x="${x-23}" y="${y-1}" width="46" height="24" rx="4" fill="#1b2633" stroke="${INK}" stroke-width="2"/><g fill="#fff8d6">${b}</g>`}
+const flag=(x,y,c,h=30,d=0)=>`<rect x="${x-1.2}" y="${y-h}" width="2.4" height="${h}" fill="#e8edf2"/><circle cx="${x}" cy="${y-h}" r="1.8" fill="#ffd24a"/><g transform="translate(${x+1.2} ${y-h+1})"><path class="fl" style="animation-delay:-${d}s" d="M0 0Q7 -3 13 0T26 0V11Q20 14 13 11T0 11Z" fill="${c}" stroke="${INK}" stroke-width="1"/></g>`;
+function dots(r,n,fn,cols,rad){let o='';for(let i=0;i<n;i++){const [x,y]=fn(r);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${cols[Math.floor(r()*cols.length)]}"/>`}return o}
+function crowdPat(r,cols){let o='';for(let j=0;j<2;j++)for(let i=0;i<14;i++)o+=`<circle cx="${(i*6+2.6+r()*1.6).toFixed(1)}" cy="${(j*5.3+3+r()*1.2).toFixed(1)}" r="2.3" fill="${cols[Math.floor(r()*cols.length)]}"/>`;return `<pattern id="cr" width="84" height="15" patternUnits="userSpaceOnUse">${o}<rect y="12.2" width="84" height="2.2" fill="#fff" opacity=".8"/></pattern>`}
+function corners(r,cols,tiers){
+  const cl=dots(r,170,r=>{const x=r()*195;return [x,330+.45*x+r()*(90-.45*x)]},cols,3.2), cr=cl.replace(/cx="([\d.]+)"/g,(m,v)=>`cx="${(1200-v).toFixed(1)}"`);
+  const t=tiers.map((c,i)=>{const y=330+i*24,w=200-i*56;return `<path d="M0 ${y} L${w} 420 H0Z" fill="${c}"/><path d="M1200 ${y} L${1200-w} 420 H1200Z" fill="${c}"/>`}).join('');
+  return `<path d="M-4 330L204 424M1204 330L996 424" stroke="${INK}" stroke-width="9" opacity=".3"/>`+t+cl+cr+`<path d="M0 329L202 420M1200 329L998 420" stroke="#f4f7fa" stroke-width="3.5"/><path d="M0 326.5L206 419.5M1200 326.5L994 419.5" stroke="${INK}" stroke-width="1.6"/>`;
+}
+function cloud(x,y,s,op,sh='#b9d2ea'){return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${op}"><g fill="#fff"><ellipse rx="46" ry="16"/><ellipse cx="-22" cy="-8" rx="22" ry="14"/><ellipse cx="14" cy="-14" rx="26" ry="18"/></g><path d="M-45 3Q0 13 45 3Q36 16 0 16T-45 3Z" fill="${sh}" opacity=".75"/></g>`}
+const base=(x,y)=>`<path d="M${x} ${y-5}l9 5l-9 5l-9 -5Z" fill="#fff" stroke="${INK}" stroke-width="1" stroke-opacity=".5"/>`;
+function field(grass,dirt,inner,short){let st='';for(let i=-10;i<10;i+=2)st+=`M600 480L${600+i*130} 322H${730+i*130}Z`;
+  return `<rect y="314" width="1200" height="106" fill="${grass}"/><path d="${st}" fill="#fff" opacity=".075"/><rect y="314" width="1200" height="8" fill="${dirt}"/><rect y="314" width="1200" height="3" fill="${INK}" opacity=".22"/>
+  <ellipse cx="600" cy="520" rx="560" ry="160" fill="${dirt}" stroke="${INK}" stroke-opacity=".2" stroke-width="3"/><ellipse cx="600" cy="528" rx="540" ry="160" fill="#fff" opacity=".07"/>
+  <path d="M600 388L796 401L600 446L404 401Z" fill="${inner}" stroke="${inner}" stroke-width="12" stroke-linejoin="round"/><path d="M600 388L698 394.5L502 423.5L404 401Z" fill="#fff" opacity=".08"/>
+  <path d="${short?'M600 470L318 389.6M600 470L882 389.6':'M600 470L60 316M600 470L1140 316'}" stroke="#fff" stroke-width="3" opacity=".9"/>
+  ${base(600,372)}${base(859,396)}${base(341,396)}<ellipse cx="600" cy="411" rx="36" ry="9.5" fill="${dirt}" stroke="${INK}" stroke-opacity=".18" stroke-width="2"/><rect x="592" y="408" width="16" height="3.4" fill="#fff"/>`}
+const wall=(c,cap)=>{let s='';for(let x=20;x<1200;x+=40)s+=`M${x} 300V313`;return `<rect x="-5" y="296" width="1210" height="18" fill="${c}" stroke="${INK}" stroke-width="2"/><path d="${s}" stroke="${INK}" stroke-width="1.3" opacity=".3"/><rect y="297" width="1200" height="3.4" fill="${cap}"/>`};
+const fpole=(x,d)=>`<rect x="${d>0?x+3:x-13}" y="200" width="13" height="50" fill="#ffd24a" opacity=".45" stroke="#ffd24a" stroke-width="1.5"/><rect x="${x-2.5}" y="196" width="6" height="120" fill="#ffd24a" stroke="${INK}" stroke-width="1.6"/>`;
+const team=(j,cap,p='#e9edf2')=>[[300,338],[600,335],[900,338],[505,378],[695,378],[378,390],[822,390],[600,403]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(${(.72+(y-330)/190).toFixed(2)})"><ellipse cy="10" rx="7" ry="2" fill="${INK}" opacity=".28"/><rect x="-3" y="2" width="6" height="7.5" rx="1.5" fill="${p}"/><rect x="-4" y="-6" width="8" height="10" rx="3" fill="${j}"/><circle cy="-9.5" r="3.6" fill="#e8b98f"/><path d="M-3.8 -10a3.8 3.8 0 0 1 7.6 0h2.4v1.5h-10z" fill="${cap}"/></g>`).join('');
+const hex=cx=>{const p=(w,h,k)=>`M${cx-w} ${196-h}H${cx+w}L${cx+w+k} 196L${cx+w} ${196+h}H${cx-w}L${cx-w-k} 196Z`;
+  return `<path d="M${cx-30} 240V282M${cx+30} 240V282" stroke="${INK}" stroke-width="11"/><path d="M${cx-30} 240V282M${cx+30} 240V282" stroke="#b8c2cd" stroke-width="7"/><path d="${p(70,48,30)}" fill="#0e1a26" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/><path d="${p(70,48,30)}" fill="#0e1a26" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/><path d="${p(63,41,25.5)}" fill="none" stroke="#f6c343" stroke-width="1.5" opacity=".5"/>`};
+function pav(x0,tile,roof,wallc){
+  let top='',bot='',col='';for(let i=0;i<=14;i++){const x=x0+30*i,y=i%2?247:262;top+=`${i?'L':'M'}${x} ${y}`;bot=`L${x} ${y+9}`+bot;if(!(i%2))col+=`M${x} ${y+9}V300`}
+  const R=tile?`<path d="M${x0-8} 266L${x0+12} 247H${x0+408}L${x0+428} 266Z" fill="${roof}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="${Array.from({length:27},(_,i)=>`M${x0+15+i*15} 249V265`).join('')}" stroke="${INK}" stroke-width="1.3" opacity=".3"/><rect x="${x0-6}" y="263" width="432" height="3" fill="${INK}" opacity=".35"/>`
+    :`<path d="${top}${bot}Z" fill="${roof}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+  return `<path d="${top}V300H${x0}Z" fill="${wallc}"/><g transform="translate(${x0} 270)"><rect width="420" height="30" fill="url(#cr)"/></g><path d="${col}" stroke="#fff" stroke-width="2" opacity=".4"/><rect x="${x0}" y="264" width="420" height="7" fill="${INK}" opacity=".3"/>${R}`}
+const SV=(cls,body,label)=>`<svg class="scene ${cls||''}" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${body}</svg>`;
+
+function sMLB(cls){
+  const r=rng(11),cols=['#ffffff','#005A9C','#E03A3E','#0d1f33','#f6c343','#7fb8ea','#ffffff'];
+  let city='';for(let x=470;x<728;){const w=11+r()*12,h=14+r()*20+40*Math.max(0,1-Math.abs(x+w/2-600)/105);city+=`<rect x="${f0(x)}" y="${f0(250-h)}" width="${f0(w)}" height="${f0(h)}"/>`;x+=w+1}
+  const trees=dots(r,30,r=>[448+r()*304,249+r()*12],['#4f7a45','#5d8a50','#456e3e'],9);
+  return SV(cls,`<defs>${lg('sky',[0,'#3c88d2'],[.62,'#a9d3f2'],[1,'#e6f3fb'])}${lg('grass',[0,'#46a352'],[1,'#2b7a37'])}${lg('haze',[0,'#fff',0],[1,'#fff',.6])}${crowdPat(r,cols)}</defs>
+  <rect width="1200" height="420" fill="url(#sky)"/>
+  <circle cx="1010" cy="70" r="92" fill="#fff6d0" opacity=".22"/><circle cx="1010" cy="70" r="64" fill="#fff6d0" opacity=".45"/><circle cx="1010" cy="70" r="41" fill="#fffbe6"/>
+  <g class="px" data-d="5"><g class="drift">${cloud(160,70,1.2,.92)}${cloud(520,46,.9,.82)}${cloud(780,100,1.1,.88)}${cloud(1290,60,1.2,.9)}</g></g>
+  <g class="px" data-d="9"><path d="M0 190L70 168L180 190L290 140L440 180L560 132L700 178L850 140L1010 184L1120 150L1200 170V280H0Z" fill="#c2d5ea"/>
+  <path d="M0 200 L110 150 L230 178 L370 112 L520 165 L650 100 L800 152 L930 116 L1070 168 L1200 136 V280 H0Z" fill="#a4bedc"/>
+  <path d="M110 150L230 178L168 204L128 176ZM370 112L520 165L440 196L392 152ZM650 100L800 152L716 188L672 142ZM930 116L1070 168L996 196L952 152Z" fill="#8eabce"/>
+  <g fill="#ffffff" opacity=".95"><path d="M348 124 L370 112 L394 125 L380 130 L370 124 L358 131Z"/><path d="M626 113 L650 100 L676 114 L660 119 L650 112 L638 120Z"/><path d="M908 127 L930 116 L954 128 L940 133 L930 127 L918 133Z"/></g>
+  <rect y="130" width="1200" height="130" fill="url(#haze)"/><g fill="#93adc9">${city}</g><rect x="460" y="200" width="280" height="52" fill="url(#haze)" opacity=".5"/>
+  <path d="M0 238 Q180 196 380 230 T790 220 T1200 226 V290 H0Z" fill="#8aa774"/><path d="M0 252 Q260 228 520 250 T1200 246 V300 H0Z" fill="#6f8f5c"/></g><g class="px" data-d="14">
+  ${palm(102,294,.82,160)}${palm(386,294,.9,172)}${palm(466,296,.62,150)}${palm(734,296,.62,150)}${palm(814,294,.9,172)}${palm(1098,294,.82,160)}
+  ${tower(50,128)}${tower(430,128)}${tower(770,128)}${tower(1150,128)}
+  ${trees}<rect x="528" y="256" width="144" height="44" fill="#1f5134" stroke="${INK}" stroke-width="2"/><path d="M528 268H672M528 280H672" stroke="#17402a" stroke-width="2"/>
+  ${['#005A9C','#fff','#E03A3E','#ffd24a','#005A9C'].map((c,i)=>flag(544+i*28,256,c,i==2?34:26,i*.45)).join('')}
+  ${pav(25,0,'#f4f7fa','#0a4f8f')}${pav(755,0,'#f4f7fa','#0a4f8f')}${hex(235)}${hex(965)}
+  <g font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="30" fill="#f6c343" text-anchor="middle"><text x="235" y="206">CLASS IS</text><text x="965" y="206">IN SESSION</text></g>
+  </g>${wall('#005A9C','#ffd24a')}${fpole(60,1)}${fpole(1140,-1)}
+  ${field('url(#grass)','#c98b5a','#3f9a4b')}${team('#fff','#005A9C')}
+  <g class="px" data-d="24">${corners(r,cols,['#f2c230','#ee8a2c','#2bb3b1','#5fa3dd'])}</g>
+  <g class="mo"><circle r="10" fill="#fff" stroke="#e04848" stroke-width="2"><animateMotion dur="3.2s" repeatCount="1" fill="freeze" path="M600 400 Q660 20 1080 120"/></circle></g>`,'A sunny ballpark with hexagonal scoreboards, palm trees and a packed crowd');
+}
+function sAA(cls){
+  const r=rng(41),cols=['#ffffff','#005A9C','#7fb8ea','#0d1f33','#ffffff','#ffd24a'];let fw='',st='';
+  [[235,80,'#ffd24a',1],[600,58,'#ffffff',.85],[965,84,'#7fb8ea',1],[452,112,'#ff6a6e',.72],[748,108,'#ffd24a',.72]].forEach(([x,y,c,s],k)=>{let o='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2,cs=Math.cos(a),sn=Math.sin(a);o+=`<path d="M${f0(cs*12)} ${f0(sn*12)}L${f0(cs*44)} ${f0(sn*44)}"/><circle cx="${f0(cs*52)}" cy="${f0(sn*52)}" r="3.4"/>`}
+    fw+=`<g transform="translate(${x} ${y}) scale(${s})"><g class="fw" style="animation-duration:${(2.8+k*.5).toFixed(1)}s;animation-delay:-${(k*.9).toFixed(1)}s" stroke="${c}" fill="${c}" stroke-width="3.5" stroke-linecap="round">${o}<circle r="5" fill="#fff" stroke="none"/></g></g>`});
+  for(let i=0;i<46;i++)st+=`<circle${i%6?'':' class="tw" style="animation-delay:-'+i/9+'s"'} cx="${f0(r()*1200)}" cy="${f0(r()*150)}" r="${(r()*1.3+.5).toFixed(1)}" opacity="${(r()*.5+.35).toFixed(2)}"/>`;
+  const fest=(x0,y0,cx,cy,x1,y1)=>{let b='';for(let i=1;i<10;i++){const t=i/10,u=1-t;b+=`<circle${i%2?' class="tw"':''} cx="${f0(u*u*x0+2*u*t*cx+t*t*x1)}" cy="${f0(u*u*y0+2*u*t*cy+t*t*y1+3)}" r="3.2" fill="${['#ffd24a','#fff','#ff6a6e'][i%3]}"/>`}return `<path d="M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}" stroke="#0d1430" stroke-width="1.6" fill="none"/>${b}`};
+  const P=['#141a40','#0f1433','#141a40'];
+  return SV(cls,`<defs>${lg('dsky',[0,'#0a1a45'],[.3,'#2b3c82'],[.47,'#7a5a9a'],[.58,'#f08a5d'],[.68,'#ffc98a'])}${GLOW}${lg('dgrass',[0,'#3f9a4b'],[1,'#22652e'])}${crowdPat(r,cols)}</defs>
+  <rect width="1200" height="420" fill="url(#dsky)"/><g fill="#fff">${st}</g>
+  <circle cx="600" cy="222" r="84" fill="#ffd9a0" opacity=".3"/><circle cx="600" cy="222" r="52" fill="#ffe9bd"/>${fw}
+  <path d="M0 214L90 172L170 200L300 148L420 196L520 168L600 200L700 158L830 204L960 156L1080 198L1200 166V290H0Z" fill="#5d4a88"/>
+  <path d="M90 172L170 200L128 214ZM300 148L420 196L340 206ZM700 158L830 204L744 208ZM960 156L1080 198L1000 206Z" fill="#4c3d7a"/>
+  <path d="M0 236 Q180 196 380 230 T790 220 T1200 226 V290 H0Z" fill="#2c356e"/><path d="M0 252 Q260 228 520 250 T1200 246 V300 H0Z" fill="#1d2552"/>
+  ${palm(102,294,.82,160,...P)}${palm(386,294,.9,172,...P)}${palm(466,296,.62,150,...P)}${palm(734,296,.62,150,...P)}${palm(814,294,.9,172,...P)}${palm(1098,294,.82,160,...P)}
+  ${tower(50,128,1)}${tower(430,128,1,1.2)}${tower(770,128,1,.6)}${tower(1150,128,1,1.8)}
+  <path d="M512 300V270H552V258Q560 240 580 240Q582 222 600 216Q618 222 620 240Q640 240 648 258V270H688V300Z" fill="#171c46" stroke="#0d1430" stroke-width="2"/>
+  <circle cx="600" cy="243" r="9.5" fill="#ffe9bd"/><path d="M595 247Q595 238 600 237Q605 238 605 247ZM598 248h4v2h-4Z" fill="#171c46"/><path d="M512 270H552M648 270H688M552 258H648" stroke="#c8553a" stroke-width="3.5"/>
+  <path d="${[526,548,646,668].map(x=>`M${x} 300V287a6 6 0 0 1 12 0V300Z`).join('')}M589 300V282a11 11 0 0 1 22 0V300Z" fill="#ffc46a"/>
+  ${fest(335,196,470,268,560,244)}${fest(865,196,730,268,640,244)}
+  ${pav(25,1,'#c8553a','#0a3f78')}${pav(755,1,'#c8553a','#0a3f78')}${hex(235)}${hex(965)}
+  <g font-family="Barlow Condensed, sans-serif" font-weight="800" text-anchor="middle"><text x="235" y="190" font-size="22" fill="#7fb8ea">DODGERS 1</text><text x="235" y="220" font-size="22" fill="#9aa3a8">GIANTS 0</text><text x="965" y="206" font-size="30" fill="#f6c343">PAYBACK</text></g>
+  ${wall('#0b3f80','#E03A3E')}${fpole(60,1)}${fpole(1140,-1)}
+  ${field('url(#dgrass)','#c98b5a','#3a9146')}${team('#fff','#005A9C')}
+  ${corners(r,cols,['#f2c230','#ee8a2c','#2bb3b1','#5fa3dd'])}`,'A dusk ballpark under fireworks with a scoreboard reading Dodgers 1, Giants 0 and Payback');
+}
+function sAAA(cls){
+  const r=rng(5);let stars='',far='',city='',heads='',flash='',bulbs='',wst='';
+  for(let i=0;i<80;i++)stars+=`<circle${i%9?'':' class="tw" style="animation-delay:-'+i/12+'s"'} cx="${f0(r()*1200)}" cy="${f0(r()*200)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
+  for(let x=-10;x<1200;){const w=40+r()*50,h=40+r()*70;far+=`<rect x="${f0(x)}" y="${f0(292-h-60)}" width="${f0(w)}" height="${f0(h+60)}"/>`;x+=w+r()*30}
+  for(let x=0;x<1200;){const w=30+r()*50,h=50+r()*120,t=r();city+=`<rect x="${f0(x)}" y="${f0(300-h)}" width="${f0(w)}" height="${f0(h)}" fill="#14294d"/><rect x="${f0(x)}" y="${f0(300-h)}" width="4" height="${f0(h)}" fill="#1d3a66"/>`+(t<.3?`<rect x="${f0(x+w/2-1)}" y="${f0(286-h)}" width="2" height="14" fill="#14294d"/>`:t<.5?`<rect x="${f0(x+5)}" y="${f0(294-h)}" width="${f0(w-10)}" height="6" fill="#14294d"/>`:'');
+    for(let wy=300-h+10;wy<290;wy+=14)for(let wx=x+8;wx<x+w-8;wx+=12)if(r()<.35)city+=`<rect x="${f0(wx)}" y="${f0(wy)}" width="6" height="7" fill="${r()<.2?'#9fd6ff':'#ffd27a'}" opacity=".85"/>`;x+=w+4}
+  const pap=(x,y,s,cam)=>`<g transform="translate(${x} ${f0(y)}) scale(${s})"><circle r="10" fill="#0a1426"/><rect x="-14" y="8" width="28" height="34" rx="10" fill="#0a1426"/>${cam?`<path d="M6 12L15 -6" stroke="#0a1426" stroke-width="6" stroke-linecap="round"/><rect x="8" y="-17" width="17" height="11" rx="2" fill="#22324e"/><circle cx="16.5" cy="-11.5" r="3.4" fill="#5f7aa3"/>`:''}</g>`;
+  for(let x=-10;x<1220;x+=27){if(x>498&&x<702)continue;const y=386+r()*6;heads+=pap(x+13,y,.8,r()<.3)}
+  for(let x=-10;x<1220;x+=26){if(x>470&&x<730)continue;const y=402+r()*8,c=r()<.36;heads+=pap(x,y,1,c);
+    if(c)flash+=`<g transform="translate(${x+16} ${f0(y-12)})"><g class="fz" style="animation-delay:-${(r()*3.4).toFixed(1)}s"><circle r="17" fill="#fff" opacity=".28"/><path d="M0 -19 L4 -4 L19 0 L4 4 L0 19 L-4 4 L-19 0 L-4 -4Z" fill="#fff"/></g></g>`}
+  for(let i=0;i<=26;i++)bulbs+=`<g${i%2?' class="tw"':''}><circle cx="${450+i*11.5}" cy="176" r="3"/><circle cx="${450+i*11.5}" cy="268" r="3"/></g>`;
+  const star=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -10L2.9 -3.1L10 -3.1L4.3 1.6L6.2 9L0 4.8L-6.2 9L-4.3 1.6L-10 -3.1L-2.9 -3.1Z"/>`;
+  for(let x=30;x<1200;x+=60)wst+=star(x,307,.52);
+  const P=['#0a1a36','#081429','#0a1a36'],post=(x,y,h)=>`<rect x="${x-2.5}" y="${y-h}" width="5" height="${h}" fill="#d9a93a" stroke="#7a5a12" stroke-width="1"/><circle cx="${x}" cy="${y-h-3}" r="4.5" fill="#f6c343" stroke="#7a5a12" stroke-width="1"/><ellipse cx="${x}" cy="${y}" rx="8" ry="2.6" fill="#b8892a"/>`;
+  return SV(cls,`<defs>${lg('nsky',[0,'#050f2b'],[.55,'#1a3a70'],[.75,'#3a4f8a'])}${GLOW}${lg('ngrass',[0,'#3a9a4a'],[1,'#1f6a2e'])}${lg('carp',[0,'#e8474f'],[1,'#b01822'])}</defs>
+  <rect width="1200" height="420" fill="url(#nsky)"/>${stars}
+  <circle cx="1040" cy="80" r="60" fill="#f3efdc" opacity=".12"/><circle cx="1040" cy="80" r="36" fill="#f3efdc"/><circle cx="1028" cy="72" r="6" fill="#ddd8c0"/><circle cx="1050" cy="92" r="4" fill="#ddd8c0"/><circle cx="1054" cy="70" r="3" fill="#ddd8c0"/>
+  <g class="mo" opacity=".16" fill="#fff6d0"><path d="M330 320 L220 -20 L290 -20Z"><animateTransform attributeName="transform" type="rotate" values="-12 330 320;12 330 320;-12 330 320" dur="9s" repeatCount="indefinite"/></path><path d="M870 320 L930 -20 L1000 -20Z"><animateTransform attributeName="transform" type="rotate" values="10 870 320;-14 870 320;10 870 320" dur="11s" repeatCount="indefinite"/></path></g>
+  <path d="M0 196 Q130 150 270 176 T520 170 T820 156 T1200 186 V300 H0Z" fill="#132c55"/>
+  <path d="M252 176L258 96L264 176M254 150H262M255.5 124H260.5" stroke="#27467a" stroke-width="2.4" fill="none"/><circle class="tw" cx="258" cy="94" r="3.4" fill="#ff5a5e"/>
+  <g transform="translate(896 150)" fill="#1d3a6a"><path d="M-15 22L-10 -14M15 22L10 -14M-13 6H13M-12 6L11 -8M12 6L-11 -8" stroke="#1d3a6a" stroke-width="3" fill="none"/><rect x="-17" y="-40" width="34" height="27" rx="4"/><path d="M-19 -39L0 -52L19 -39Z"/></g>
+  <path d="M0 214 Q200 166 420 204 T820 186 T1200 204 V300 H0Z" fill="#0f2445"/><g fill="#1a3564" opacity=".8">${far}</g>${city}
+  ${palm(64,300,.8,170,...P)}${palm(214,300,.7,150,...P)}${palm(392,300,.8,186,...P)}${palm(808,300,.8,186,...P)}${palm(986,300,.7,150,...P)}${palm(1136,300,.8,170,...P)}
+  ${tower(120,120,1)}${tower(1080,120,1,1.5)}
+  <path d="M470 272V300M730 272V300" stroke="#0e1a26" stroke-width="12"/>
+  <path d="M600 127l5.6 12.4l13.5 1.5l-10 9.2l2.7 13.3l-11.8 -6.7l-11.8 6.7l2.7 -13.3l-10 -9.2l13.5 -1.5Z" fill="#f6c343" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="440" y="168" width="320" height="108" rx="8" fill="#0e1a26" stroke="${INK}" stroke-width="10"/><rect x="440" y="168" width="320" height="108" rx="8" fill="#0e1a26" stroke="#E03A3E" stroke-width="4.5"/><g fill="#ffd27a">${bulbs}</g>
+  <g font-family="Barlow Condensed, sans-serif" font-weight="800" text-anchor="middle"><text x="600" y="218" font-size="34" fill="#f6c343">GOSSIP LEAGUE</text><text x="600" y="252" font-size="20" fill="#fff">BURBANK PAPARAZZI</text></g>
+  ${wall('#005A9C','#ffd24a')}<g fill="#ffd24a">${wst}</g>
+  ${field('url(#ngrass)','#b97a4a','#2f8a3f')}
+  <path d="M556 316H644L728 420H472Z" fill="#7a1520"/><path d="M560 316H640L720 420H480Z" fill="url(#carp)"/><path d="M586 316H614L640 420H560Z" fill="#fff" opacity=".1"/><path d="M566 318L492 420M634 318L708 420" stroke="#f6c343" stroke-width="2.5" opacity=".85"/>
+  <path d="M549 310Q538 334 527 334M527 334Q512 368 497 366M651 310Q662 334 673 334M673 334Q688 368 703 366" stroke="#7a1520" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${post(549,336,26)}${post(651,336,26)}${post(527,368,34)}${post(673,368,34)}${post(497,408,42)}${post(703,408,42)}
+  ${heads}${flash}`,'A night ballpark with paparazzi camera flashes, a red carpet and a marquee reading Gossip League');
+}
+function sFog(cls){
+  const r=rng(23),cols=['#3a3a3a','#FD5A1E','#f3ead8','#555','#FD5A1E','#f3ead8'];
+  let gulls='',far='';[[180,70,1],[230,90,.8],[860,60,1],[905,82,.8],[560,50,.7],[1120,112,.9]].forEach(([x,y,s])=>gulls+=`<path transform="translate(${x} ${y}) scale(${s})" d="M-13 1Q-6 -9 0 0Q6 -9 13 1" stroke="#3a4650" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
+  for(let x=4;x<270;){const w=12+r()*16,h=12+r()*30;far+=`<rect x="${f0(x)}" y="${f0(236-h)}" width="${f0(w)}" height="${f0(h)}"/>`;x+=w+1}
+  const cab=x=>{if(x<302){const t=(x-100)/202;return 216-110*t*t}if(x<622){const t=(x-302)/320;return 106+4*112*t*(1-t)}const t=(840-x)/218;return 216-110*t*t};
+  let hang='';for(let x=124;x<=820;x+=22){if(Math.abs(x-302)<10||Math.abs(x-622)<10)continue;hang+=`M${x} ${cab(x).toFixed(0)}V215`}
+  const tw=x=>`<rect x="${x-9}" y="100" width="8" height="176" fill="#c8402e"/><rect x="${x+1}" y="100" width="8" height="176" fill="#a93422"/>${[112,138,168,196].map(y=>`<rect x="${x-10}" y="${y}" width="20" height="6" fill="#c8402e"/>`).join('')}<rect x="${x-11}" y="96" width="22" height="5" fill="#a93422"/><rect x="${x-9}" y="232" width="18" height="34" fill="#c8402e" opacity=".3"/>`;
+  const fog=(l,op)=>`<g fill="#fff" opacity="${op}">${l.map(([x,y,w,h])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h||20}"/>`).join('')}</g>`;
+  const lion=(x,y,s,fl)=>`<g transform="translate(${x} ${y}) scale(${fl?-s:s} ${s})"><path d="M-17 0Q-13 -10 -2 -9Q3 -16 6 -24Q9 -30 14 -27Q17 -24 12 -20Q10 -12 10 -5Q10 -1 6 0Z" fill="#5d4838"/><path d="M-24 0Q-19 -5 -13 -2L-12 0Z" fill="#5d4838"/><path d="M2 0Q6 -6 9 -3L9 0Z" fill="#46362a"/><circle cx="11" cy="-25.5" r="1" fill="#fff"/></g>`;
+  const boat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M1 -1V-24L13 -3Z" fill="#fff"/><path d="M-1 -3V-19L-10 -3Z" fill="#e3e9ee"/><path d="M-13 -1H15L11 4H-9Z" fill="#33414d"/></g>`;
+  let arch='';for(let x=636;x<1190;x+=47)arch+=`M${x} 300V287a8 8 0 0 1 16 0V300Z`;
+  return SV(cls,`<defs>${lg('fsk',[0,'#7f96aa'],[.6,'#d5dde3'],[1,'#e8edf0'])}${lg('fgrass',[0,'#3f9a4b'],[1,'#2a7537'])}${lg('fwat',[0,'#7d97aa'],[1,'#3f6787'])}${GLOW}${crowdPat(r,cols)}</defs>
+  <rect width="1200" height="420" fill="url(#fsk)"/><circle cx="170" cy="74" r="56" fill="#fff" opacity=".25"/><circle cx="170" cy="74" r="30" fill="#fff" opacity=".7"/>${gulls}
+  <path d="M0 214 Q140 170 300 204 T640 190 T960 184 T1200 200 V250 H0Z" fill="#a9b9b8"/><g fill="#98a9b3">${far}</g>
+  ${fog([[240,196,260,16],[760,186,300,14],[1150,200,200,14]],.5)}
+  <path d="M0 226 Q200 196 420 220 T900 206 T1200 218 V250 H0Z" fill="#7d9387"/><path d="M830 250Q900 200 1010 214T1200 196V250Z" fill="#6c8479"/>
+  <rect y="232" width="1200" height="70" fill="url(#fwat)"/><g stroke="#ffffff" stroke-width="2" opacity=".4" stroke-linecap="round"><path d="M60 250h40M240 262h60M520 248h50M700 244h30M1090 262h50M380 266h50M130 240h30M450 256h24"/></g>
+  <g transform="translate(-40 0)"><path d="M1096 240Q1112 226 1136 230Q1158 232 1168 240Z" fill="#5f766c"/><path d="M1124 230L1127 204H1135L1138 230Z" fill="#f3ead8" stroke="${INK}" stroke-width="1.2"/><rect x="1126.5" y="212" width="9" height="5" fill="#FD5A1E"/><rect x="1126" y="197" width="10" height="7" fill="#1c1c1c"/><circle class="tw" cx="1131" cy="200" r="13" fill="url(#glow)"/><circle class="tw" cx="1131" cy="200.5" r="2.6" fill="#fff6c8"/></g>
+  ${tw(302)}${tw(622)}<rect x="100" y="213" width="740" height="8" fill="#c8402e"/><rect x="100" y="219" width="740" height="2.5" fill="#a93422"/>
+  <path d="M100 216 Q201 216 302 106 Q462 330 622 106 Q731 216 840 216" stroke="#c8402e" stroke-width="3.2" fill="none"/><path d="${hang}" stroke="#c8402e" stroke-width="1.5"/>
+  <circle class="tw" cx="302" cy="94" r="2.8" fill="#ff5a5e"/><circle class="tw" style="animation-delay:-1.5s" cx="622" cy="94" r="2.8" fill="#ff5a5e"/>
+  ${boat(135,258,1)}${boat(262,245,.6)}
+  <g transform="translate(482 262)"><rect x="-44" y="-3" width="88" height="7" rx="2" fill="#8a6a48" stroke="#4a3626" stroke-width="1.2"/><path d="M-30 -3V4M-10 -3V4M10 -3V4M30 -3V4" stroke="#4a3626" stroke-width="1"/>${lion(-16,-3,1.15)}${lion(24,-3,.95,1)}</g>
+  <g transform="translate(352 263)"><ellipse rx="17" ry="3.6" fill="#FD5A1E" stroke="${INK}" stroke-width="1"/><circle cy="-6" r="3.6" fill="#1c1c1c"/><path d="M-12 -9L10 -1" stroke="#1c1c1c" stroke-width="1.6"/></g>
+  <g class="drift">${fog([[100,172,250,20],[520,150,300,17],[930,128,280,16],[1300,170,280,20],[700,228,340,9],[1260,232,240,8]],.5)}</g>${fog([[330,236,300,8],[1010,120,240,12]],.4)}
+  ${tower(40,150,1)}
+  <rect x="-4" y="270" width="624" height="30" fill="#1c1c1c" stroke="${INK}" stroke-width="2"/><g transform="translate(0 270)"><rect width="620" height="30" fill="url(#cr)"/></g>
+  ${[70,200,400,560].map((x,i)=>flag(x,270,i%2?'#1c1c1c':'#FD5A1E',24,i*.5)).join('')}
+  <rect x="620" y="268" width="584" height="32" fill="#8a3b2a" stroke="${INK}" stroke-width="2"/><path d="M620 277H1200M620 285H1200M620 293H1200" stroke="#6e2c1f" stroke-width="1"/><path d="${arch}" fill="#3d1a14"/><rect x="620" y="267" width="580" height="4.5" fill="#d9c9ae"/>
+  <path d="M800 250V272M1020 250V272" stroke="#3a3a3a" stroke-width="9"/><circle cx="910" cy="130" r="15" fill="#f3ead8" stroke="#1c1c1c" stroke-width="4"/><path d="M910 121V130L916 134" stroke="#1c1c1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  ${flag(774,140,'#FD5A1E',22,.3)}${flag(1046,140,'#FD5A1E',22,.9)}
+  <rect x="760" y="140" width="300" height="110" rx="6" fill="#1c1c1c" stroke="${INK}" stroke-width="10"/><rect x="760" y="140" width="300" height="110" rx="6" fill="#1c1c1c" stroke="#FD5A1E" stroke-width="4.5"/><path d="M778 186H1042" stroke="#FD5A1E" stroke-width="1.5" opacity=".5"/>
+  <g font-family="Barlow Condensed, sans-serif" font-weight="800"><text x="910" y="176" font-size="28" fill="#FD5A1E" text-anchor="middle">RIVALRY WEEK</text>
+  <text x="790" y="212" font-size="22" fill="#f3ead8">GIANTS</text><text x="1030" y="212" font-size="24" fill="#FD5A1E" text-anchor="end">1</text>
+  <text x="790" y="238" font-size="22" fill="#9aa3a8">DODGERS</text><text x="1030" y="238" font-size="24" fill="#9aa3a8" text-anchor="end">0</text></g>
+  ${wall('#FD5A1E','#1c1c1c')}${fpole(60,1)}${fpole(1140,-1)}
+  ${field('url(#fgrass)','#b9825a','#3a9146')}${team('#f3ead8','#1c1c1c','#d9d2c2')}
+  ${corners(r,cols,['#3a3a3a','#2a2a2a','#FD5A1E','#1c1c1c'])}`,'A foggy bayside ballpark with an orange suspension bridge and a scoreboard reading Rivalry Week, Giants 1, Dodgers 0');
+}
+function sA(cls){
+  const r=rng(77);let planks='',fans='',blades='',tufts='';
+  for(let i=0;i<5;i++){const y=300+i*14;planks+=`<rect x="${40+i*14}" y="${y}" width="${300-i*28}" height="10" fill="#a8743f" stroke="#5b4636" stroke-width="1"/><rect x="${40+i*14}" y="${y}" width="${300-i*28}" height="3" fill="#cf9a5c"/>`}
+  [[90,296],[150,310],[250,296],[205,324],[120,338],[285,310],[175,352]].forEach(([x,y],i)=>{fans+=`<circle cx="${x}" cy="${y-8}" r="6" fill="${['#0d1f33','#E03A3E','#005A9C'][i%3]}"/><rect x="${x-7}" y="${y-3}" width="14" height="10" rx="4" fill="${['#f6c343','#fff','#2bb3b1'][i%3]}"/>`});
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2,p=d=>`${f0(Math.cos(a+d)*21)} ${f0(Math.sin(a+d)*21)}`;blades+=`M0 0L${p(-.2)}L${p(.2)}Z`}
+  for(let i=0;i<34;i++){const x=f0(350+r()*840),y=f0(308+r()*44);tufts+=`M${x} ${y}l-4 -7M${x} ${y}l1 -9M${x} ${y}l5 -6`}
+  const cactus=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-90" width="20" height="96" rx="10" fill="#4f7d4a"/><path d="M-10 -40 H-28 V-70 M10 -52 H26 V-78" stroke="#4f7d4a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M-4 -84V2M-29 -68V-48M25 -76V-58" stroke="#7fa66f" stroke-width="2.6" stroke-linecap="round" opacity=".8"/><circle cx="1" cy="-91" r="4" fill="#ff8fa3"/><circle cx="26" cy="-84" r="3" fill="#ff8fa3"/></g>`;
+  const tpole=(x,h)=>`<path d="M${x} 284V${284-h}M${x-11} ${290-h}H${x+11}" stroke="#5b4636" stroke-width="3.4" stroke-linecap="round"/>`;
+  return SV(cls,`<defs>${lg('gsky',[0,'#ee7440'],[.5,'#f9b766'],[.7,'#fde6ad'])}<pattern id="chain" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0 L14 14 M14 0 L0 14" stroke="#7d8790" stroke-width="1.4"/></pattern>${lg('shade',[0,'#7a3a1e',0],[1,'#7a3a1e',.35])}<clipPath id="sunc"><circle cx="330" cy="238" r="70"/></clipPath></defs>
+  <rect width="1200" height="420" fill="url(#gsky)"/>
+  <circle cx="330" cy="238" r="124" fill="#fff1c4" opacity=".28"/><circle cx="330" cy="238" r="96" fill="#fff1c4" opacity=".5"/><circle cx="330" cy="238" r="70" fill="#fff6d8"/>
+  <g fill="#f9b766" opacity=".9" clip-path="url(#sunc)"><rect x="250" y="206" width="160" height="3"/><rect x="250" y="218" width="160" height="4.5"/><rect x="250" y="232" width="160" height="6"/></g>
+  <path d="M700 96q7 -8 13 0q7 -8 13 0M756 124q6 -7 11 0q6 -7 11 0" stroke="#5b3a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M0 240H40L52 212H128L138 240H420L432 198H462L468 166H490L496 198H528L542 240H870L886 216H1010L1024 240H1200V284H0Z" fill="#eba571"/>
+  <path d="M0 250 L80 250 L100 200 L240 200 L262 250 L520 250 L540 214 L700 214 L724 250 L1200 250 V290 H0Z" fill="#d9895a"/><path d="M96 212H245M92 224H250M536 224H705M532 234H712" stroke="#c4744a" stroke-width="3"/>
+  <path d="M200 200H240L262 250H216ZM664 214H700L724 250H682Z" fill="#c4744a"/>
+  <path d="M600 262 L640 226 L820 226 L850 262 L1200 262 V300 H0 V262Z" fill="#c26b3f"/><path d="M780 226H820L850 262H806Z" fill="#a95a33"/>
+  ${tpole(36,60)}${tpole(170,52)}${tpole(286,46)}<path d="M25 232Q103 250 159 240M47 232Q110 248 181 240M159 240Q226 254 275 246M181 240Q236 252 297 246" stroke="#5b4636" stroke-width="1.3" fill="none"/>
+  <rect x="0" y="280" width="1200" height="140" fill="#e4b27a"/><rect y="280" width="1200" height="26" fill="url(#shade)"/>
+  ${cactus(26,292,.5)}${cactus(1172,290,.55)}
+  <g transform="translate(476 286)"><path d="M-15 0L-3 -92M15 0L3 -92M-12 -26H12M-8 -56H8M-12 -26L8 -56M12 -26L-8 -56M-15 0L12 -26M15 0L-12 -26" stroke="#5b4636" stroke-width="3" fill="none"/><path d="M0 -96H22L32 -106V-86L22 -96" fill="#8a5a33" stroke="#5b4636" stroke-width="2"/><g transform="translate(0 -96)"><g class="sp"><circle r="21" fill="none" stroke="#5b4636" stroke-width="2"/><path d="${blades}" fill="#7a5a40"/></g><circle r="3.4" fill="#5b4636"/></g></g>
+  <g transform="translate(960 0)"><path d="M-42 286L-30 150M42 286L30 150M-33 190H33M-37 236H37M-33 190L37 236M33 190L-37 236M0 150V286" stroke="#5b4636" stroke-width="5" fill="none"/><path d="M48 286V160M48 180H40M48 204H40M48 228H40M48 252H40" stroke="#5b4636" stroke-width="2.4"/><rect x="-66" y="96" width="132" height="58" rx="8" fill="#ece4cf" stroke="#5b4636" stroke-width="3"/><path d="M-66 108H66M-66 142H66" stroke="#b9ac8c" stroke-width="2.4"/><path d="M-72 98 Q0 54 72 98Z" fill="#c9bfa6" stroke="#5b4636" stroke-width="3" stroke-linejoin="round"/><circle cy="70" r="4" fill="#5b4636"/><text x="0" y="132" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="19" fill="#8a4b2a">TUMBLEWEED JCT</text></g>
+  ${cactus(1110,300,1)}
+  <path d="M640 262V300M766 262V300" stroke="#5b4636" stroke-width="9"/><rect x="580" y="186" width="250" height="78" fill="#3f6b3a" stroke="${INK}" stroke-width="11"/><rect x="580" y="186" width="250" height="78" fill="#3f6b3a" stroke="#6b4f35" stroke-width="6"/><path d="M586 225.5H824" stroke="#345a30" stroke-width="2"/>
+  <g transform="translate(798 181) scale(1.2)"><ellipse cx="-1" cy="-8" rx="10" ry="8" fill="#b98d5f"/><circle cx="-11" cy="-5" r="3.6" fill="#f6ead0"/><circle cx="9" cy="-17" r="5.6" fill="#b98d5f"/><path d="M7 -20Q2 -37 7 -45Q12 -37 10 -21ZM11 -20Q13 -36 20 -41Q21 -31 14 -18Z" fill="#b98d5f"/><path d="M7.5 -24Q5 -36 7 -41Q9.5 -36 9 -24Z" fill="#e9b9a0"/><ellipse cx="4" cy="-1" rx="7" ry="2.5" fill="#9a7148"/><circle cx="11" cy="-18" r="1.1" fill="${INK}"/></g>
+  <g font-family="Barlow Condensed, sans-serif" font-weight="800" fill="#fff"><text x="598" y="218" font-size="22">JACKRABBITS</text><text x="598" y="250" font-size="22">VISITORS</text><text x="800" y="218" font-size="24" fill="#f6c343">0</text><text x="800" y="250" font-size="24" fill="#f6c343">0</text></g>
+  <rect x="0" y="266" width="1200" height="36" fill="url(#chain)"/><g fill="#7d8790">${Array.from({length:11},(_,i)=>`<rect x="${i*120}" y="262" width="5" height="42"/>`).join('')}</g><rect x="0" y="262" width="1200" height="4" fill="#7d8790"/>
+  <g transform="translate(372 266)"><rect width="86" height="36" fill="#b98554" stroke="#5b4636" stroke-width="2"/><path d="M21 0V36M43 0V36M65 0V36" stroke="#5b4636" stroke-width="1.2"/><path d="M0 12L86 20" stroke="#8a5a33" stroke-width="5"/></g>
+  <g fill="#c9bd6a" opacity=".6"><ellipse cx="520" cy="328" rx="150" ry="13"/><ellipse cx="830" cy="336" rx="170" ry="12"/><ellipse cx="1080" cy="378" rx="110" ry="14"/><ellipse cx="640" cy="352" rx="90" ry="8"/></g><path d="${tufts}" stroke="#8f9a4a" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="600" cy="520" rx="560" ry="160" fill="#c98b5a" stroke="#8a5a33" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M600 388L796 401L600 446L404 401Z" fill="#b9b566" stroke="#b9b566" stroke-width="12" stroke-linejoin="round"/><g fill="#c98b5a"><ellipse cx="520" cy="404" rx="30" ry="6"/><ellipse cx="704" cy="398" rx="22" ry="5"/></g>
+  <path d="M600 470L330 393M600 470L870 393" stroke="#fff" stroke-width="3" opacity=".8" stroke-dasharray="46 5 30 7"/>
+  ${base(600,372)}${base(859,396)}${base(341,396)}<ellipse cx="600" cy="411" rx="36" ry="9.5" fill="#b57a4a"/><rect x="592" y="408" width="16" height="3.4" fill="#fff"/>
+  <g transform="translate(884 318)"><ellipse cx="88" cy="38" rx="104" ry="5" fill="#7a3a1e" opacity=".25"/><rect width="176" height="36" fill="#3b2a1e" stroke="#5b4636" stroke-width="2"/><rect x="8" y="24" width="160" height="3.5" fill="#c9955a"/>${[[30,'#005A9C'],[62,'#E03A3E'],[118,'#005A9C']].map(([x,c])=>`<circle cx="${x}" cy="12" r="4.6" fill="#e8b98f"/><path d="M${x-5} 11a5 5 0 0 1 10 0h2.5v1.6h-12.5z" fill="${c}"/><rect x="${x-5.5}" y="16" width="11" height="9" rx="3" fill="#f3ead8"/>`).join('')}<rect x="146" y="13" width="12" height="13" rx="2" fill="#ee8a2c" stroke="#5b4636" stroke-width="1"/><path d="M-10 2L6 -11H170L186 2Z" fill="#9aa7b0" stroke="#5b4636" stroke-width="2" stroke-linejoin="round"/><path d="${Array.from({length:13},(_,i)=>`M${10+i*13} -9l-3 10`).join('')}" stroke="#6f7c86" stroke-width="1.3"/><path d="M0 0V36M88 0V36M176 0V36" stroke="#8a5a33" stroke-width="5"/><path d="M192 36L199 6M198 36L207 8" stroke="#d9b98a" stroke-width="2.6" stroke-linecap="round"/></g>
+  <path d="M46 372L60 300M334 372L320 300M190 372V300" stroke="#5b4636" stroke-width="4"/><ellipse cx="190" cy="374" rx="150" ry="5" fill="#7a3a1e" opacity=".22"/>
+  ${planks}${fans}<text x="190" y="392" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="18" fill="#5b4636">ATTENDANCE: 7</text>
+  <g transform="translate(742 296)"><circle r="9" fill="none" stroke="#8a6a3e" stroke-width="2" stroke-dasharray="4 3"/><path d="M-7 -3Q0 -10 6 -2Q1 6 -6 4" stroke="#8a6a3e" stroke-width="1.6" fill="none"/></g>
+  <g class="mo"><g><circle r="20" fill="none" stroke="#8a6a3e" stroke-width="3" stroke-dasharray="6 5"/><path d="M-16 -6 Q0 -22 14 -4 Q2 14 -14 8 Q-6 -10 8 2" stroke="#8a6a3e" stroke-width="2.5" fill="none"/><animateTransform attributeName="transform" type="rotate" from="0" to="720" dur="9s" repeatCount="indefinite"/></g><animateMotion dur="9s" repeatCount="indefinite" path="M-40 372 Q300 352 600 372 T1260 368"/></g>`,'A dusty small-town ballpark at golden hour with wooden bleachers, a water tower and a cactus');
+}
+function sFly(up,cls){
+  const sh=up?'#b9d2ea':'#e9b79c',O=`stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"`;
+  return SV(cls,`<defs>${lg('flsky',[0,up?'#2f7fcf':'#2c5f9e'],[.65,up?'#9fd0f2':'#c79aa6'],[1,up?'#e3f2fb':'#f7c08c'])}</defs>
+  <rect width="1200" height="420" fill="url(#flsky)"/>
+  ${up?`<circle cx="1010" cy="78" r="96" fill="#fff6d0" opacity=".2"/><circle cx="1010" cy="78" r="66" fill="#fff6d0" opacity=".4"/><circle cx="1010" cy="78" r="42" fill="#fffbe6"/>`:`<circle cx="960" cy="332" r="130" fill="#ffd9a0" opacity=".3"/><circle cx="960" cy="332" r="84" fill="#ffe2ae" opacity=".9"/>`}
+  <path d="M80 56h190M640 34h150M330 108h110M1040 170h120M150 196h70" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".4"/>
+  <g class="drift" style="animation-duration:80s" opacity=".8">${cloud(60,292,1.5,.8,sh)}${cloud(330,300,1.3,.8,sh)}${cloud(610,286,1.6,.8,sh)}${cloud(900,300,1.4,.8,sh)}${cloud(1180,290,1.5,.8,sh)}${cloud(1420,300,1.4,.8,sh)}</g>
+  <g class="drift">${cloud(140,330,2.2,.95,sh)}${cloud(420,360,2.6,1,sh)}${cloud(760,340,2.3,.95,sh)}${cloud(1060,360,2.6,1,sh)}${cloud(1360,340,2.4,1,sh)}${cloud(260,110,1,.7,sh)}${cloud(980,90,1.2,.7,sh)}${cloud(1320,120,1,.7,sh)}</g>
+  <g class="plane"><g transform="rotate(${up?-6:6} 600 200)"><g><animateTransform class="mo" attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="3s" repeatCount="indefinite"/>
+   <path d="M392 193L-320 186V200ZM400 211L-320 216V226Z" fill="#fff" opacity=".5"/>
+   <path d="M610 190L566 142H590L676 190Z" fill="#9daabb" ${O}/><path d="M408 190L384 164H402L436 190Z" fill="#9daabb" ${O}/>
+   <path d="M400 196 L362 120 H396 L452 178Z" fill="#005A9C" ${O}/><path d="M371 138H410" stroke="#E03A3E" stroke-width="4"/><text x="398" y="166" font-family="Yellowtail, cursive" font-size="28" fill="#fff">DS</text>
+   <path d="M380 200 Q380 178 420 176 H760 Q824 178 846 198 Q824 218 760 220 H420 Q380 220 380 200Z" fill="#fff" ${O}/>
+   <path d="M383 205 H842 Q822 218 760 219 H420 Q386 219 383 205Z" fill="#dce4ec"/>
+   <rect x="420" y="203" width="402" height="5" fill="#E03A3E"/><rect x="420" y="209.5" width="396" height="2.4" fill="#005A9C"/>
+   <g fill="${INK}">${Array.from({length:17},(_,i)=>`<rect x="${448+i*18}" y="186" width="8" height="9" rx="3"/>`).join('')}<path d="M800 184 Q826 186 836 196 H806Z"/></g><rect x="776" y="184" width="10" height="17" rx="2" fill="none" stroke="#9daabb" stroke-width="1.5"/><rect x="430" y="184" width="10" height="17" rx="2" fill="none" stroke="#9daabb" stroke-width="1.5"/>
+   <path d="M410 198 L366 222 H394 L446 202Z" fill="#c9d3de" ${O}/>
+   <path d="M560 208 L490 278 H526 L654 210Z" fill="#b8c4d1" ${O}/><path d="M572 214L512 270" stroke="#9daabb" stroke-width="2"/>
+   <path d="M532 226H580Q594 226 594 237Q594 248 580 248H532Q524 237 532 226Z" fill="#8c99a8" ${O}/><ellipse cx="586" cy="237" rx="5" ry="9" fill="#3d4858"/><path d="M536 231H574" stroke="#b9c4d0" stroke-width="2.4" stroke-linecap="round"/>
+  </g></g></g>`,up?'A plane climbing above the clouds':'A plane descending through the clouds toward the minor leagues');
+}
+const routeSvg=`<svg viewBox="0 0 46 30" aria-hidden="true"><path d="M2 15 H40 M32 7 L42 15 L32 23" stroke="#E03A3E" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+function boarding(from,to,up){
+  const f=LV[from],t=LV[to],seat=up?'1A':'32E',n=S.name||'Future Graduate',fl='DS '+(100+Math.floor(Math.random()*800));
+  return `<div class="pass"><div class="pmain"><div class="ptop"><b>Dodger School Air</b><span>${up?'Called up':'Sent down'}</span></div>
+   <div class="route"><div>${f.code}<small>${esc(f.city)}</small></div>${routeSvg}<div class="to">${t.code}<small>${esc(t.city)}</small></div></div>
+   <div class="pinfo"><div><small>Passenger</small><b>${esc(n)}</b></div><div><small>Flight</small><b>${fl}</b></div><div><small>Seat</small><b>${seat} ${up?'First':'Middle'}</b></div><div><small>Snack</small><b>${up?'Dodger Dog':'One pretzel'}</b></div></div></div>
+   <div class="pstub"><div><small>Seat</small><br><b>${seat}</b></div><div class="code"></div></div></div>`;
+}
+
+/* ---------- QUIZ ENGINE ---------- */
+function build(lv){
+  const L=LV[lv];let seen=store.get('ds-seen',[]);const out={};
+  for(const d in L.mix){
+    const pool=L.bank.filter(q=>q.d===d);let fresh=pool.filter(q=>!seen.includes(q.id));
+    if(fresh.length<L.mix[d]){seen=seen.filter(id=>!pool.some(q=>q.id===id));fresh=pool}
+    out[d]=shuf(fresh).slice(0,L.mix[d]);
+  }
+  const quiz=[],max=Math.max(...Object.values(L.mix));
+  for(let i=0;i<max;i++)for(const d in out)if(out[d][i])quiz.push(out[d][i]);
+  store.set('ds-seen',seen.concat(quiz.map(q=>q.id)));
+  return quiz.map(q=>{
+    if(q.t==='tf')return {...q,o:['True','False'],map:[0,1]};
+    const order=shuf(q.o.map((_,i)=>i));return {...q,o:order.map(i=>q.o[i]),map:order};
+  });
+}
+const correctSet=q=>{const c=Array.isArray(q.c)?q.c:[q.c];return q.map.map((orig,i)=>c.includes(orig)?i:-1).filter(i=>i>=0)};
+const score=()=>S.ans.filter(Boolean).length;
+const mini=html=>html.replace('class="scene ','class="scene mini ');
+function go(v){S.view=v;render();window.scrollTo(0,0)}
+function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
+function render(){clearTimeout(draftT);document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',S.view==='draft'||S.view==='signin');({signin,draft,home,quiz,result,flight,minors}[S.view]||home)()}
+
+/* ---------- DRAFT DAY CELEBRATION ---------- */
+let draftT=0;
+const nameSize=n=>{const l=Math.max(4,[...n].length+1);return `min(${Math.min(180,Math.round(720/l))}px,${(124/l).toFixed(1)}vw)`};
+const JERSEY=`<svg class="jersey" viewBox="0 0 220 200" aria-hidden="true"><path d="M70 10 L40 18 L4 58 L30 92 L50 76 L50 192 L170 192 L170 76 L190 92 L216 58 L180 18 L150 10 Q110 42 70 10Z" fill="#fff" stroke="#0d1f33" stroke-width="6" stroke-linejoin="round"/><path d="M70 10 Q110 42 150 10" fill="none" stroke="#005A9C" stroke-width="8"/><path d="M8 62 L32 88 M212 62 L188 88" stroke="#005A9C" stroke-width="6"/><text x="110" y="92" text-anchor="middle" font-family="Yellowtail, cursive" font-size="40" fill="#005A9C" transform="rotate(-8 110 92)">School</text><text x="110" y="168" text-anchor="middle" font-family="Bungee, sans-serif" font-size="58" fill="#E03A3E" stroke="#0d1f33" stroke-width="2">26</text></svg>`;
+function signin(){
+  hdr.textContent='Draft day';
+  app.innerHTML=`<div class="draft still"><div class="sun"></div><div class="bulbs"></div>
+    <form class="dstack signin" id="sf" autocomplete="on">
+      <p class="d1">Class of ${new Date().getFullYear()} · Draft eligible</p>
+      <h1 class="sh">Enter your name into the draft.</h1>
+      <p class="sp">You’re a high school kid with a decent arm and very big dreams. Scouts have been at your games all spring. Put your name in and see who calls it.</p>
+      <input type="text" id="sn" maxlength="28" autocomplete="name" placeholder="First and last name" aria-label="Your name" value="${esc(S.name||'')}">
+      <p class="note" id="se" aria-live="polite"></p>
+      <button class="btn pulse" type="submit">Submit to the draft</button>
+    </form></div>`;
+  const f=document.getElementById('sf'),n=document.getElementById('sn');
+  setTimeout(()=>n.focus({preventScroll:true}),300);
+  f.onsubmit=e=>{e.preventDefault();const v=n.value.trim().replace(/\s+/g,' ');if(!v){document.getElementById('se').textContent='Scouts can’t draft a blank line. Add your name.';n.focus();sfx.wrong();return}
+    S.name=v;store.set('ds-name',v);sfx.click();go('draft')};
+}
+function draft(){
+  hdr.textContent='Draft day';
+  const yr=new Date().getFullYear();
+  app.innerHTML=`<div class="draft" id="dr" role="button" tabindex="0" aria-label="Draft day celebration. Tap to continue.">
+    <div class="sun"></div><div class="bulbs"></div>
+    <div class="dstack">
+      <p class="d1">The ${yr} Draft · Day 3</p>
+      <p class="d0">Round after round goes by. Your phone stays quiet…</p>
+      <p class="d2">Then, with their 62nd-round pick,</p>
+      <p class="d3">the Los Angeles Dodgers select…</p>
+      <div class="d4" style="font-size:${nameSize(S.name||'You!')}">${esc((S.name||'You').toUpperCase())}!</div>
+      <div class="d5">${JERSEY}<p>Straight out of high school.<br>Welcome to the organization.</p></div>
+      <button class="btn pulse d6" id="dgo">Let’s go</button>
+    </div><p class="skip">Tap anywhere to skip</p></div>`;
+  const done=()=>{clearTimeout(draftT);go('home')};
+  const el=document.getElementById('dr');
+  el.onclick=()=>{sfx.charge();done()};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sfx.charge();done()}};
+  if(RM){draftT=setTimeout(done,4500);return}
+  const flashes=[2.0,2.7,3.4,4.0,4.15,4.3];flashes.forEach(t=>setTimeout(()=>{if(S.view==='draft')flash('#ffffffaa')},t*1000));
+  setTimeout(()=>{if(S.view!=='draft')return;burst(innerWidth/2,innerHeight*.42,90,FXC.mlb,13);fireworks(FXC.mlb,6);sfx.stamp();org.charge()},4000);
+  setTimeout(()=>{if(S.view==='draft')fireworks(FXC.aa,4)},5600);
+  draftT=setTimeout(done,9500);
+}
+
+function home(){
+  hdr.textContent='How to play';
+  const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null;
+  const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'')+(S.name?`<p class="note">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'');
+  app.innerHTML=mini(sMLB())+`<div class="wrap"><div class="home">
+    <div><h1>Welcome to the organization${S.name?', '+esc(S.name.split(' ')[0]):', rookie'}.</h1>
+    <p class="lede">You’re five stops from a Major League debut. Here’s how the climb works.</p>
+    <ol class="howto">
+      <li><b>1</b><span><strong>Start in Rookie Ball.</strong> Every minor league level is ${total('rk')} questions. Get ${LV.rk.need} right to earn a promotion.</span></li>
+      <li><b>2</b><span><strong>Collect your certificates.</strong> Each promotion comes with one in your name. Share it or save it.</span></li>
+      <li><b>3</b><span><strong>Miss and you hop on a plane</strong> back down one level. Flunk Rookie Ball and it’s batting practice in the backfields.</span></li>
+      <li><b>4</b><span><strong>Make the Majors.</strong> ${total('mlb')} questions, ${LV.mlb.need} right to stick in the big leagues and graduate with your diploma.</span></li>
+    </ol>
+    ${back}<div class="row">${cont?`<button class="btn pulse" id="cont">Back to ${LV[cont].name}</button><button class="btn ghost" id="go">Start over in Rookie Ball</button>`:`<button class="btn pulse" id="go">Report to Rookie Ball</button>`}</div></div>
+    <div class="rules contract"><div class="ctop">Signing day<span>Official-ish</span></div><ul>
+      <li><b>Drafted</b><span>By the Dodgers, straight out of high school</span></li>
+      <li><b>Round</b><span>62nd, same as Mike Piazza. Every legend starts somewhere.</span></li>
+      <li><b>Bonus</b><span>One Dodger Dog and a hat that almost fits</span></li>
+      <li><b>Scout says</b><span>Raw, but knows every word of “I Love L.A.”</span></li>
+      <li><b>Report to</b><span>Tumbleweed Junction Jackrabbits, Rookie Ball</span></li>
+    </ul></div></div>
+    <div class="ladder"><div class="rung r4"><b>1 · Rookie Ball</b><span>Day one. Find out where first base is.</span></div><div class="rung r3"><b>2 · Single-A</b><span>First road trip, deep in Giants country.</span></div><div class="rung r5"><b>3 · Double-A</b><span>Payback Night. The fans start to know your name.</span></div><div class="rung r2"><b>4 · Triple-A</b><span>One phone call away. The paparazzi are watching.</span></div><div class="rung r1"><b>5 · The Majors</b><span>Your debut in Chavez Ravine.</span></div></div></div>`;
+  document.getElementById('go').onclick=()=>{sfx.charge();startQuiz('rk')};
+  const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.charge();startQuiz(cont)};
+  const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
+}
+
+const FB={
+  def:{y:['Safe at home!','That’s a souvenir!','Gold star, slugger.','Vin would be proud.'],n:['Strike three.','Booted it.','Swing and a miss.','Ouch. To the film room.']},
+  aa:{y:['Correct. Tell a Giants fan. Loudly.','Yes! Bragging rights unlocked.','Right. Somewhere in S.F., a foghorn weeps.','Correct. Go get it out of the ocean.'],n:['Wrong. A real Dodger fan knows this one.','Nope. Study up before you trash talk.','Missed it. The Giants fans are pretending not to care.','Wrong. That one should have been a layup.']},
+  a:{y:['Correct. Still stings, doesn’t it?','Right. A Giants fan just high-fived a stranger.','Correct. Painful, but correct.','Yep. Write it down. Then burn it.'],n:['Wrong. Denial is a river in Chavez Ravine.','Nope. Even the sea lions knew that one.','Missed it. The garlic fries saw that.','Wrong. Selective memory, huh?']}
+};
+function quiz(){
+  const L=LV[S.lv],N=S.quiz.length,q=S.quiz[S.i],ok=correctSet(q),right=score(),wrong=S.ans.length-right,st=S.streak||0;
+  hdr.textContent=L.name;
+  const keys='ABCD',hint={mc:'Pick one',tf:'True or false',ms:'Pick all that apply'}[q.t];
+  const optHtml=q.o.map((o,i)=>{
+    let cls='opt';
+    if(S.locked){if(ok.includes(i))cls+=' ok';else if(S.sel.includes(i))cls+=' no'}
+    else if(S.sel.includes(i))cls+=' sel';
+    return `<button class="${cls}" data-i="${i}" ${S.locked?'disabled':''}><span class="k">${q.t==='tf'?o[0]:keys[i]}</span><span>${esc(o)}</span></button>`;
+  }).join('');
+  const got=S.ans[S.i],fbs=FB[S.lv]||FB.def;
+  if(S.locked&&!S.fbText)S.fbText=pick(got?fbs.y:fbs.n);
+  const fb=S.locked?`<div class="dock"><div class="fb ${got?'':'bad'}"><strong>${esc(S.fbText)}</strong>${esc(q.w)}</div>
+    <div class="next"><button class="btn" id="nx">${S.i+1<N?'Next question':'See my grade'}</button></div></div>`
+    :(q.t==='ms'?`<div class="dock"><div class="next"><button class="btn alt" id="lock" ${S.sel.length?'':'disabled'}>Lock it in</button></div></div>`:'');
+  const heat=st>=5?'heat3':st>=3?'heat2':st>=1?'heat1':'',sl=st>=5?'Unhittable':st>=3?'On fire':'Streak',bp=S.bump||'';
+  app.innerHTML=mini(L.scene())+`<div class="wrap">
+    <div class="board"><div><small>Question</small><b>${S.i+1}/${N}</b></div><div class="${bp==='c'?'bump':''}"><small>Correct</small><b>${right}</b></div><div class="${bp==='m'?'bump':''}"><small>Misses</small><b>${wrong}</b></div><div><small>Need</small><b class="lvl">${L.need}</b></div><div class="${heat} ${bp==='c'?'bump':''}"><small>${sl}</small><b>${st}</b></div></div>
+    <div class="bar"><i style="width:${(S.i+(S.locked?1:0))/N*100}%"></i></div>
+    <div class="card ${S.enter?'enter':''} ${S.locked?(got?'hit':'miss'):''}"><span class="tag ${q.d}">${NAMES[q.d]}</span><span class="hint">${hint}</span>
+    <p class="q">${esc(q.q)}</p><div class="opts ${q.t==='tf'?'tf':''} ${S.locked?'done':''}">${optHtml}</div></div>${fb}</div>`;
+  S.enter=false;S.bump='';
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+  const lk=document.getElementById('lock');if(lk)lk.onclick=()=>{S.fxAt=center(lk);lock()};
+  const nx=document.getElementById('nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+}
+function choose(i,el){
+  if(S.locked)return;const q=S.quiz[S.i];
+  if(q.t==='ms'){sfx.click();S.sel=S.sel.includes(i)?S.sel.filter(x=>x!==i):S.sel.concat(i);return quiz()}
+  S.sel=[i];S.fxAt=el?center(el):[innerWidth/2,innerHeight/2];lock();
+}
+function lock(){
+  const ok=correctSet(S.quiz[S.i]),got=S.sel.length===ok.length&&S.sel.every(i=>ok.includes(i));
+  S.ans[S.i]=got;S.locked=true;S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
+  const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak;
+  if(got){sfx[st>=3?'hot':'right']();burst(x,y,st>=3?90:45,FXC[S.lv]);flyBall(x,y);flash('#f6c34366');
+    pop(st>=5?'HOME RUN!':st>=3?'ON FIRE!':pick(['SAFE!','BASE HIT!','NICE!','GOT IT!']),st>=3?'hot':'');if(st>=5)fireworks(FXC[S.lv],3)}
+  else{sfx.wrong();flash('#E03A3E77');pop(pick(['STEE-RIKE!','YER OUT!','WHIFF!']),'bad')}
+}
+function next(){
+  if(S.busy)return;S.busy=true;sfx.click();
+  const adv=()=>{S.busy=false;if(S.i+1<S.quiz.length){S.i++;S.sel=[];S.locked=false;S.fbText='';S.enter=true;quiz()}else go('result')};
+  const c=app.querySelector('.card');if(c&&!RM){c.classList.add('out');setTimeout(adv,220)}else adv();
+}
+
+function result(){
+  const L=LV[S.lv],N=S.quiz.length,s=score(),pass=s>=L.need;
+  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
+  if(pass)return passed(L,s,N,recap);
+  if(S.lv==='rk'){
+    hdr.textContent='Backfields';
+    app.innerHTML=sA()+`<div class="wrap"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">BACK-<br>FIELDS</div><h2>Report to the backfields.</h2>
+      <p class="lede">You needed ${L.need}. There is no lower league, so the Jackrabbits’ manager wants you in batting practice. Win it and you can retake Rookie Ball.</p>
+      <div class="row"><button class="btn pulse" id="bp">Grab a bat</button></div>${recap}</div>`;
+    document.getElementById('bp').onclick=()=>{sfx.click();S.minors={n:0,hits:0,log:[]};go('minors')};afterScore(false);return;
+  }
+  const to=DOWN[S.lv],T2=LV[to];
+  hdr.textContent='Sent down';
+  app.innerHTML=`<div class="wrap"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">SENT<br>DOWN</div>
+    <h2>You’ve been sent down to ${T2.name}.</h2>
+    <p class="lede">You needed ${L.need}. The front office has optioned you to the ${esc(T2.team)}. Your flight is boarding now.</p>
+    ${boarding(S.lv,to,false)}
+    <div class="row"><button class="btn pulse" id="fly">Hop on the plane</button></div>${recap}</div>`;
+  document.getElementById('fly').onclick=()=>{S.trips++;S.flight={to,up:false};go('flight')};afterScore(false);
+}
+
+function passed(L,s,N,recap){
+  const top=S.lv==='mlb',to=UP[S.lv];
+  hdr.textContent=top?'Graduated':`${L.name} passed`;
+  const head=top?'You climbed all the way. Congratulations, you graduated from Dodger School.':S.lv==='aa'?'Payback complete. Go tell a Giants fan.':S.lv==='a'?'You survived Rivalry Week. A Giants fan somewhere is smiling.':`You passed ${L.name}!`;
+  const after=top?`<div class="row"><button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download diploma</button><button class="btn ghost" id="again">Climb again from Rookie Ball</button></div><p class="note" id="msg">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div>`
+    :`<div class="row"><button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download certificate</button></div><p class="note" id="msg">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div>
+      <h3>${to==='mlb'?'You’re called up to the Majors!':`You’re promoted to ${LV[to].name}!`}</h3>
+      <p class="lede">The ${esc(L.team)} are sad to see you go. Your flight to ${esc(LV[to].city)} is boarding.</p>
+      ${boarding(S.lv,to,true)}<div class="row"><button class="btn pulse" id="fly">Hop on the plane</button></div>`;
+  app.innerHTML=mini(L.scene())+`<div class="wrap"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2>${head}</h2>
+    <p class="lede">Type your name the way it should appear on your ${top?'diploma':'certificate'}.</p>
+    <div class="field"><label for="nm">Name</label><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="First and last name"></div>
+    <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}</div>`;
+  const nm=document.getElementById('nm');nm.value=S.name;
+  const draw=()=>{S.name=nm.value.trim();store.set('ds-name',S.name);const cv=document.getElementById('cv');cert(cv,L,S.name||'Your Name Here',s,N);prepFile(cv)};
+  nm.oninput=draw;document.fonts.ready.then(draw);Promise.all(["72px 'Alex Brush'",'44px Bungee','160px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
+  document.getElementById('save').onclick=()=>save(L);document.getElementById('share').onclick=()=>share(L,s,N);
+  const ag=document.getElementById('again');if(ag)ag.onclick=()=>{sfx.charge();S.trips=0;startQuiz('rk')};
+  const fl=document.getElementById('fly');if(fl)fl.onclick=()=>{S.flight={to,up:true};go('flight')};
+  afterScore(true);
+}
+
+function flight(){
+  const f=S.flight,T2=LV[f.to];
+  hdr.textContent=`Flight to ${T2.city}`;
+  app.innerHTML=sFly(f.up)+`<div class="wrap"><h2>${f.up?(f.to==='mlb'?'Wheels up. Next stop, the big leagues.':`Wheels up. Next stop, ${esc(T2.city)}.`):`Now landing in ${esc(T2.city)}.`}</h2>
+    <p class="lede">${esc(T2.intro)}</p>
+    <div class="row"><button class="btn" id="st">${f.to==='mlb'?'Start the final exam':`Start the ${T2.name} exam`}</button></div></div>`;
+  document.getElementById('st').onclick=()=>{sfx.charge();startQuiz(f.to)};
+  sfx.whoosh();
+}
+
+/* ---------- SHARING ---------- */
+const SITE='https://dodgerschool.com';
+let shareFile=null,prepT=0;
+function prepFile(cv){clearTimeout(prepT);prepT=setTimeout(()=>{try{cv.toBlob(b=>{if(b)shareFile=new File([b],`dodger-school-${S.lv}.png`,{type:'image/png'})},'image/png')}catch(e){}},150)}
+function brag(s,N){
+  const t={rk:`I just passed Rookie Ball at Dodger School (${s}/${N}) and got promoted to Single-A. ⚾`,
+    a:`I survived Giants Week at Dodger School (${s}/${N}). It hurt. Promoted to Double-A.`,
+    aa:`I aced Payback Night at Dodger School (${s}/${N}): nothing but Dodgers wins over the Giants. On to Triple-A! 💙`,
+    aaa:`Called up to the Majors! I aced the Dodger School gossip league (${s}/${N}).`,
+    mlb:`I graduated from Dodger School with ${s}/${N}. Officially True Blue. 💙⚾`}[S.lv];
+  return `${t} Think you can? ${SITE}`;
+}
+async function share(L,s,N){
+  const msg=document.getElementById('msg');
+  if(!S.name){msg.textContent='Add your name first.';document.getElementById('nm').focus();return}
+  sfx.click();const text=brag(s,N),title='Dodger School';
+  try{
+    if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})){await navigator.share({files:[shareFile],text,title});msg.textContent='Shared. Your followers have been warned.';return}
+    if(navigator.share){await navigator.share({text,title});msg.textContent='Shared. Now save the certificate too.';return}
+  }catch(e){if(e&&e.name==='AbortError'){msg.textContent='Share cancelled.';return}}
+  shareFallback(text);
+}
+function shareFallback(text){
+  const box=document.getElementById('shr');if(!box)return;
+  box.innerHTML=`<div class="sharebox"><b>Your phone’s share menu isn’t available here.</b><p>Save the certificate above, then post it with this caption:</p>
+    <textarea id="cap" readonly rows="4">${esc(text)}</textarea>
+    <div class="row"><button class="btn alt" id="cp">Copy caption</button><a class="btn ghost" id="sms" href="sms:?&body=${encodeURIComponent(text)}">Text it</a></div><p class="note" id="cpm"></p></div>`;
+  const cap=document.getElementById('cap'),cpm=document.getElementById('cpm');
+  document.getElementById('cp').onclick=async()=>{sfx.click();try{await navigator.clipboard.writeText(text);cpm.textContent='Copied. Paste it anywhere.'}catch(e){cap.focus();cap.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}cpm.textContent=ok?'Copied. Paste it anywhere.':'Press and hold the caption to copy it.'}};
+  box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
+}
+
+async function save(L){
+  const msg=document.getElementById('msg'),cv=document.getElementById('cv');
+  if(!S.name){msg.textContent='Add your name first.';document.getElementById('nm').focus();return}
+  if(!dl){msg.textContent='Downloads are not available in this view. Right-click or long-press the certificate to save it.';return}
+  cv.toBlob(async b=>{
+    try{await dl.save({filename:`Dodger School ${L.name} - ${S.name.replace(/[^\w .-]/g,'')||'Graduate'}.png`,data:b});msg.textContent='Saved. Frame it.'}
+    catch(e){msg.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save here. Right-click or long-press the certificate to save it.'}
+  },'image/png');
+}
+function cert(cv,L,name,s,N){
+  const C=L.cert,x=cv.getContext('2d'),W=cv.width,H=cv.height,fill=t=>t.replace('{s}',s).replace('{n}',N);
+  x.fillStyle=C.c1;x.fillRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(36,36,W-72,H-72);
+  x.strokeStyle=C.c2;x.lineWidth=4;x.strokeRect(58,58,W-116,H-116);
+  x.strokeStyle=C.c1;x.lineWidth=2;x.strokeRect(70,70,W-140,H-140);
+  x.textAlign='center';x.fillStyle=C.c1;x.font='160px Yellowtail, cursive';x.fillText('Dodger School',W/2,250);
+  x.fillStyle='#0d1f33';let tf=44;x.font=`700 ${tf}px Bungee, sans-serif`;while(x.measureText(C.title).width>W-260&&tf>30){tf-=2;x.font=`700 ${tf}px Bungee, sans-serif`}x.fillText(C.title,W/2,330);
+  x.font='500 32px Archivo, sans-serif';x.fillStyle='#4b5d72';x.fillText('This certifies that',W/2,430);
+  let fs=110;x.font=`700 ${fs}px Bungee, sans-serif`;while(x.measureText(name).width>W-320&&fs>48){fs-=4;x.font=`700 ${fs}px Bungee, sans-serif`}
+  x.fillStyle='#0d1f33';x.fillText(name,W/2,555);
+  x.strokeStyle=C.c2;x.lineWidth=3;x.beginPath();x.moveTo(300,585);x.lineTo(W-300,585);x.stroke();
+  x.fillStyle='#4b5d72';[(t=>t.charAt(0).toUpperCase()+t.slice(1))(fill(C.l1)),C.l2].forEach((t,i)=>{let f=32;x.font=`500 ${f}px Archivo, sans-serif`;while(x.measureText(t).width>W-220&&f>22){f-=1;x.font=`500 ${f}px Archivo, sans-serif`}x.fillText(t,W/2,655+i*48)});
+  const extra=C.l3||(L===LV.mlb&&S.trips?`Graduated after ${S.trips} flight${S.trips>1?'s':''} to the minors. Character building.`:'');
+  if(extra){x.font='italic 600 28px Archivo, sans-serif';x.fillStyle=C.c2;x.fillText(extra,W/2,762)}
+  if(C.l4){x.font='600 24px Bungee, sans-serif';x.fillStyle='#4b5d72';x.fillText(C.l4.toUpperCase(),W/2,804)}
+  const date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  let sf=72;x.font=`400 ${sf}px 'Alex Brush', cursive`;while(x.measureText(C.sign).width>470&&sf>40){sf-=2;x.font=`400 ${sf}px 'Alex Brush', cursive`}
+  x.save();x.translate(420,912);x.rotate(-0.05);x.fillStyle='#1b3a78';x.fillText(C.sign,0,0);x.restore();x.fillStyle=C.c1;x.font='400 56px Yellowtail, cursive';x.fillText(date,W-420,910);
+  x.strokeStyle='#0d1f33';x.lineWidth=2;[420,W-420].forEach(cx=>{x.beginPath();x.moveTo(cx-210,935);x.lineTo(cx+210,935);x.stroke()});
+  x.fillStyle='#4b5d72';let rf=24;x.font=`600 ${rf}px Bungee, sans-serif`;while(x.measureText(C.role).width>500&&rf>14){rf-=1;x.font=`600 ${rf}px Bungee, sans-serif`}x.fillText(C.role,420,975);x.font='600 24px Bungee, sans-serif';x.fillText('DATE',W-420,975);
+  const sx=W/2,sy=930;x.fillStyle=C.c2;x.beginPath();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?92:104;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();
+  x.fillStyle='#fff';x.beginPath();x.arc(sx,sy,78,0,Math.PI*2);x.fill();
+  x.strokeStyle=C.c2;x.lineWidth=3;x.beginPath();x.arc(sx-48,sy,62,-0.9,0.9);x.stroke();x.beginPath();x.arc(sx+48,sy,62,Math.PI-0.9,Math.PI+0.9);x.stroke();
+  x.fillStyle=C.c1;x.font='800 26px Bungee, sans-serif';x.fillText(C.seal[0],sx,sy-6);x.fillText(C.seal[1],sx,sy+24);
+}
+
+/* ---------- BACKFIELDS MINI-GAME: hit 3 of 6 ---------- */
+const PITCHES=6,HITS=3;let raf=0,P=null;
+function minors(){
+  const m=S.minors;hdr.textContent='Backfields';
+  app.innerHTML=mini(sA())+`<div class="wrap"><h2>Batting practice in the backfields</h2>
+    <p class="lede">The flight had no snacks and the backfield has no shade. Hit ${HITS} of ${PITCHES} pitches to retake Rookie Ball. Swing when the ball is inside the dashed box.</p>
+    <div class="dots">${Array.from({length:PITCHES},(_,i)=>`<i class="${m.log[i]||''}"></i>`).join('')}</div>
+    <div class="lane"><div class="dirt"></div><div class="mound"></div><div class="zone"></div><div class="bat" id="bat"></div><div class="ball" id="ball"></div><div class="call" id="call">Ready?</div></div>
+    <button class="btn swing" id="sw">Swing</button>
+    <p class="note" id="mn">Tap Swing or press the space bar. Hits ${m.hits}, pitches left ${PITCHES-m.n}.</p></div>`;
+  document.getElementById('sw').onclick=swing;P=null;setTimeout(pitch,900);
+}
+function pitch(){
+  const m=S.minors;if(S.view!=='minors'||m.n>=PITCHES)return;
+  const call=document.getElementById('call'),ball=document.getElementById('ball');if(!ball)return;
+  const slow=Math.random()<.3;P={t0:performance.now(),dur:slow?1900:900+Math.random()*500,slow,x:90,done:false};
+  ball.getAnimations&&ball.getAnimations().forEach(x=>x.cancel());call.textContent=slow?'Eephus pitch!':'';
+  const step=t=>{if(!P||P.done||S.view!=='minors')return;let k=(t-P.t0)/P.dur;if(P.slow)k=k<.5?k*.6:.3+(k-.5)*1.4;
+    P.x=90-k*92;ball.style.left=P.x+'%';if(P.x<-4){sfx.wrong();resolve(false,'Strike! You watched it go by.');return}raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+function swing(){
+  const bat=document.getElementById('bat');if(!bat||!P||P.done)return;
+  bat.classList.add('sw');setTimeout(()=>bat.classList.remove('sw'),180);
+  const hit=P.x>=8&&P.x<=22,ball=document.getElementById('ball');
+  if(hit){sfx.crack();const [bx,by]=center(ball);burst(bx,by,45,FXC.rk);if(!RM&&ball.animate)ball.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate(70vw,-320px) scale(.4)'}],{duration:700,easing:'ease-out',fill:'forwards'})}
+  else{sfx.whiff();const ln=document.querySelector('.lane');if(ln){ln.classList.remove('shake');void ln.offsetWidth;ln.classList.add('shake')}}
+  resolve(hit,hit?pick(['Crushed it!','Over the cactus!','The scout looked up from his phone!']):pick(['Whiff! Way out in front.','Whiff! The bat boy laughed.','Whiff! All 7 fans saw that.']));
+}
+function resolve(hit,text){
+  cancelAnimationFrame(raf);P.done=true;const m=S.minors;m.log[m.n]=hit?'h':'m';m.n++;if(hit)m.hits++;
+  const left=PITCHES-m.n;document.getElementById('call').textContent=text;
+  document.querySelectorAll('.dots i').forEach((d,i)=>d.className=m.log[i]||'');
+  document.getElementById('mn').textContent=`Hits ${m.hits}, pitches left ${left}.`;
+  if(m.hits>=HITS)return setTimeout(()=>{if(S.view==='minors')bpDone(true)},1100);
+  if(m.hits+left<HITS)return setTimeout(()=>{if(S.view==='minors')bpDone(false)},1100);
+  setTimeout(pitch,1200);
+}
+function bpDone(won){
+  app.innerHTML=sA()+`<div class="wrap"><h2>${won?'The manager nodded. That’s basically a standing ovation.':'Not enough hits. The pitching machine is laughing at you.'}</h2>
+    <p class="lede">${won?'You earned another shot at Rookie Ball. Time to climb the ladder.':`${S.minors.hits} hit${S.minors.hits===1?'':'s'} won’t cut it. One more round.`}</p>
+    <div class="row"><button class="btn" id="b2">${won?'Retake Rookie Ball':'Try again'}</button></div></div>`;
+  document.getElementById('b2').onclick=won?()=>{sfx.charge();startQuiz('rk')}:()=>{S.minors={n:0,hits:0,log:[]};minors()};
+  if(won){org.promote();fireworks(FXC.rk,5)}else{sfx.wrong();setTimeout(org.down,500)}
+}
+
+document.addEventListener('keydown',e=>{
+  if(S.view==='minors'&&(e.code==='Space'||e.key===' ')){e.preventDefault();swing();return}
+  if(S.view==='quiz'&&!S.locked&&!e.metaKey&&!e.ctrlKey&&/^[1-4a-dA-D]$/.test(e.key)){const i='abcd'.indexOf(e.key.toLowerCase());const n=i>=0?i:+e.key-1;if(n<S.quiz[S.i].o.length)choose(n)}
+});
+document.getElementById('home').onclick=()=>{cancelAnimationFrame(raf);go('home')};
+
+window.claude?.hot?.snapshot?.(()=>({S:{...S,view:S.view==='minors'?'result':S.view}}));
+const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
