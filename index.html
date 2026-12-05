@@ -504,6 +504,13 @@ function palm(x,y,s,h=140,c='#2f6b3a',c2='#245a30',t='#6b4f35'){
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C6 ${-h*.35} -4 ${-h*.7} 4 ${-h}" stroke="${t}" stroke-width="6" fill="none" stroke-linecap="round"/><g transform="translate(4 ${-h})">${fr(-42,18,-22,c2)}${fr(42,18,-22,c2)}${fr(-38,-4,-27,c)}${fr(38,-4,-27,c)}${fr(-20,-25,-30,c)}${fr(20,-25,-30,c)}<ellipse cy="-15" rx="6" ry="17" fill="${c2}"/><circle r="4.5" fill="${t}"/></g></g>`}
 function tower(x,y,glow,d=0){let b='';for(let i=0;i<10;i++)b+=`<circle cx="${x-16+i%5*8}" cy="${y+7+(i>4)*8}" r="2.6"/>`;
   return `${glow?`<circle class="tw" style="animation-delay:-${d}s" cx="${x}" cy="${y+11}" r="62" fill="url(#glow)"/>`:''}<path d="M${x-2.5} ${y+20}H${x+2.5}L${x+5} 300H${x-5}Z" fill="#c9d1d9"/><path d="M${x} ${y+20}H${x+2.5}L${x+5} 300H${x}Z" fill="#8f9aa6"/><path d="M${x-15} ${y+23}L${x} ${y+36}L${x+15} ${y+23}" stroke="#8f9aa6" stroke-width="2.5" fill="none"/><rect x="${x-23}" y="${y-1}" width="46" height="24" rx="4" fill="#1b2633" stroke="${INK}" stroke-width="2"/><g fill="#fff8d6">${b}</g>`}
+const HFLAGS=[
+  {bg:'#fdf6e6',fg:'#1b2a52',t:'S',n:'Brooklyn Superbas, 1899'},
+  {bg:'#1b4f8f',fg:'#fff',t:'B',n:'Brooklyn Dodgers, 1932'},
+  {bg:'#005A9C',fg:'#fff',t:'LA',n:'Los Angeles Dodgers, 1958 to today'},
+  {bg:'#E03A3E',fg:'#fff',t:'R',n:'Brooklyn Robins, 1914'},
+  {bg:'#ffd24a',fg:'#1b2a52',t:'BG',n:'Brooklyn Bridegrooms, 1888'}];
+const hflag=(x,y,f,h,d)=>`<g><title>${f.n}</title><rect x="${x-1.4}" y="${y-h}" width="2.8" height="${h}" fill="#e8edf2"/><circle cx="${x}" cy="${y-h}" r="2.2" fill="#ffd24a"/><g transform="translate(${x+1.4} ${y-h+1})"><g class="fl" style="animation-delay:-${d}s"><path d="M0 0Q9 -3 18 0T36 0V17Q27 20 18 17T0 17Z" fill="${f.bg}" stroke="${INK}" stroke-width="1.2"/><text x="18" y="12.5" text-anchor="middle" font-family="Bungee, sans-serif" font-size="${f.t.length>1?10:12}" fill="${f.fg}">${f.t}</text></g></g></g>`;
 const flag=(x,y,c,h=30,d=0)=>`<rect x="${x-1.2}" y="${y-h}" width="2.4" height="${h}" fill="#e8edf2"/><circle cx="${x}" cy="${y-h}" r="1.8" fill="#ffd24a"/><g transform="translate(${x+1.2} ${y-h+1})"><path class="fl" style="animation-delay:-${d}s" d="M0 0Q7 -3 13 0T26 0V11Q20 14 13 11T0 11Z" fill="${c}" stroke="${INK}" stroke-width="1"/></g>`;
 function dots(r,n,fn,cols,rad){let o='';for(let i=0;i<n;i++){const [x,y]=fn(r);o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${cols[Math.floor(r()*cols.length)]}"/>`}return o}
 function crowdPat(r,cols){let o='';for(let j=0;j<2;j++)for(let i=0;i<14;i++)o+=`<circle cx="${(i*6+2.6+r()*1.6).toFixed(1)}" cy="${(j*5.3+3+r()*1.2).toFixed(1)}" r="2.3" fill="${cols[Math.floor(r()*cols.length)]}"/>`;return `<pattern id="cr" width="84" height="15" patternUnits="userSpaceOnUse">${o}<rect y="12.2" width="84" height="2.2" fill="#fff" opacity=".8"/></pattern>`}
@@ -549,7 +556,7 @@ function sMLB(cls){
   ${palm(102,294,.82,160)}${palm(386,294,.9,172)}${palm(466,296,.62,150)}${palm(734,296,.62,150)}${palm(814,294,.9,172)}${palm(1098,294,.82,160)}
   ${tower(50,128)}${tower(430,128)}${tower(770,128)}${tower(1150,128)}
   ${trees}<rect x="528" y="256" width="144" height="44" fill="#1f5134" stroke="${INK}" stroke-width="2"/><path d="M528 268H672M528 280H672" stroke="#17402a" stroke-width="2"/>
-  ${['#005A9C','#fff','#E03A3E','#ffd24a','#005A9C'].map((c,i)=>flag(544+i*28,256,c,i==2?34:26,i*.45)).join('')}
+  ${HFLAGS.map((f,i)=>hflag(512+i*44,258,f,i==2?40:32,i*.45)).join('')}
   ${pav(25,0,'#f4f7fa','#0a4f8f')}${pav(755,0,'#f4f7fa','#0a4f8f')}${hex(235)}${hex(965)}
   <g font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="30" fill="#f6c343" text-anchor="middle"><text x="235" y="206">CLASS IS</text><text x="965" y="206">IN SESSION</text></g>
   </g>${wall('#005A9C','#ffd24a')}${fpole(60,1)}${fpole(1140,-1)}
