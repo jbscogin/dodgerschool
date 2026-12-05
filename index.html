@@ -230,6 +230,15 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .sharebox .row{margin-top:10px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .dock{position:relative}
+.dock.cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1e40;border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(0,0,0,.25);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));max-height:none;overflow:visible;animation:dockup .25s ease-out}
+.dock.cta .next{margin:0 auto;max-width:880px;justify-content:flex-end;align-items:center;flex-wrap:nowrap}
+.cta .note{margin:8px auto 0;max-width:880px;text-align:right;font-size:14px;line-height:1.35}
+.cta .note:empty{display:none}
+.cta .cta-l{margin:0 auto 0 0;font:400 14px/1.25 Bungee,sans-serif;color:var(--gold);text-shadow:2px 2px 0 var(--ink)}
+.wrap.docked{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.wrap.docked.tall{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+.subrow{margin-top:14px}
+.stamp.big{text-shadow:none}
 @media(max-width:700px){
  body.quizzing header{padding:6px 12px 15px}
  body.quizzing .logo{font-size:25px;white-space:nowrap}
@@ -257,6 +266,37 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  .dock .fb{margin:0;padding:9px 12px;font-size:14.5px;line-height:1.4;border-width:3px;border-left-width:10px;box-shadow:3px 3px 0 var(--ink)}
  .dock .next{margin-top:10px}
  .dock .next .btn{width:100%}
+ .dock.cta{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ .cta .next{gap:10px}
+ .cta .next .btn{flex:1 1 0;width:auto;padding:0 12px}
+ .cta .two .btn{font-size:14px;line-height:1.1}
+ .cta .cta-l{display:none}
+ .cta .note{text-align:center;font-size:13px}
+ .wrap.docked{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .wrap.docked.tall{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+ .res .wrap{padding-top:14px}
+ .res .scene.mini{height:clamp(84px,12vh,120px)}
+ .res .big{font-size:54px;margin-bottom:2px}
+ .res h2{font-size:22px;margin-bottom:8px}
+ .res .cert{margin:10px 0 16px;box-shadow:5px 5px 0 var(--ink)}
+ .res .stamp.big{width:104px;font-size:16px;margin:2px 0 10px}
+ .res .scorerow{display:flex;align-items:center;gap:16px}
+ .res .pass{margin:14px 0 18px;box-shadow:5px 5px 0 var(--ink)}
+ .res h3{margin-top:22px}
+ .res .acts{flex-wrap:nowrap;gap:10px}
+ .res .acts .btn{flex:1 1 0;padding:0 10px;font-size:14px;line-height:1.1}
+ .res .subrow .btn{width:100%;padding:0 12px;font-size:14px;line-height:1.1}
+ .res .note{font-size:14px}
+ body.batting .scene.mini{display:none}
+ body.batting .wrap{padding-top:14px}
+ body.batting .lede{font-size:16px;margin-bottom:8px}
+ body.batting .lane{height:150px;margin:10px 0 12px}
+ body.batting .dots{margin:4px 0 8px}
+ .cta .swing{min-height:60px;font-size:24px}
+}
+@media(max-width:700px) and (max-height:700px){
+ .fly .scene{height:clamp(150px,30vh,220px)}
+ .res .scene.mini{display:none}
 }
 @keyframes dockup{from{transform:translateY(100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
@@ -752,8 +792,9 @@ const correctSet=q=>{const c=Array.isArray(q.c)?q.c:[q.c];return q.map.map((orig
 const score=()=>S.ans.filter(Boolean).length;
 const mini=html=>html.replace('class="scene ','class="scene mini ');
 function go(v){S.view=v;render();window.scrollTo(0,0)}
+const cta=(btns,extra='',cls='')=>`<div class="dock cta"><div class="next ${cls}">${btns}</div>${extra}</div>`;
 function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-function render(){clearTimeout(draftT);document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',S.view==='draft'||S.view==='signin');({signin,draft,home,quiz,result,flight,minors}[S.view]||home)()}
+function render(){clearTimeout(draftT);document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',S.view==='draft'||S.view==='signin');document.body.classList.toggle('batting',S.view==='minors');({signin,draft,home,quiz,result,flight,minors}[S.view]||home)()}
 
 /* ---------- DRAFT DAY CELEBRATION ---------- */
 let draftT=0;
@@ -802,7 +843,7 @@ function home(){
   hdr.textContent='How to play';
   const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null;
   const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'')+(S.name?`<p class="note">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'');
-  app.innerHTML=mini(sMLB())+`<div class="wrap"><div class="home">
+  app.innerHTML=mini(sMLB())+`<div class="wrap docked"><div class="home">
     <div><h1>Welcome to the organization${S.name?', '+esc(S.name.split(' ')[0]):', rookie'}.</h1>
     <p class="lede">You’re five stops from a Major League debut. Here’s how the climb works.</p>
     <ol class="howto">
@@ -811,7 +852,7 @@ function home(){
       <li><b>3</b><span><strong>Miss and you hop on a plane</strong> back down one level. Flunk Rookie Ball and it’s batting practice in the backfields.</span></li>
       <li><b>4</b><span><strong>Make the Majors.</strong> ${total('mlb')} questions, ${LV.mlb.need} right to stick in the big leagues and graduate with your diploma.</span></li>
     </ol>
-    ${back}<div class="row">${cont?`<button class="btn pulse" id="cont">Back to ${LV[cont].name}</button><button class="btn ghost" id="go">Start over in Rookie Ball</button>`:`<button class="btn pulse" id="go">Report to Rookie Ball</button>`}</div></div>
+    ${back}${cont?`<div class="row"><button class="btn ghost" id="go">Start over in Rookie Ball</button></div>`:''}</div>
     <div class="rules contract"><div class="ctop">Signing day<span>Official-ish</span></div><ul>
       <li><b>Drafted</b><span>By the Dodgers, straight out of high school</span></li>
       <li><b>Round</b><span>62nd, same as Mike Piazza. Every legend starts somewhere.</span></li>
@@ -819,7 +860,8 @@ function home(){
       <li><b>Scout says</b><span>Raw, but knows every word of “I Love L.A.”</span></li>
       <li><b>Report to</b><span>Tumbleweed Junction Jackrabbits, Rookie Ball</span></li>
     </ul></div></div>
-    <div class="ladder"><div class="rung r4"><b>1 · Rookie Ball</b><span>Day one. Find out where first base is.</span></div><div class="rung r3"><b>2 · Single-A</b><span>First road trip, deep in Giants country.</span></div><div class="rung r5"><b>3 · Double-A</b><span>Payback Night. The fans start to know your name.</span></div><div class="rung r2"><b>4 · Triple-A</b><span>One phone call away. The paparazzi are watching.</span></div><div class="rung r1"><b>5 · The Majors</b><span>Your debut in Chavez Ravine.</span></div></div></div>`;
+    <div class="ladder"><div class="rung r4"><b>1 · Rookie Ball</b><span>Day one. Find out where first base is.</span></div><div class="rung r3"><b>2 · Single-A</b><span>First road trip, deep in Giants country.</span></div><div class="rung r5"><b>3 · Double-A</b><span>Payback Night. The fans start to know your name.</span></div><div class="rung r2"><b>4 · Triple-A</b><span>One phone call away. The paparazzi are watching.</span></div><div class="rung r1"><b>5 · The Majors</b><span>Your debut in Chavez Ravine.</span></div></div>
+    ${cta(cont?`<button class="btn pulse" id="cont">Back to ${LV[cont].name}</button>`:`<button class="btn pulse" id="go">Report to Rookie Ball</button>`)}</div>`;
   document.getElementById('go').onclick=()=>{sfx.charge();startQuiz('rk')};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.charge();startQuiz(cont)};
   const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
@@ -881,18 +923,17 @@ function result(){
   if(pass)return passed(L,s,N,recap);
   if(S.lv==='rk'){
     hdr.textContent='Backfields';
-    app.innerHTML=sA()+`<div class="wrap"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">BACK-<br>FIELDS</div><h2>Report to the backfields.</h2>
+    app.innerHTML=`<div class="res fly">`+sA()+`<div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">BACK-<br>FIELDS</div></div><h2>Report to the backfields.</h2>
       <p class="lede">You needed ${L.need}. There is no lower league, so the Jackrabbits’ manager wants you in batting practice. Win it and you can retake Rookie Ball.</p>
-      <div class="row"><button class="btn pulse" id="bp">Grab a bat</button></div>${recap}</div>`;
+      ${recap}${cta('<button class="btn pulse" id="bp">Grab a bat</button>')}</div></div>`;
     document.getElementById('bp').onclick=()=>{sfx.click();S.minors={n:0,hits:0,log:[]};go('minors')};afterScore(false);return;
   }
   const to=DOWN[S.lv],T2=LV[to];
   hdr.textContent='Sent down';
-  app.innerHTML=`<div class="wrap"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">SENT<br>DOWN</div>
+  app.innerHTML=`<div class="res"><div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">SENT<br>DOWN</div></div>
     <h2>You’ve been sent down to ${T2.name}.</h2>
     <p class="lede">You needed ${L.need}. The front office has optioned you to the ${esc(T2.team)}. Your flight is boarding now.</p>
-    ${boarding(S.lv,to,false)}
-    <div class="row"><button class="btn pulse" id="fly">Hop on the plane</button></div>${recap}</div>`;
+    ${boarding(S.lv,to,false)}${recap}${cta('<button class="btn pulse" id="fly">Hop on the plane</button>')}</div></div>`;
   document.getElementById('fly').onclick=()=>{S.trips++;S.flight={to,up:false};go('flight')};afterScore(false);
 }
 
@@ -900,18 +941,17 @@ function passed(L,s,N,recap){
   const top=S.lv==='mlb',to=UP[S.lv];
   hdr.textContent=top?'Graduated':`${L.name} passed`;
   const head=top?'You climbed all the way. Congratulations, you graduated from Dodger School.':S.lv==='aa'?'Payback complete. Go tell a Giants fan.':S.lv==='a'?'You survived Rivalry Week. A Giants fan somewhere is smiling.':`You passed ${L.name}!`;
-  const after=top?`<div class="row"><button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download diploma</button><button class="btn ghost" id="again">Climb again from Rookie Ball</button></div><p class="note" id="msg">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div>`
-    :`<div class="row"><button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download certificate</button></div><p class="note" id="msg">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div>
+  const after=top?`<p class="note">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div><div class="row subrow"><button class="btn ghost" id="again">Climb again from Rookie Ball</button></div>`
+    :`<div class="row acts"><button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download certificate</button></div><p class="note" id="msg">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div>
       <h3>${to==='mlb'?'You’re called up to the Majors!':`You’re promoted to ${LV[to].name}!`}</h3>
       <p class="lede">The ${esc(L.team)} are sad to see you go. Your flight to ${esc(LV[to].city)} is boarding.</p>
-      ${boarding(S.lv,to,true)}<div class="row"><button class="btn pulse" id="fly">Hop on the plane</button></div>`;
-  app.innerHTML=mini(L.scene())+`<div class="wrap"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2>${head}</h2>
-    <p class="lede">Type your name the way it should appear on your ${top?'diploma':'certificate'}.</p>
-    <div class="field"><label for="nm">Name</label><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="First and last name"></div>
-    <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}</div>`;
-  const nm=document.getElementById('nm');nm.value=S.name;
-  const draw=()=>{S.name=nm.value.trim();store.set('ds-name',S.name);const cv=document.getElementById('cv');cert(cv,L,S.name||'Your Name Here',s,N);prepFile(cv)};
-  nm.oninput=draw;document.fonts.ready.then(draw);Promise.all(["72px 'Alex Brush'",'44px Bungee','160px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
+      ${boarding(S.lv,to,true)}`;
+  const bar=top?cta('<button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download diploma</button>','<p class="note" id="msg" aria-live="polite"></p>','two')
+    :cta(`<span class="cta-l">Now boarding: ${esc(LV[to].city)}</span><button class="btn pulse" id="fly">Hop on the plane</button>`);
+  app.innerHTML=`<div class="res">`+mini(L.scene())+`<div class="wrap docked ${top?'tall':''}"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2>${head}</h2>
+    <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}${bar}</div></div>`;
+  const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'Rookie',s,N);prepFile(cv)};
+  document.fonts.ready.then(draw);Promise.all(["72px 'Alex Brush'",'44px Bungee','160px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
   document.getElementById('save').onclick=()=>save(L);document.getElementById('share').onclick=()=>share(L,s,N);
   const ag=document.getElementById('again');if(ag)ag.onclick=()=>{sfx.charge();S.trips=0;startQuiz('rk')};
   const fl=document.getElementById('fly');if(fl)fl.onclick=()=>{S.flight={to,up:true};go('flight')};
@@ -921,9 +961,9 @@ function passed(L,s,N,recap){
 function flight(){
   const f=S.flight,T2=LV[f.to];
   hdr.textContent=`Flight to ${T2.city}`;
-  app.innerHTML=sFly(f.up)+`<div class="wrap"><h2>${f.up?(f.to==='mlb'?'Wheels up. Next stop, the big leagues.':`Wheels up. Next stop, ${esc(T2.city)}.`):`Now landing in ${esc(T2.city)}.`}</h2>
+  app.innerHTML=`<div class="fly">`+sFly(f.up)+`<div class="wrap docked"><h2>${f.up?(f.to==='mlb'?'Wheels up. Next stop, the big leagues.':`Wheels up. Next stop, ${esc(T2.city)}.`):`Now landing in ${esc(T2.city)}.`}</h2>
     <p class="lede">${esc(T2.intro)}</p>
-    <div class="row"><button class="btn" id="st">${f.to==='mlb'?'Start the final exam':`Start the ${T2.name} exam`}</button></div></div>`;
+    ${cta(`<button class="btn pulse" id="st">${f.to==='mlb'?'Start the final exam':`Start the ${T2.name} exam`}</button>`)}</div></div>`;
   document.getElementById('st').onclick=()=>{sfx.charge();startQuiz(f.to)};
   sfx.whoosh();
 }
@@ -942,7 +982,7 @@ function brag(s,N){
 }
 async function share(L,s,N){
   const msg=document.getElementById('msg');
-  if(!S.name){msg.textContent='Add your name first.';document.getElementById('nm').focus();return}
+  if(!S.name){go('signin');return}
   sfx.click();const text=brag(s,N),title='Dodger School';
   try{
     if(shareFile&&navigator.canShare&&navigator.canShare({files:[shareFile]})){await navigator.share({files:[shareFile],text,title});msg.textContent='Shared. Your followers have been warned.';return}
@@ -962,7 +1002,7 @@ function shareFallback(text){
 
 async function save(L){
   const msg=document.getElementById('msg'),cv=document.getElementById('cv');
-  if(!S.name){msg.textContent='Add your name first.';document.getElementById('nm').focus();return}
+  if(!S.name){go('signin');return}
   if(!dl){msg.textContent='Downloads are not available in this view. Right-click or long-press the certificate to save it.';return}
   cv.toBlob(async b=>{
     try{await dl.save({filename:`Dodger School ${L.name} - ${S.name.replace(/[^\w .-]/g,'')||'Graduate'}.png`,data:b});msg.textContent='Saved. Frame it.'}
@@ -999,13 +1039,13 @@ function cert(cv,L,name,s,N){
 const PITCHES=6,HITS=3;let raf=0,P=null;
 function minors(){
   const m=S.minors;hdr.textContent='Backfields';
-  app.innerHTML=mini(sA())+`<div class="wrap"><h2>Batting practice in the backfields</h2>
+  app.innerHTML=mini(sA())+`<div class="wrap docked"><h2>Batting practice in the backfields</h2>
     <p class="lede">The flight had no snacks and the backfield has no shade. Hit ${HITS} of ${PITCHES} pitches to retake Rookie Ball. Swing when the ball is inside the dashed box.</p>
     <div class="dots">${Array.from({length:PITCHES},(_,i)=>`<i class="${m.log[i]||''}"></i>`).join('')}</div>
     <div class="lane"><div class="dirt"></div><div class="mound"></div><div class="zone"></div><div class="bat" id="bat"></div><div class="ball" id="ball"></div><div class="call" id="call">Ready?</div></div>
-    <button class="btn swing" id="sw">Swing</button>
-    <p class="note" id="mn">Tap Swing or press the space bar. Hits ${m.hits}, pitches left ${PITCHES-m.n}.</p></div>`;
-  document.getElementById('sw').onclick=swing;P=null;setTimeout(pitch,900);
+    <p class="note" id="mn">Tap Swing or press the space bar. Hits ${m.hits}, pitches left ${PITCHES-m.n}.</p>
+    ${cta('<button class="btn swing" id="sw">Swing</button>')}</div>`;
+  document.getElementById('sw').onclick=swing;P=null;window.scrollTo(0,0);setTimeout(pitch,900);
 }
 function pitch(){
   const m=S.minors;if(S.view!=='minors'||m.n>=PITCHES)return;
@@ -1034,9 +1074,10 @@ function resolve(hit,text){
   setTimeout(pitch,1200);
 }
 function bpDone(won){
-  app.innerHTML=sA()+`<div class="wrap"><h2>${won?'The manager nodded. That’s basically a standing ovation.':'Not enough hits. The pitching machine is laughing at you.'}</h2>
+  app.innerHTML=`<div class="fly">`+sA()+`<div class="wrap docked"><h2>${won?'The manager nodded. That’s basically a standing ovation.':'Not enough hits. The pitching machine is laughing at you.'}</h2>
     <p class="lede">${won?'You earned another shot at Rookie Ball. Time to climb the ladder.':`${S.minors.hits} hit${S.minors.hits===1?'':'s'} won’t cut it. One more round.`}</p>
-    <div class="row"><button class="btn" id="b2">${won?'Retake Rookie Ball':'Try again'}</button></div></div>`;
+    ${cta(`<button class="btn pulse" id="b2">${won?'Retake Rookie Ball':'Try again'}</button>`)}</div></div>`;
+  window.scrollTo(0,0);
   document.getElementById('b2').onclick=won?()=>{sfx.charge();startQuiz('rk')}:()=>{S.minors={n:0,hits:0,log:[]};minors()};
   if(won){org.promote();fireworks(FXC.rk,5)}else{sfx.wrong();setTimeout(org.down,500)}
 }
@@ -1045,7 +1086,7 @@ document.addEventListener('keydown',e=>{
   if(S.view==='minors'&&(e.code==='Space'||e.key===' ')){e.preventDefault();swing();return}
   if(S.view==='quiz'&&!S.locked&&!e.metaKey&&!e.ctrlKey&&/^[1-4a-dA-D]$/.test(e.key)){const i='abcd'.indexOf(e.key.toLowerCase());const n=i>=0?i:+e.key-1;if(n<S.quiz[S.i].o.length)choose(n)}
 });
-document.getElementById('home').onclick=()=>{cancelAnimationFrame(raf);go('home')};
+document.getElementById('home').onclick=()=>{cancelAnimationFrame(raf);go(S.name?'home':'signin')};
 
 window.claude?.hot?.snapshot?.(()=>({S:{...S,view:S.view==='minors'?'result':S.view}}));
 const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}render()};
