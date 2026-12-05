@@ -6,7 +6,7 @@
 <title>Dodger School</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Bungee&family=Alex+Brush&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Bungee&family=Herr+Von+Muellerhoff&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a gag gift that plays like a 1970s TV game show staged inside a ballpark, loud and a little smug
    IDEA the show's set: marquee bulbs, contestant podium buttons, an LED scoreboard, a lit question board, judges' cards
@@ -211,6 +211,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .signin .note{min-height:1.2em;margin:0;color:var(--gold)}
 .d4{overflow-wrap:anywhere}
 .linkish{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font:inherit;cursor:pointer}
+.promo{white-space:nowrap;font-size:clamp(16px,5vw,28px)!important}
 .reset{text-align:center;margin:56px 0 8px;font-size:12px;opacity:.5}
 .reset .linkish{color:#9fb3c8}
 .wbrow{justify-content:center;margin-top:8px}
@@ -452,19 +453,19 @@ const D=[
 const LV={
   mlb:{bank:Q,mix:{e:4,m:4,h:4},need:9,name:'The Majors',team:'Dodger School',code:'LAX',city:'Los Angeles',scene:c=>sMLB(c),
     intro:'This is it: your Major League debut. Dodger history, legends and quirks in front of a sold-out crowd. Get 9 of 12 to stick in the big leagues and graduate from Dodger School.',
-    cert:{c1:'#005A9C',c2:'#E03A3E',title:'DIPLOMA OF TRUE BLUE FANDOM',l1:'climbed all the way from Rookie Ball and passed the final exam with {s} out of {n}',l2:'and is hereby entitled to bleed Dodger blue, boo beach balls, and eat Dodger Dogs.',seal:['TRUE','BLUE'],sign:'Vin Scully’s Microphone',role:'“IT’S TIME FOR DODGER BASEBALL!”'}},
+    cert:{c1:'#005A9C',c2:'#E03A3E',title:'DIPLOMA OF TRUE BLUE FANDOM',l1:'climbed all the way from Rookie Ball and passed the final exam with {s} out of {n}',l2:'and is hereby entitled to bleed Dodger blue, boo beach balls, and eat Dodger Dogs.',seal:['TRUE','BLUE'],sign:'Walter P. Whitfield',role:'DEAN OF DODGER SCHOOL',leg:['IN THE WORDS OF','VIN SCULLY','“It’s time for Dodger baseball!”']}},
   aaa:{bank:G,mix:{e:1,m:2,h:2},need:4,name:'Triple-A',team:'Burbank Paparazzi',code:'BUR',city:'Burbank',scene:c=>sAAA(c),
     intro:'Triple-A in Burbank. You are one phone call from the show, and the paparazzi already know your name. Celebrity fans, player stories and stadium headlines. Get 4 of 5 to earn the call-up.',
-    cert:{c1:'#1b2a52',c2:'#E03A3E',title:'TRIPLE-A CALL-UP: CERTIFICATE OF GOSSIP',l1:'aced the Burbank Paparazzi gossip exam with {s} out of {n} and is called up to the Majors',l2:'and may now discuss Decoy, Mookie’s bowling and Elton’s sequins with total authority.',l3:'Next stop: The Show. Bring sunglasses. The paparazzi will.',seal:['HOT','GOSSIP'],sign:'Mary Hart’s Seat',role:'“SEE YOU BEHIND HOME PLATE”'}},
+    cert:{c1:'#1b2a52',c2:'#E03A3E',title:'TRIPLE-A CALL-UP: CERTIFICATE OF GOSSIP',l1:'aced the Burbank Paparazzi gossip exam with {s} out of {n} and is called up to the Majors',l2:'and may now discuss Decoy, Mookie’s bowling and Elton’s sequins with total authority.',l3:'Next stop: The Show. Bring sunglasses. The paparazzi will.',seal:['HOT','GOSSIP'],sign:'Vic Flashman',role:'MANAGER, BURBANK PAPARAZZI',leg:['IN HONOR OF','MARY HART','and her famous seat behind home plate']}},
   aa:{bank:D,mix:{e:1,m:2,h:2},need:4,name:'Double-A',team:'Rancho Revenge',code:'REV',city:'Rancho Revenge',scene:c=>sAA(c),
     intro:'Welcome to the Rancho Revenge, where every night feels like 1993. Every question is a Dodgers win over the Giants, so enjoy this one. Get 4 of 5 to move up to Triple-A.',
-    cert:{c1:'#003a70',c2:'#e0a800',title:'DOUBLE-A CERTIFICATE OF BRAGGING RIGHTS',l1:'relived the Dodgers’ greatest wins over the Giants, scored {s} out of {n}, and is promoted to Triple-A',l2:'and is hereby licensed to remind any Giants fan about 1993, 2021 and the ocean.',l3:'P.S. Eight World Series titles since 1958. Read that number to a Giants fan. Slowly.',l4:'Not valid in San Francisco. Especially not in McCovey Cove.',seal:['BEAT','S.F.'],sign:'Bobby Thomson’s Bat',role:'“THE GIANTS WIN THE PENNANT!” 1951. STILL SMUG.'}},
+    cert:{c1:'#003a70',c2:'#e0a800',title:'DOUBLE-A CERTIFICATE OF BRAGGING RIGHTS',l1:'relived the Dodgers’ greatest wins over the Giants, scored {s} out of {n}, and is promoted to Triple-A',l2:'and is hereby licensed to remind any Giants fan about 1993, 2021 and the ocean.',l3:'P.S. Eight World Series titles since 1958. Read that number to a Giants fan. Slowly.',l4:'Not valid in San Francisco. Especially not in McCovey Cove.',seal:['BEAT','S.F.'],sign:'Rico Valdez',role:'MANAGER, RANCHO REVENGE',leg:['NEVER FORGET','BOBBY THOMSON, 1951','“The Giants win the pennant!” Still smug.']}},
   a:{bank:R,mix:{e:1,m:2,h:2},need:4,name:'Single-A',team:'Fog City Sea Lions',code:'FOG',city:'Fog City',scene:c=>sFog(c),
     intro:'Your first promotion lands you in Fog City, deep in Giants country. The locals quiz every new Dodger prospect on the times the Giants beat L.A. It builds character. Get 4 of 5 to escape to Double-A.',
-    cert:{c1:'#1c1c1c',c2:'#FD5A1E',title:'SINGLE-A CERTIFICATE OF HUMBLE PIE',l1:'survived Giants Week with {s} out of {n} and is promoted to Double-A, where revenge is served',l2:'and hereby admits the Giants have lived rent-free in Dodger heads since 1951.',l3:'P.S. 2010, 2012, 2014. Three rings in five years. Look it up.',l4:'Valid only while wearing orange. Void in Chavez Ravine. Beat L.A.',seal:['BEAT','L.A.'],sign:'Max Muncy’s Splash Ball',role:'“GO GET IT OUT OF THE OCEAN.” 2019'}},
+    cert:{c1:'#1c1c1c',c2:'#FD5A1E',title:'SINGLE-A CERTIFICATE OF HUMBLE PIE',l1:'survived Giants Week with {s} out of {n} and is promoted to Double-A, where revenge is served',l2:'and hereby admits the Giants have lived rent-free in Dodger heads since 1951.',l3:'P.S. 2010, 2012, 2014. Three rings in five years. Look it up.',l4:'Valid only while wearing orange. Void in Chavez Ravine. Beat L.A.',seal:['BEAT','L.A.'],sign:'Gus Fogarty',role:'MANAGER, FOG CITY SEA LIONS',leg:['IN THE WORDS OF','MAX MUNCY, 2019','“Go get it out of the ocean.”']}},
   rk:{bank:T,mix:{e:3,m:2},need:4,name:'Rookie Ball',team:'Tumbleweed Junction Jackrabbits',code:'TWJ',city:'Tumbleweed Junction',scene:c=>sA(c),
     intro:'Signing day is over. Welcome to the Tumbleweed Junction Jackrabbits: one dusty field, one pitching machine, zero shade. Prove you know the basics. Get 4 of 5 to earn your first promotion.',
-    cert:{c1:'#8a4b2a',c2:'#e0952f',title:'ROOKIE BALL PROMOTION PAPERS',l1:'passed Rookie Ball with {s} out of {n} and is promoted to Single-A',l2:'and can confirm that first base is 90 feet away. Every legend starts somewhere.',l3:'Warning: Single-A is Giants territory. Pack a thick skin.',seal:['ROOKIE','BALL'],sign:'Tommy Lasorda’s Blue Blood',role:'“IF YOU CUT ME, I BLEED DODGER BLUE”'}}
+    cert:{c1:'#8a4b2a',c2:'#e0952f',title:'ROOKIE BALL PROMOTION PAPERS',l1:'passed Rookie Ball with {s} out of {n} and is promoted to Single-A',l2:'and can confirm that first base is 90 feet away. Every legend starts somewhere.',l3:'Warning: Single-A is Giants territory. Pack a thick skin.',seal:['ROOKIE','BALL'],sign:'Hank Holloway',role:'MANAGER, TUMBLEWEED JUNCTION',leg:['IN THE WORDS OF','TOMMY LASORDA','“If you cut me, I bleed Dodger blue.”']}}
 };
 const DOWN={mlb:'aaa',aaa:'aa',aa:'a',a:'rk'}, UP={rk:'a',a:'aa',aa:'aaa',aaa:'mlb'};
 const NAMES={e:'Rookie',m:'Starter',h:'All-Star'};
@@ -971,7 +972,7 @@ function passed(L,s,N,recap){
   const head=top?'You climbed all the way. Congratulations, you graduated from Dodger School.':S.lv==='aa'?'Payback complete. Go tell a Giants fan.':S.lv==='a'?'You survived Rivalry Week. A Giants fan somewhere is smiling.':`You passed ${L.name}!`;
   const after=top?`<p class="note">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div><div class="row subrow"><button class="btn ghost" id="again">Climb again from Rookie Ball</button></div>`
     :`<div class="row acts"><button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download certificate</button></div><p class="note" id="msg">Share it to your socials or by text, or save a PNG you can print.</p><div id="shr"></div>
-      <h3>${to==='mlb'?'You’re called up to the Majors!':`You’re promoted to ${LV[to].name}!`}</h3>
+      <h3 class="promo">${to==='mlb'?'Called up to the Majors!':`Promoted to ${LV[to].name}!`}</h3>
       <p class="lede">The ${esc(L.team)} are sad to see you go. Your flight to ${esc(LV[to].city)} is boarding.</p>
       ${boarding(S.lv,to,true)}`;
   const bar=top?cta('<button class="btn" id="share">Share it</button><button class="btn alt" id="save">Download diploma</button>','<p class="note" id="msg" aria-live="polite"></p>','two')
@@ -979,8 +980,10 @@ function passed(L,s,N,recap){
   app.innerHTML=`<div class="res">`+mini(L.scene())+`<div class="wrap docked ${top?'tall':''}"><div class="big win" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2>${head}</h2>
     <div class="cert-wrap"><canvas class="cert drop" id="cv" width="1600" height="1100" aria-label="Your ${esc(L.name)} certificate"></canvas><div class="stamp">${top?'GRAD-<br>UATED':'PASSED'}</div></div>${after}${recap}${bar}</div></div>`;
   const draw=()=>{const cv=document.getElementById('cv');if(!cv||S.view!=='result')return;cert(cv,L,S.name||'Rookie',s,N);prepFile(cv)};
-  document.fonts.ready.then(draw);Promise.all(["72px 'Alex Brush'",'44px Bungee','160px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
-  document.getElementById('save').onclick=()=>save(L);document.getElementById('share').onclick=()=>share(L,s,N);
+  document.fonts.ready.then(draw);Promise.all(["78px 'Herr Von Muellerhoff'",'44px Bungee','160px Yellowtail'].map(f=>document.fonts.load(f))).then(draw,()=>{});draw();
+  if(phoneShare()){const sv=document.getElementById('save');if(sv)sv.remove();const m=document.getElementById('msg');if(m&&!top)m.textContent='Share it to your socials or by text. To keep a copy, tap Save Image in the share menu.'}
+  else document.getElementById('save').onclick=()=>save(L);
+  document.getElementById('share').onclick=()=>share(L,s,N);
   const ag=document.getElementById('again');if(ag)ag.onclick=()=>{sfx.charge();S.trips=0;startQuiz('rk')};
   const fl=document.getElementById('fly');if(fl)fl.onclick=()=>{S.flight={to,up:true};go('flight')};
   afterScore(true);
@@ -1028,18 +1031,21 @@ function shareFallback(text){
   box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});
 }
 
+function phoneShare(){try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]})}catch(e){return false}}
 async function save(L){
   const msg=document.getElementById('msg'),cv=document.getElementById('cv');
   if(!S.name){go('signin');return}
-  if(!dl){msg.textContent='Downloads are not available in this view. Right-click or long-press the certificate to save it.';return}
+  const fn=`Dodger School ${L.name} - ${S.name.replace(/[^\w .-]/g,'')||'Graduate'}.png`;
+  if(!dl){cv.toBlob(b=>{try{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Saved. Check your downloads, then frame it.'}catch(e){msg.textContent='Could not save here. Press and hold the certificate to save it.'}},'image/png');return}
   cv.toBlob(async b=>{
-    try{await dl.save({filename:`Dodger School ${L.name} - ${S.name.replace(/[^\w .-]/g,'')||'Graduate'}.png`,data:b});msg.textContent='Saved. Frame it.'}
+    try{await dl.save({filename:fn,data:b});msg.textContent='Saved. Frame it.'}
     catch(e){msg.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not save here. Right-click or long-press the certificate to save it.'}
   },'image/png');
 }
 function cert(cv,L,name,s,N){
   const C=L.cert,x=cv.getContext('2d'),W=cv.width,H=cv.height,fill=t=>t.replace('{s}',s).replace('{n}',N);
-  x.fillStyle=C.c1;x.fillRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(36,36,W-72,H-72);
+  x.fillStyle=C.c1;x.fillRect(0,0,W,H);const pg=x.createRadialGradient(W/2,H/2,200,W/2,H/2,900);pg.addColorStop(0,'#fffdf6');pg.addColorStop(1,'#f3ead3');x.fillStyle=pg;x.fillRect(36,36,W-72,H-72);
+  {let sd=7;const rn=()=>((sd=sd*16807%2147483647)/2147483647);for(let i=0;i<1400;i++){x.fillStyle=`rgba(120,95,60,${(rn()*.07).toFixed(3)})`;x.fillRect(36+rn()*(W-72),36+rn()*(H-72),1+rn()*2,1+rn()*2)}}
   x.strokeStyle=C.c2;x.lineWidth=4;x.strokeRect(58,58,W-116,H-116);
   x.strokeStyle=C.c1;x.lineWidth=2;x.strokeRect(70,70,W-140,H-140);
   x.textAlign='center';x.fillStyle=C.c1;x.font='160px Yellowtail, cursive';x.fillText('Dodger School',W/2,250);
@@ -1053,10 +1059,18 @@ function cert(cv,L,name,s,N){
   if(extra){x.font='italic 600 28px Archivo, sans-serif';x.fillStyle=C.c2;x.fillText(extra,W/2,762)}
   if(C.l4){x.font='600 24px Bungee, sans-serif';x.fillStyle='#4b5d72';x.fillText(C.l4.toUpperCase(),W/2,804)}
   const date=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
-  let sf=72;x.font=`400 ${sf}px 'Alex Brush', cursive`;while(x.measureText(C.sign).width>470&&sf>40){sf-=2;x.font=`400 ${sf}px 'Alex Brush', cursive`}
-  x.save();x.translate(420,912);x.rotate(-0.05);x.fillStyle='#1b3a78';x.fillText(C.sign,0,0);x.restore();x.fillStyle=C.c1;x.font='400 56px Yellowtail, cursive';x.fillText(date,W-420,910);
-  x.strokeStyle='#0d1f33';x.lineWidth=2;[420,W-420].forEach(cx=>{x.beginPath();x.moveTo(cx-210,935);x.lineTo(cx+210,935);x.stroke()});
-  x.fillStyle='#4b5d72';let rf=24;x.font=`600 ${rf}px Bungee, sans-serif`;while(x.measureText(C.role).width>500&&rf>14){rf-=1;x.font=`600 ${rf}px Bungee, sans-serif`}x.fillText(C.role,420,975);x.font='600 24px Bungee, sans-serif';x.fillText('DATE',W-420,975);
+  const lx=420,rx=W-420,ink='#1d2f6b';
+  if(C.leg){x.textAlign='center';x.fillStyle='#8a96a6';x.font='600 17px Bungee, sans-serif';x.fillText(C.leg[0],lx,858);
+    let nf=30;x.font=`400 ${nf}px Bungee, sans-serif`;while(x.measureText(C.leg[1]).width>470&&nf>18){nf-=1;x.font=`400 ${nf}px Bungee, sans-serif`}x.fillStyle=C.c1;x.fillText(C.leg[1],lx,898);
+    let qf=26;x.font=`italic 500 ${qf}px Archivo, sans-serif`;while(x.measureText(C.leg[2]).width>480&&qf>16){qf-=1;x.font=`italic 500 ${qf}px Archivo, sans-serif`}x.fillStyle='#4b5d72';x.fillText(C.leg[2],lx,940);
+    x.strokeStyle=C.c2;x.lineWidth=2;x.beginPath();x.moveTo(lx-60,962);x.lineTo(lx+60,962);x.stroke()}
+  let sf=78;x.font=`400 ${sf}px 'Herr Von Muellerhoff', cursive`;while(x.measureText(C.sign).width>380&&sf>44){sf-=2;x.font=`400 ${sf}px 'Herr Von Muellerhoff', cursive`}
+  const sw=x.measureText(C.sign).width;
+  x.save();x.translate(rx,908);x.rotate(-0.06);x.fillStyle=ink;x.globalAlpha=.9;x.fillText(C.sign,0,0);x.globalAlpha=.35;x.fillText(C.sign,.8,.6);x.globalAlpha=.85;
+  x.strokeStyle=ink;x.lineWidth=2.2;x.lineCap='round';x.beginPath();x.moveTo(-sw/2+10,14);x.bezierCurveTo(-sw/6,26,sw/4,4,sw/2+24,10);x.stroke();x.restore();
+  x.strokeStyle='#0d1f33';x.lineWidth=2;x.beginPath();x.moveTo(rx-210,935);x.lineTo(rx+210,935);x.stroke();
+  x.fillStyle='#4b5d72';let rf=20;x.font=`600 ${rf}px Bungee, sans-serif`;while(x.measureText(C.role).width>420&&rf>13){rf-=1;x.font=`600 ${rf}px Bungee, sans-serif`}x.fillText(C.role,rx,966);
+  x.font='italic 500 20px Archivo, sans-serif';x.fillText(date,rx,996);
   const sx=W/2,sy=930;x.fillStyle=C.c2;x.beginPath();for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?92:104;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();
   x.fillStyle='#fff';x.beginPath();x.arc(sx,sy,78,0,Math.PI*2);x.fill();
   x.strokeStyle=C.c2;x.lineWidth=3;x.beginPath();x.arc(sx-48,sy,62,-0.9,0.9);x.stroke();x.beginPath();x.arc(sx+48,sy,62,Math.PI-0.9,Math.PI+0.9);x.stroke();
