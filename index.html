@@ -31,13 +31,17 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:10px
 main{flex:1}
 .scene{display:block;width:100%;height:clamp(220px,42vh,400px);border-bottom:4px solid var(--ink)}
 .scene.mini{height:clamp(110px,17vh,160px)}
+.scene.hero{height:clamp(180px,min(35vw,46vh),440px)}
+.who{text-align:right;margin:22px 0 0;font-size:13px;color:#9fb3c8}.who b{color:#fff}
+.home .howto{margin:6px 0 0}
+.home h1{font-size:clamp(30px,3.3vw,42px)}
 .wrap{max-width:880px;margin:0 auto;padding:clamp(22px,4vw,40px) max(4vw,16px) 56px}
 h1{font:400 clamp(30px,4.8vw,50px)/1.1 Bungee,sans-serif;color:#fff;margin:0 0 14px;text-shadow:4px 4px 0 var(--ink);text-wrap:balance}
 h2{font:400 clamp(24px,3.6vw,36px)/1.12 Bungee,sans-serif;color:#fff;margin:0 0 10px;text-shadow:3px 3px 0 var(--ink);text-wrap:balance}
 h3{font:400 22px/1.15 Bungee,sans-serif;color:var(--gold);margin:30px 0 6px;text-shadow:2px 2px 0 var(--ink)}
 p{margin:0 0 14px}
 .lede{font-size:18px;color:var(--soft);max-width:62ch}
-.home{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:start}
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
 .rules{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);padding:10px 20px;margin:0;list-style:none}
 .rules li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:3px dotted #d9cfb8}
 .rules li:last-child{border:0}
@@ -1081,25 +1085,20 @@ function draft(){
 function home(){
   hdr.textContent='How to play';
   const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null;
-  const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'')+(S.name?`<p class="note">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'');
-  app.innerHTML=mini(sMLB())+`<div class="wrap docked"><div class="home">
+  const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'');
+  const who=S.name?`<p class="who">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'';
+  app.innerHTML=sMLB().replace('class="scene ','class="scene hero ').replace('xMidYMid slice','xMidYMax slice')+`<div class="wrap docked"><div class="home">
     <div><h1>Welcome to the organization${S.name?', '+esc(S.name.split(' ')[0]):', rookie'}.</h1>
     <p class="lede">You’re five stops from a Major League debut. Here’s how the climb works.</p>
+    ${back}${cont?`<div class="row"><button class="btn ghost" id="go">Start over in Rookie Ball</button></div>`:''}</div>
     <ol class="howto">
       <li><b>1</b><span><strong>Start in Rookie Ball.</strong> Every minor league level is ${total('rk')} questions. Get ${LV.rk.need} right to earn a promotion.</span></li>
       <li><b>2</b><span><strong>Collect your certificates.</strong> Each promotion comes with one in your name. Share it or save it.</span></li>
       <li><b>3</b><span><strong>Miss and you hop on a plane</strong> back down one level. Flunk Rookie Ball and it’s batting practice in the backfields.</span></li>
       <li><b>4</b><span><strong>Make the Majors.</strong> ${total('mlb')} questions, ${LV.mlb.need} right to stick in the big leagues and graduate with your diploma.</span></li>
-    </ol>
-    ${back}${cont?`<div class="row"><button class="btn ghost" id="go">Start over in Rookie Ball</button></div>`:''}</div>
-    <div class="rules contract"><div class="ctop">Signing day<span>Official-ish</span></div><ul>
-      <li><b>Drafted</b><span>By the Dodgers, straight out of high school</span></li>
-      <li><b>Round</b><span>62nd, same as Mike Piazza. Every legend starts somewhere.</span></li>
-      <li><b>Bonus</b><span>One Dodger Dog and a hat that almost fits</span></li>
-      <li><b>Scout says</b><span>Raw, but knows every word of “I Love L.A.”</span></li>
-      <li><b>Report to</b><span>Tumbleweed Junction Jackrabbits, Rookie Ball</span></li>
-    </ul></div></div>
+    </ol></div>
     <div class="ladder"><div class="rung r4"><b>1 · Rookie Ball</b><span>Day one. Find out where first base is.</span></div><div class="rung r3"><b>2 · Single-A</b><span>First road trip, deep in Giants country.</span></div><div class="rung r5"><b>3 · Double-A</b><span>Payback Night. The fans start to know your name.</span></div><div class="rung r2"><b>4 · Triple-A</b><span>One phone call away. The paparazzi are watching.</span></div><div class="rung r1"><b>5 · The Majors</b><span>Your debut in Chavez Ravine.</span></div></div>
+    ${who}
     ${cta(cont?`<button class="btn pulse" id="cont">Back to ${LV[cont].name}</button>`:`<button class="btn pulse" id="go">Report to Rookie Ball</button>`)}</div>`;
   document.getElementById('go').onclick=()=>{sfx.charge();startQuiz('rk')};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.charge();startQuiz(cont)};
