@@ -17,6 +17,7 @@
 :root{color-scheme:dark;--stage:#0a2149;--ink:#0d1f33;--paper:#fffaf0;--blue:#005A9C;--red:#E03A3E;--gold:#ffd24a;--good:#2fae5f;--txt:#f4f7fb;--soft:#c3d1e6}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{overflow-x:clip}
 body{margin:0;color:var(--txt);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;background:var(--stage) repeating-conic-gradient(from 0deg at 50% 0%,#0c2656 0deg 7deg,#0a2149 7deg 14deg) fixed}
 header{position:relative;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) 22px;border-bottom:4px solid var(--ink)}
 header::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:10px;background:radial-gradient(circle,#fff6c2 0 3px,#c99a1e 3.5px 4px,transparent 4.5px) 0 50%/22px 10px repeat-x;animation:chase .9s steps(2) infinite}
@@ -149,6 +150,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .dots i.m{background:var(--red)}
 .swing{width:100%;min-height:68px;font-size:26px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+#fxl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:61}
 .pop{position:fixed;left:50%;top:40%;z-index:61;pointer-events:none;font:400 clamp(40px,10vw,92px)/1 Bungee,sans-serif;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);white-space:nowrap;transform:translate(-50%,-50%)}
 .pop.bad{color:var(--red)}
 .pop.hot{color:var(--gold)}
@@ -246,7 +248,7 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .sharebox .row{margin-top:10px}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .dock{position:relative}
-.dock.cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1e40;border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(0,0,0,.25);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));max-height:none;overflow:visible;animation:dockup .25s ease-out}
+.dock.cta{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#0a1e40;border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(0,0,0,.25);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom));max-height:none;overflow:visible;animation:dockup .25s ease-out}
 .dock.cta .next{margin:0 auto;max-width:880px;justify-content:flex-end;align-items:center;flex-wrap:nowrap}
 .cta .note{margin:8px auto 0;max-width:880px;text-align:right;font-size:14px;line-height:1.35}
 .cta .note:empty{display:none}
@@ -263,7 +265,6 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  body.quizzing .mute svg{width:18px;height:18px}
  body.quizzing .scene.mini{display:none}
  body.quizzing .wrap{padding:10px 12px 18px}
- body.quizzing .wrap:has(.dock){padding-bottom:210px}
  .board{margin-bottom:8px;box-shadow:4px 4px 0 var(--ink);border-width:3px}
  .board div{padding:3px 2px}
  .board small{font-size:9px;line-height:1.2}
@@ -278,7 +279,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  .opt{min-height:48px;padding:7px 11px;gap:10px;font-size:16px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
  .opt .k{width:30px;height:30px;font-size:13px;border-width:2px}
  .opts.done .opt:not(.ok):not(.no){display:none}
- .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a1e40;border-top:4px solid var(--ink);box-shadow:0 -6px 0 rgba(0,0,0,.25);padding:10px 12px calc(10px + env(safe-area-inset-bottom));max-height:52dvh;overflow:auto;animation:dockup .25s ease-out}
+ .dock{position:sticky;bottom:0;z-index:40;margin:14px -12px -18px;background:linear-gradient(#0a214900,#0a2149e6 18px);padding:10px 12px calc(10px + env(safe-area-inset-bottom));max-height:52dvh;overflow:auto;animation:fbin .25s ease-out}
  .dock .fb{margin:0;padding:9px 12px;font-size:14.5px;line-height:1.4;border-width:3px;border-left-width:10px;box-shadow:3px 3px 0 var(--ink)}
  .dock .next{margin-top:10px}
  .dock .next .btn{width:100%}
@@ -315,6 +316,17 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  .res .scene.mini{display:none}
 }
 @keyframes dockup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fbin{from{opacity:0;transform:translateY(14px)}}
+.hgo{margin:4px 0 16px}.hgo .btn{min-width:min(100%,340px)}
+#sorow{margin-bottom:8px}
+.nm{font-family:Archivo,system-ui,sans-serif;font-weight:900;font-style:italic;color:var(--gold);letter-spacing:-.01em}
+.hd-r.tap{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.hd-r.tap:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.howto.glow{animation:hglow 1.4s ease-out}
+@keyframes hglow{0%,40%{filter:drop-shadow(0 0 14px #ffd24a)}}
+.sure{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px;margin-top:8px;text-align:left}
+.sure p{margin:0 0 12px;font-size:16px;line-height:1.4}.sure b{font:400 17px/1.2 Bungee,sans-serif;display:block;margin-bottom:4px;color:var(--red)}
+.sure .row{gap:12px}.sure .btn{min-height:50px;font-size:15px;padding:0 18px}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -324,7 +336,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
   <div class="hd-r-wrap"><div class="hd-r" id="hdr">Draft day</div><button class="mute" id="mute" aria-label="Sound on" aria-pressed="false"></button></div>
 </header>
 <main id="app"><div class="wrap"><h1>Loading Dodger School…</h1></div></main>
-<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas><div id="fxl" aria-hidden="true"></div>
 
 <script>
 {
@@ -363,14 +375,14 @@ const Q=[
 {id:'m15',d:'m',t:'mc',q:'Jackie Robinson broke baseball’s color barrier with Brooklyn in which year?',o:['1947','1945','1950','1952'],c:0,w:'He debuted on April 15, 1947. Every player now wears 42 on that date.'},
 {id:'m16',d:'m',t:'tf',q:'Clayton Kershaw spent his entire big-league career with the Dodgers.',c:0,w:'True. One team, one uniform, three Cy Young awards.'},
 {id:'h1',d:'h',t:'mc',q:'Dodger blue is commonly matched to which Pantone color?',o:['PMS 294 C','PMS 286 C','PMS 300 C','PMS 2945 C'],c:0,w:'PMS 294 C, roughly hex #005A9C. Frame this one.'},
-{id:'h2',d:'h',t:'mc',q:'Kirk Gibson’s 1988 pinch-hit walk-off homer came off which Hall of Fame closer?',o:['Dennis Eckersley','Goose Gossage','Rollie Fingers','Lee Smith'],c:0,w:'Eckersley. Scully: “In a year that has been so improbable, the impossible has happened.”'},
+{id:'h2',d:'h',t:'mc',q:'Kirk Gibson’s 1988 pinch-hit walk-off homer came off which Hall of Fame closer?',o:['Dennis Eckersley','Goose Gossage','Rollie Fingers','Lee Smith'],c:0,w:'Dennis Eckersley, the best closer in baseball that year. Gibson could barely walk.'},
 {id:'h3',d:'h',t:'mc',q:'Orel Hershiser set the record for consecutive scoreless innings in 1988. How many?',o:['59','44','56','62'],c:0,w:'59 straight scoreless innings, breaking Don Drysdale’s record of 58.'},
 {id:'h4',d:'h',t:'mc',q:'Sandy Koufax threw a perfect game in 1965 against which team?',o:['Chicago Cubs','San Francisco Giants','New York Mets','Philadelphia Phillies'],c:0,w:'The Cubs, on September 9, 1965. It was his fourth no-hitter.'},
 {id:'h5',d:'h',t:'tf',q:'Fernando Valenzuela won Rookie of the Year and the Cy Young in the same season.',c:0,w:'True. He did both in 1981, the first player ever to pull that off.'},
 {id:'h6',d:'h',t:'mc',q:'Mike Piazza was drafted by the Dodgers in which round?',o:['62nd','1st','10th','33rd'],c:0,w:'The 62nd round, pick 1,390, partly as a favor to Tommy Lasorda. He made the Hall of Fame.'},
 {id:'h7',d:'h',t:'mc',q:'Brooklyn won its only World Series title in which year?',o:['1955','1941','1947','1956'],c:0,w:'1955, over the Yankees. “Wait till next year” finally came.'},
 {id:'h8',d:'h',t:'mc',q:'Dodger Stadium’s official address is 1000 ______.',o:['Vin Scully Avenue','Lasorda Lane','Jackie Robinson Way','Chavez Ravine Drive'],c:0,w:'The street was renamed Vin Scully Avenue in 2016.'},
-{id:'h9',d:'h',t:'tf',q:'Ohtani’s dog, Decoy, once threw a ceremonial first pitch at Dodger Stadium.',c:0,w:'True. Decoy delivered a strike to Ohtani in August 2024 and got his own bobblehead.'},
+{"id": "h30", "d": "h", "t": "mc", "q": "In May 2002, which Dodger hit four home runs in one game at Milwaukee?", "o": ["Shawn Green", "Gary Sheffield", "Adrián Beltré", "Paul Lo Duca"], "c": 0, "w": "Shawn Green went 6-for-6 with four homers and a record 19 total bases."},
 {id:'h10',d:'h',t:'ms',q:'Which teams have the Dodgers beaten in a World Series? Pick all that apply.',o:['New York Yankees','Oakland Athletics','Tampa Bay Rays','Seattle Mariners'],c:[0,1,2],w:'Yankees (several times), A’s in 1988, Rays in 2020. The Mariners have never reached a World Series.'},
 {id:'h11',d:'h',t:'mc',q:'The Dodgers won their first World Series in Los Angeles in which year?',o:['1959','1963','1965','1958'],c:0,w:'1959, over the Chicago White Sox, just their second season in L.A.'},
 {id:'h12',d:'h',t:'mc',q:'Before managing the Dodgers, Dave Roberts was most famous as a player for what?',o:['A pinch-run stolen base for the 2004 Red Sox','A no-hitter for the Padres','A batting title with the Giants','Catching a foul ball in the stands'],c:0,w:'His steal in the 2004 ALCS sparked Boston’s comeback from 0-3 against the Yankees.'},
@@ -402,7 +414,7 @@ const Q=[
 {"id": "m125", "d": "m", "t": "tf", "q": "Walter Alston managed the Dodgers on 23 consecutive one-year contracts.", "c": 0, "w": "True. He never signed more than one year at a time across 23 seasons from 1954 to 1976."},
 {"id": "m126", "d": "m", "t": "ms", "q": "Walter Alston managed the Dodgers to World Series titles in which years? Pick all that apply.", "o": ["1955", "1963", "1965", "1966"], "c": [0, 1, 2], "w": "Alston won in 1955, 1959, 1963 and 1965. In 1966 the Dodgers lost to Baltimore."},
 {"id": "m127", "d": "m", "t": "mc", "q": "Tommy Lasorda managed the Dodgers to World Series titles in which two years?", "o": ["1977 and 1978", "1981 and 1988", "1965 and 1981", "1988 and 1992"], "c": 1, "w": "1981 and 1988. They lost in 1977 and 1978 to the Yankees."},
-{"id": "m128", "d": "m", "t": "mc", "q": "Longtime Spanish-language voice Jaime Jarrín was born in which country?", "o": ["Cuba", "Mexico", "Ecuador", "Spain"], "c": 2, "w": "Ecuador. Jarrín called Dodger games from 1959 through 2022, 64 seasons in all."},
+{"id": "m128", "d": "m", "t": "mc", "q": "Longtime Spanish-language voice Jaime Jarrín was born in which country?", "o": ["Cuba", "Mexico", "Ecuador", "Spain"], "c": 2, "w": "Ecuador. He became the Spanish-language voice of the Dodgers and a Hall of Famer."},
 {"id": "m129", "d": "m", "t": "mc", "q": "How many games did Orel Hershiser win in his 1988 Cy Young season?", "o": ["19", "21", "23", "25"], "c": 2, "w": "23, which led the league. He also posted a 2.26 ERA and was unanimous for the Cy Young."},
 {"id": "m130", "d": "m", "t": "tf", "q": "Jackie Robinson stole home in Game 1 of the 1955 World Series.", "c": 0, "w": "True. Yogi Berra swore he was out. The Dodgers still won the Series, and Brooklyn finally got its parade."},
 {"id": "m131", "d": "m", "t": "mc", "q": "Who was the 2020 World Series MVP?", "o": ["Mookie Betts", "Justin Turner", "Clayton Kershaw", "Corey Seager"], "c": 3, "w": "Corey Seager hit .400 with two homers and five RBIs against Tampa Bay."},
@@ -429,7 +441,7 @@ const Q=[
 {"id": "m152", "d": "h", "t": "tf", "q": "Walter Alston’s only big-league game as a player ended with a strikeout.", "c": 0, "w": "True. In 1936 with the Cardinals, he batted once and struck out against Lon Warneke."},
 {"id": "m153", "d": "h", "t": "mc", "q": "In his only Dodgers start in 1955, Tommy Lasorda tied an MLB record with three of what in one inning?", "o": ["Balks", "Wild pitches", "Hit batters", "Errors"], "c": 1, "w": "Three wild pitches. A pitching career that only grew in legend."},
 {"id": "m154", "d": "h", "t": "mc", "q": "Which Dodger won the 1924 NL MVP?", "o": ["Burleigh Grimes", "Dazzy Vance", "Zack Wheat", "Van Lingle Mungo"], "c": 1, "w": "Pitcher Dazzy Vance won the 1924 MVP with Brooklyn after leading the NL in strikeouts."},
-{"id": "m155", "d": "h", "t": "mc", "q": "Under Ohtani’s 10-year, $700 million Dodgers deal, how much does he receive each year from 2024 through 2033?", "o": ["$2 million", "$10 million", "$20 million", "$68 million"], "c": 0, "w": "$2 million a year. The rest is deferred, with about $68 million per year paid 2034–2043."},
+{"id": "m158", "d": "h", "t": "mc", "q": "Duke Snider hit 40 or more home runs in how many straight seasons for Brooklyn?", "o": ["Three", "Four", "Five", "Six"], "c": 2, "w": "Five, from 1953 through 1957. The Duke of Flatbush owned center field."},
 {"id": "m156", "d": "h", "t": "mc", "q": "Ebbets Field hosted its final Dodgers game on Sept. 24, 1957. Who did Brooklyn beat?", "o": ["Pittsburgh Pirates", "Philadelphia Phillies", "Cincinnati Redlegs", "St. Louis Cardinals"], "c": 0, "w": "The Pirates, on September 24, 1957. It was Ebbets Field’s last Dodgers game."},
 {"id": "m157", "d": "h", "t": "ms", "q": "Which were official nicknames of Brooklyn’s National League team in the early years? Pick all that apply.", "o": ["Bridegrooms", "Trolley Dodgers", "Skyliners", "Sluggers"], "c": [0, 1], "w": "Bridegrooms and Trolley Dodgers are real. Skyliners and Sluggers are not."},
 ];
@@ -457,23 +469,23 @@ const G=[
 {id:'g21',d:'h',t:'mc',q:'Vin Scully gave Yasiel Puig which nickname?',o:['The Wild Horse','Wild Thing','The Machine','Mr. October'],c:0,w:'The Wild Horse. Accurate.'},
 {id:'g22',d:'h',t:'mc',q:'Which longtime Entertainment Tonight host was a fixture in the seats behind home plate?',o:['Mary Hart','Oprah Winfrey','Ryan Seacrest','Pat Sajak'],c:0,w:'Mary Hart, so famous for her seat that TV viewers looked for her every pitch.'},
 {id:'g23',d:'h',t:'tf',q:'Pope John Paul II once celebrated Mass at Dodger Stadium.',c:0,w:'True, in September 1987. Holiest night in Chavez Ravine history.'},
-{"id": "g100", "d": "e", "t": "mc", "q": "In what year did Dodger Stadium open its gates?", "o": ["1958", "1962", "1969", "1974"], "c": 1, "w": "1962, on April 10. Not bad for a ballpark that’s still the best seat in town."},
-{"id": "g101", "d": "e", "t": "mc", "q": "According to the Dodger Stadium faithful, when is Randy Newman’s “I Love L.A.” played?", "o": ["During the Kiss Cam", "In the seventh inning", "Before first pitch", "After every home win"], "c": 3, "w": "After every Dodgers home win. Cue the dancing in the aisles."},
-{"id": "g102", "d": "e", "t": "mc", "q": "The original “Trolley Dodgers” name came from Brooklynites doing what?", "o": ["Dodging streetcars", "Avoiding the tax man", "Skipping school", "Racing horse carriages"], "c": 0, "w": "Brooklyn pedestrians dodged streetcars. Dodging trolleys became a team name."},
-{"id": "g103", "d": "e", "t": "tf", "q": "The Dodgers moved from Brooklyn to Los Angeles for the 1958 season.", "c": 0, "w": "True. They played at the Coliseum until Dodger Stadium opened in 1962."},
-{"id": "g104", "d": "e", "t": "mc", "q": "In 2023 the Dodgers retired No. 34 for which beloved pitcher?", "o": ["Fernando Valenzuela", "Orel Hershiser", "Hideo Nomo", "Don Drysdale"], "c": 0, "w": "Fernandomania got its number on the wall during a three-day celebration in August 2023."},
+{"id": "g137", "d": "e", "t": "mc", "q": "Mookie Betts’ nickname comes from which basketball player his parents admired?", "o": ["Mookie Blaylock", "Magic Johnson", "Muggsy Bogues", "Michael Jordan"], "c": 0, "w": "Mookie Blaylock, the NBA point guard. Mom and Dad had good taste."},
+{"id": "g138", "d": "e", "t": "mc", "q": "Before he joined the Dodgers, Freddie Freeman spent 12 seasons with which team?", "o": ["Atlanta Braves", "San Diego Padres", "New York Mets", "Toronto Blue Jays"], "c": 0, "w": "The Braves. He won a title in Atlanta in 2021, then came home to Southern California."},
+{"id": "g139", "d": "e", "t": "tf", "q": "Clayton Kershaw met his wife, Ellen, when they were kids in school in Dallas.", "c": 0, "w": "True. They met as kids and married in 2010. Peak high school sweethearts."},
+{"id": "g140", "d": "e", "t": "mc", "q": "Yoshinobu Yamamoto signed with the Dodgers before 2024. How many years was the deal?", "o": ["12", "5", "8", "10"], "c": 0, "w": "Twelve years and $325 million, the biggest deal ever for a pitcher at the time."},
+{"id": "g141", "d": "e", "t": "mc", "q": "Outfielder Mookie Betts surprised everyone in 2024 by moving to which position?", "o": ["Shortstop", "Catcher", "Pitcher", "First base"], "c": 0, "w": "Shortstop. A Gold Glove right fielder learning short on the fly. Showoff."},
 {"id": "g105", "d": "e", "t": "tf", "q": "In August 2024, Ohtani’s dog Decoy threw a first pitch for a strike on bobblehead night.", "c": 0, "w": "True. Strike one, cutest moment of the year."},
 {"id": "g106", "d": "e", "t": "mc", "q": "Which tennis legend is part of the Dodgers’ ownership group?", "o": ["Martina Navratilova", "Venus Williams", "Serena Williams", "Billie Jean King"], "c": 3, "w": "Billie Jean King is a Guggenheim Baseball Management partner. Game, set, Dodgers."},
-{"id": "g107", "d": "m", "t": "tf", "q": "Freddie Freeman’s historic Game 1 grand slam in the 2024 World Series came in the 9th inning.", "c": 1, "w": "False. It came in the bottom of the 10th, a walk-off against the Yankees."},
+{"id": "g142", "d": "m", "t": "mc", "q": "In 2020, Dodgers reliever Joe Kelly mocked which team with a famous pouty face?", "o": ["Houston Astros", "San Francisco Giants", "San Diego Padres", "New York Yankees"], "c": 0, "w": "The Astros, after the sign-stealing scandal. The pout became a T-shirt overnight."},
 {"id": "g108", "d": "m", "t": "tf", "q": "Shohei Ohtani wears No. 17 for the Dodgers.", "c": 0, "w": "True. Same number he wore in Anaheim, now in Dodger blue."},
 {"id": "g109", "d": "m", "t": "tf", "q": "Tommy Lasorda once played himself on the sitcom “Who’s the Boss?”", "c": 0, "w": "True. Lasorda guest-starred as himself on several TV shows, including that one."},
 {"id": "g110", "d": "m", "t": "mc", "q": "Who supplied Dodger Dogs for decades before the Dodgers did not renew the deal in 2020?", "o": ["Nathan’s", "Oscar Mayer", "Farmer John", "Hebrew National"], "c": 2, "w": "Farmer John, a famed LA brand, was the longtime Dodger Dog maker."},
 {"id": "g111", "d": "m", "t": "mc", "q": "For how many seasons (1988 through 2015) did Nancy Bea Hefley play the Dodger Stadium organ?", "o": ["12", "20", "28", "35"], "c": 2, "w": "28 seasons of organ music. Nancy Bea is still the sound of Chavez Ravine."},
 {"id": "g112", "d": "m", "t": "mc", "q": "Decoy’s bobblehead-night first pitch in August 2024 came before a game against which team?", "o": ["Padres", "Giants", "Orioles", "Yankees"], "c": 2, "w": "The Baltimore Orioles. Decoy threw a strike, Ohtani then homered."},
 {"id": "g113", "d": "m", "t": "mc", "q": "After his final home game in 2016, Vin Scully played which song for his wife?", "o": ["“You’ve Got a Friend”", "“Always on My Mind”", "“Moon River”", "“Wind Beneath My Wings”"], "c": 3, "w": "“Wind Beneath My Wings,” a sweet farewell song for his wife, Sandi."},
-{"id": "g114", "d": "m", "t": "mc", "q": "Kirk Gibson’s famous 1988 World Series Game 1 homer came off which closer?", "o": ["Dave Stewart", "Dennis Eckersley", "Goose Gossage", "Rollie Fingers"], "c": 1, "w": "Dennis Eckersley, on a 3-2 pitch. Gibson hobbled around the bases."},
+{"id": "g144", "d": "m", "t": "mc", "q": "In 1988, Tommy Lasorda tackled which team’s mascot after it roughed up a Lasorda dummy?", "o": ["The Phillie Phanatic", "The San Diego Chicken", "Mr. Met", "Youppi!"], "c": 0, "w": "The Phillie Phanatic. Lasorda did not find the dummy funny."},
 {"id": "g115", "d": "m", "t": "mc", "q": "Jaime Jarrín was the Dodgers’ Spanish-language voice for how many seasons?", "o": ["32", "48", "64", "80"], "c": 2, "w": "64 seasons, and he retired after 2022. Un grande."},
-{"id": "g116", "d": "m", "t": "mc", "q": "What made Freddie Freeman’s Game 1 slam in 2024 historic?", "o": ["First walk-off grand slam in a World Series", "First pinch-hit slam", "Longest ever home run", "Fastest home run trot"], "c": 0, "w": "It was the first walk-off grand slam in World Series history."},
+{"id": "g143", "d": "m", "t": "mc", "q": "Shohei Ohtani ended the 2023 World Baseball Classic by striking out which teammate from the Angels?", "o": ["Mike Trout", "Anthony Rendon", "Mookie Betts", "Aaron Judge"], "c": 0, "w": "Mike Trout, full count, sweeper. Japan won and the internet melted."},
 {"id": "g117", "d": "m", "t": "mc", "q": "Who gave Orel Hershiser his “Bulldog” nickname?", "o": ["Tommy Lasorda", "Peter O’Malley", "Don Sutton", "Vin Scully"], "c": 0, "w": "Manager Tommy Lasorda, in 1984, to toughen him up on the mound."},
 {"id": "g118", "d": "m", "t": "mc", "q": "In 1994, which trio performed at Dodger Stadium before a huge worldwide TV audience?", "o": ["Destiny’s Child", "The Three Tenors", "The Jackson 5", "The Bee Gees"], "c": 1, "w": "The Three Tenors sang there on July 16, 1994, the eve of the World Cup final."},
 {"id": "g119", "d": "m", "t": "mc", "q": "In November 2023, Ohtani announced a gift of about how many baseball gloves to Japanese schools?", "o": ["6,000", "20,000", "60,000", "600,000"], "c": 2, "w": "About 60,000 gloves for elementary schools. Everyone gets a glove."},
@@ -515,7 +527,7 @@ const R=[
 {id:'r17',d:'h',t:'mc',q:'Giants ace Tim Lincecum, “The Freak,” won back-to-back Cy Young awards in which years?',o:['2008 and 2009','2010 and 2011','2012 and 2013','2006 and 2007'],c:0,w:'2008 and 2009. Then he collected three rings.'},
 {id:'r18',d:'h',t:'tf',q:'Giants closer Brian Wilson, famous for “Fear the Beard,” later pitched for the Dodgers.',c:0,w:'True, in 2013. The beard learned from the best, then left.'},
 {"id": "r100", "d": "e", "t": "mc", "q": "When Barry Bonds hit No. 71 against the Dodgers in 2001, whose single-season record did he break?", "o": ["Sammy Sosa", "Mark McGwire", "Hack Wilson", "Roger Maris"], "c": 1, "w": "Mark McGwire’s 70 fell on Oct. 5, 2001, against L.A. The Dodgers had a front-row seat."},
-{"id": "r101", "d": "e", "t": "tf", "q": "Before the Giants won the NL West in 2021, the Dodgers had won eight straight division titles.", "c": 0, "w": "True. The Giants’ 107 wins ended the streak at eight. Sorry, L.A."},
+{"id": "r132", "d": "e", "t": "mc", "q": "Which Giants catcher won the 2012 NL MVP and three World Series rings?", "o": ["Buster Posey", "Bengie Molina", "Pablo Sandoval", "Joe Panik"], "c": 0, "w": "Buster Posey. Giants fans will mention this. Often."},
 {"id": "r102", "d": "e", "t": "tf", "q": "The 2021 Giants won 107 games, the best record in baseball, one more than the Dodgers’ 106.", "c": 0, "w": "True. A franchise-record 107 wins, and the Dodgers had to settle for the Wild Card."},
 {"id": "r103", "d": "e", "t": "mc", "q": "In 1954, the New York Giants finished ahead of the Dodgers, then swept which team in the World Series?", "o": ["New York Yankees", "Chicago White Sox", "Cleveland Indians", "Boston Red Sox"], "c": 2, "w": "The Giants swept the Cleveland Indians 4–0, the year of Willie Mays’ famous catch."},
 {"id": "r104", "d": "e", "t": "mc", "q": "In May 2021 at Dodger Stadium, Giants outfielder Mike Tauchman robbed which Dodger of a walk-off homer?", "o": ["Max Muncy", "Albert Pujols", "Mookie Betts", "Justin Turner"], "c": 1, "w": "Tauchman leaped at the wall to rob Albert Pujols, and the Giants won 8–5 in 10 innings."},
@@ -631,7 +643,7 @@ const D=[
 {"id": "dd100", "d": "e", "t": "mc", "q": "Which Dodgers lefty no-hit the Giants on May 11, 1963?", "o": ["Don Drysdale", "Johnny Podres", "Sandy Koufax", "Claude Osteen"], "c": 2, "w": "Sandy Koufax, at Dodger Stadium, 8-0. Willie Mays and company went hitless."},
 {"id": "dd101", "d": "e", "t": "tf", "q": "Clayton Kershaw’s 2014 no-hitter came against the Giants.", "c": 1, "w": "False. It was the Rockies, 8-0, on June 18. The Giants were spared that one."},
 {"id": "dd102", "d": "e", "t": "mc", "q": "In September 2014 at the Giants’ own park, the Dodgers won by what score?", "o": ["17-0", "11-0", "14-2", "9-0"], "c": 0, "w": "17-0, the Giants’ worst shutout loss since 1906. Zack Greinke even homered."},
-{"id": "dd103", "d": "e", "t": "tf", "q": "The Brooklyn Dodgers won the first World Series in franchise history in 1955.", "c": 0, "w": "True. Johnny Podres beat the Yankees in Game 7, 2-0. Brooklyn finally got to say “next year is here.”"},
+{"id": "dd134", "d": "e", "t": "tf", "q": "Since both teams moved west in 1958, the Dodgers have won more than twice as many NL pennants as the Giants.", "c": 0, "w": "True. Through 2025 it is 14 pennants in L.A. to 6 in San Francisco. Read that to a Giants fan."},
 {"id": "dd104", "d": "e", "t": "mc", "q": "Through the 2025 season, how many World Series titles do the Dodgers have?", "o": ["7", "9", "8", "10"], "c": 1, "w": "Nine titles: 1955, 59, 63, 65, 81, 88, 2020, 2024, 2025. The Giants have eight."},
 {"id": "dd105", "d": "e", "t": "tf", "q": "In 2022 the Dodgers beat the Giants 15 times in 19 games.", "c": 0, "w": "True, 15-4. That .789 mark is the Dodgers’ best vs. the Giants since 1900."},
 {"id": "dd106", "d": "e", "t": "tf", "q": "Steve Finley’s 2004 grand slam against the Giants sent the Dodgers to their first playoffs since 1996.", "c": 0, "w": "True. Finley’s slam in a 7-3 win ended a seven-season postseason drought, and the Giants watched."},
@@ -682,7 +694,7 @@ const LV={
 };
 const DOWN={mlb:'aaa',aaa:'aa',aa:'a',a:'rk'}, UP={rk:'a',a:'aa',aa:'aaa',aaa:'mlb'};
 const WM_DS='M434 24C483 3 525 -23 561 -52C642 -12 745 24 892 24C1414 24 1652 -1000 885 -1105C253 -1192 83 -754 169 -620C255 -486 478 -523 478 -721C194 -676 398 -1136 875 -1004C894 -999 911 -993 928 -986C562 -773 568 -443 510 -232C446 -260 376 -281 292 -277C-78 -260 24 196 434 24ZM300 -166C354 -166 402 -142 457 -110C434 -80 405 -57 364 -44C187 13 159 -166 300 -166ZM657 -160C829 -414 791 -799 1000 -949C1318 -739 1158 -164 888 -115C802 -99 730 -125 657 -160ZM1503 -13C1670 36 1821 -125 1879 -293C1949 -294 1995 -300 2028 -312C2036 -343 2036 -376 2023 -399C1992 -387 1955 -380 1900 -379C1914 -481 1887 -573 1800 -606C1668 -656 1523 -558 1438 -428C1339 -275 1330 -63 1503 -13ZM1588 -414C1625 -351 1697 -313 1775 -299C1740 -224 1675 -164 1607 -177C1520 -195 1533 -322 1588 -414ZM1656 -484C1656 -527 1702 -539 1742 -520C1788 -499 1809 -445 1801 -384C1725 -397 1656 -434 1656 -484ZM2295 20C2460 39 2572 -189 2616 -312C2603 -334 2558 -330 2539 -326C2502 -218 2437 -125 2389 -139C2365 -146 2360 -177 2380 -250C2399 -319 2560 -795 2632 -1026C2595 -1034 2501 -1022 2460 -1001L2318 -542C2303 -580 2274 -601 2232 -601C2155 -601 2026 -541 1936 -290C1875 -119 1924 20 2035 20C2095 20 2147 -7 2205 -84C2211 -28 2238 13 2295 20ZM2100 -319C2141 -431 2214 -508 2253 -492C2293 -475 2280 -428 2247 -309C2247 -309 2247 -309 2247 -309L2227 -243C2198 -170 2157 -126 2116 -126C2074 -126 2059 -208 2100 -319ZM2435 842C2652 806 2726 406 2815 117C3069 -48 3161 -172 3210 -312C3196 -334 3151 -330 3133 -326C3097 -219 3002 -112 2859 -14C2890 -104 3030 -380 3097 -598C3059 -607 2967 -595 2926 -573L2912 -531C2897 -576 2867 -601 2820 -601C2744 -601 2614 -541 2524 -290C2464 -119 2494 20 2606 20C2659 20 2700 8 2739 -23L2707 72C2638 125 2562 191 2491 281C2235 606 2224 876 2435 842ZM2494 614C2432 608 2448 502 2515 405C2574 321 2627 260 2677 214C2600 480 2578 622 2494 614ZM2682 -296C2722 -408 2795 -484 2835 -469C2873 -452 2862 -408 2833 -299L2796 -193C2769 -136 2733 -103 2697 -103C2655 -103 2641 -185 2682 -296ZM3313 24C3556 24 3706 -189 3750 -312C3737 -334 3692 -330 3673 -326C3636 -218 3479 -93 3339 -124C3319 -128 3303 -141 3290 -158C3613 -273 3667 -571 3523 -615C3384 -656 3251 -546 3166 -397C3036 -172 3118 24 3313 24ZM3262 -246C3260 -287 3270 -334 3294 -379C3329 -442 3403 -512 3465 -515C3545 -515 3449 -310 3262 -246ZM3750 -312C3766 -354 3781 -410 3789 -457C3819 -443 3855 -439 3894 -445C3720 -229 3725 20 3894 20C4046 20 4176 -189 4220 -312C4207 -334 4162 -330 4143 -326C4118 -252 4050 -158 3968 -158C3850 -158 3918 -381 4077 -537C4059 -565 3997 -632 3997 -632C3935 -566 3832 -554 3792 -612L3709 -533C3717 -480 3701 -396 3673 -326C3683 -314 3726 -305 3750 -312ZM4836 141C5135 100 5281 -132 5156 -555C5307 -721 5354 -951 5195 -978C5011 -1009 4858 -791 4981 -436C5086 -132 4929 17 4796 28C4602 43 4474 -214 4564 -353C4646 -481 4765 -415 4789 -298C4812 -182 4762 -93 4712 -75C4854 -24 5010 -162 4952 -364C4888 -588 4609 -575 4489 -397C4313 -136 4513 185 4836 141ZM5128 -650C5084 -827 5124 -900 5178 -886C5225 -873 5222 -764 5128 -650ZM5434 20C5664 43 5836 -189 5878 -312C5865 -334 5819 -330 5801 -326C5764 -218 5617 -84 5479 -130C5408 -154 5372 -256 5434 -379C5466 -443 5549 -524 5611 -527C5657 -527 5663 -487 5639 -461C5535 -447 5531 -347 5581 -325C5637 -300 5729 -355 5744 -463C5754 -532 5726 -592 5664 -607C5524 -641 5389 -546 5306 -397C5175 -172 5238 0 5434 20ZM6100 20C6252 3 6363 -189 6405 -312C6392 -334 6347 -330 6328 -326C6291 -218 6241 -150 6179 -149C6146 -148 6144 -193 6178 -256C6236 -362 6314 -463 6286 -543C6260 -617 6141 -628 6010 -491L6175 -1026C6137 -1034 6045 -1022 6004 -1001L5699 13L5860 -4L5941 -266C5997 -423 6045 -463 6084 -446C6137 -422 5990 -230 5978 -105C5971 -31 6018 29 6100 20ZM6439 -13C6606 36 6757 -125 6815 -293C6885 -294 6931 -300 6964 -312C6972 -343 6972 -376 6959 -399C6928 -387 6891 -380 6836 -379C6850 -481 6823 -573 6736 -606C6604 -656 6459 -558 6374 -428C6275 -275 6266 -63 6439 -13ZM6524 -414C6561 -351 6633 -313 6711 -299C6676 -224 6611 -164 6543 -177C6456 -195 6469 -322 6524 -414ZM6592 -484C6592 -527 6638 -539 6678 -520C6724 -499 6745 -445 6737 -384C6661 -397 6592 -434 6592 -484ZM6998 -13C7165 36 7316 -125 7374 -293C7444 -294 7490 -300 7523 -312C7531 -343 7531 -376 7518 -399C7487 -387 7450 -380 7395 -379C7409 -481 7382 -573 7295 -606C7163 -656 7018 -558 6933 -428C6834 -275 6825 -63 6998 -13ZM7083 -414C7120 -351 7192 -313 7270 -299C7235 -224 7170 -164 7102 -177C7015 -195 7028 -322 7083 -414ZM7151 -484C7151 -527 7197 -539 7237 -520C7283 -499 7304 -445 7296 -384C7220 -397 7151 -434 7151 -484ZM7582 20C7696 28 7817 -71 7903 -312C7890 -334 7845 -330 7826 -326C7789 -218 7738 -149 7677 -149C7615 -149 7566 -219 7565 -313V-326C7902 -489 8086 -1006 7903 -1060C7718 -1115 7488 -661 7444 -326C7413 -90 7478 13 7582 20ZM7573 -427C7605 -658 7729 -895 7800 -849C7863 -809 7748 -532 7573 -427Z',WM_AIR='M434 24C483 3 525 -23 561 -52C642 -12 745 24 892 24C1414 24 1652 -1000 885 -1105C253 -1192 83 -754 169 -620C255 -486 478 -523 478 -721C194 -676 398 -1136 875 -1004C894 -999 911 -993 928 -986C562 -773 568 -443 510 -232C446 -260 376 -281 292 -277C-78 -260 24 196 434 24ZM300 -166C354 -166 402 -142 457 -110C434 -80 405 -57 364 -44C187 13 159 -166 300 -166ZM657 -160C829 -414 791 -799 1000 -949C1318 -739 1158 -164 888 -115C802 -99 730 -125 657 -160ZM1503 -13C1670 36 1821 -125 1879 -293C1949 -294 1995 -300 2028 -312C2036 -343 2036 -376 2023 -399C1992 -387 1955 -380 1900 -379C1914 -481 1887 -573 1800 -606C1668 -656 1523 -558 1438 -428C1339 -275 1330 -63 1503 -13ZM1588 -414C1625 -351 1697 -313 1775 -299C1740 -224 1675 -164 1607 -177C1520 -195 1533 -322 1588 -414ZM1656 -484C1656 -527 1702 -539 1742 -520C1788 -499 1809 -445 1801 -384C1725 -397 1656 -434 1656 -484ZM2295 20C2460 39 2572 -189 2616 -312C2603 -334 2558 -330 2539 -326C2502 -218 2437 -125 2389 -139C2365 -146 2360 -177 2380 -250C2399 -319 2560 -795 2632 -1026C2595 -1034 2501 -1022 2460 -1001L2318 -542C2303 -580 2274 -601 2232 -601C2155 -601 2026 -541 1936 -290C1875 -119 1924 20 2035 20C2095 20 2147 -7 2205 -84C2211 -28 2238 13 2295 20ZM2100 -319C2141 -431 2214 -508 2253 -492C2293 -475 2280 -428 2247 -309C2247 -309 2247 -309 2247 -309L2227 -243C2198 -170 2157 -126 2116 -126C2074 -126 2059 -208 2100 -319ZM2435 842C2652 806 2726 406 2815 117C3069 -48 3161 -172 3210 -312C3196 -334 3151 -330 3133 -326C3097 -219 3002 -112 2859 -14C2890 -104 3030 -380 3097 -598C3059 -607 2967 -595 2926 -573L2912 -531C2897 -576 2867 -601 2820 -601C2744 -601 2614 -541 2524 -290C2464 -119 2494 20 2606 20C2659 20 2700 8 2739 -23L2707 72C2638 125 2562 191 2491 281C2235 606 2224 876 2435 842ZM2494 614C2432 608 2448 502 2515 405C2574 321 2627 260 2677 214C2600 480 2578 622 2494 614ZM2682 -296C2722 -408 2795 -484 2835 -469C2873 -452 2862 -408 2833 -299L2796 -193C2769 -136 2733 -103 2697 -103C2655 -103 2641 -185 2682 -296ZM3313 24C3556 24 3706 -189 3750 -312C3737 -334 3692 -330 3673 -326C3636 -218 3479 -93 3339 -124C3319 -128 3303 -141 3290 -158C3613 -273 3667 -571 3523 -615C3384 -656 3251 -546 3166 -397C3036 -172 3118 24 3313 24ZM3262 -246C3260 -287 3270 -334 3294 -379C3329 -442 3403 -512 3465 -515C3545 -515 3449 -310 3262 -246ZM3750 -312C3766 -354 3781 -410 3789 -457C3819 -443 3855 -439 3894 -445C3720 -229 3725 20 3894 20C4046 20 4176 -189 4220 -312C4207 -334 4162 -330 4143 -326C4118 -252 4050 -158 3968 -158C3850 -158 3918 -381 4077 -537C4059 -565 3997 -632 3997 -632C3935 -566 3832 -554 3792 -612L3709 -533C3717 -480 3701 -396 3673 -326C3683 -314 3726 -305 3750 -312ZM4836 141C5135 100 5281 -132 5156 -555C5307 -721 5354 -951 5195 -978C5011 -1009 4858 -791 4981 -436C5086 -132 4929 17 4796 28C4602 43 4474 -214 4564 -353C4646 -481 4765 -415 4789 -298C4812 -182 4762 -93 4712 -75C4854 -24 5010 -162 4952 -364C4888 -588 4609 -575 4489 -397C4313 -136 4513 185 4836 141ZM5128 -650C5084 -827 5124 -900 5178 -886C5225 -873 5222 -764 5128 -650ZM5434 20C5664 43 5836 -189 5878 -312C5865 -334 5819 -330 5801 -326C5764 -218 5617 -84 5479 -130C5408 -154 5372 -256 5434 -379C5466 -443 5549 -524 5611 -527C5657 -527 5663 -487 5639 -461C5535 -447 5531 -347 5581 -325C5637 -300 5729 -355 5744 -463C5754 -532 5726 -592 5664 -607C5524 -641 5389 -546 5306 -397C5175 -172 5238 0 5434 20ZM6100 20C6252 3 6363 -189 6405 -312C6392 -334 6347 -330 6328 -326C6291 -218 6241 -150 6179 -149C6146 -148 6144 -193 6178 -256C6236 -362 6314 -463 6286 -543C6260 -617 6141 -628 6010 -491L6175 -1026C6137 -1034 6045 -1022 6004 -1001L5699 13L5860 -4L5941 -266C5997 -423 6045 -463 6084 -446C6137 -422 5990 -230 5978 -105C5971 -31 6018 29 6100 20ZM6439 -13C6606 36 6757 -125 6815 -293C6885 -294 6931 -300 6964 -312C6972 -343 6972 -376 6959 -399C6928 -387 6891 -380 6836 -379C6850 -481 6823 -573 6736 -606C6604 -656 6459 -558 6374 -428C6275 -275 6266 -63 6439 -13ZM6524 -414C6561 -351 6633 -313 6711 -299C6676 -224 6611 -164 6543 -177C6456 -195 6469 -322 6524 -414ZM6592 -484C6592 -527 6638 -539 6678 -520C6724 -499 6745 -445 6737 -384C6661 -397 6592 -434 6592 -484ZM6998 -13C7165 36 7316 -125 7374 -293C7444 -294 7490 -300 7523 -312C7531 -343 7531 -376 7518 -399C7487 -387 7450 -380 7395 -379C7409 -481 7382 -573 7295 -606C7163 -656 7018 -558 6933 -428C6834 -275 6825 -63 6998 -13ZM7083 -414C7120 -351 7192 -313 7270 -299C7235 -224 7170 -164 7102 -177C7015 -195 7028 -322 7083 -414ZM7151 -484C7151 -527 7197 -539 7237 -520C7283 -499 7304 -445 7296 -384C7220 -397 7151 -434 7151 -484ZM7582 20C7696 28 7817 -71 7903 -312C7890 -334 7845 -330 7826 -326C7789 -218 7738 -149 7677 -149C7615 -149 7566 -219 7565 -313V-326C7902 -489 8086 -1006 7903 -1060C7718 -1115 7488 -661 7444 -326C7413 -90 7478 13 7582 20ZM7573 -427C7605 -658 7729 -895 7800 -849C7863 -809 7748 -532 7573 -427ZM8292 50C8444 97 8595 -4 8711 -158C8733 -44 8799 20 8891 20C9078 20 9173 -189 9217 -312C9204 -334 9159 -330 9140 -326C9105 -219 9022 -103 8935 -110C8881 -110 8882 -213 8959 -453C9064 -779 9174 -921 9263 -934C9243 -983 9094 -1011 8980 -928C8968 -952 8950 -975 8927 -997C8807 -1109 8515 -1006 8300 -706C8123 -459 8024 -33 8292 50ZM8411 -103C8285 -132 8323 -417 8453 -615C8603 -843 8780 -960 8855 -915C8935 -867 8788 -607 8623 -612C8658 -555 8702 -528 8748 -523C8732 -472 8720 -423 8713 -377C8610 -201 8501 -82 8411 -103ZM9204 20C9355 32 9459 -189 9501 -312C9488 -334 9442 -330 9424 -326C9388 -218 9334 -131 9281 -139C9257 -143 9241 -173 9258 -236C9276 -305 9312 -367 9385 -598C9347 -607 9254 -595 9213 -573C9213 -573 9124 -284 9108 -227C9067 -83 9103 12 9204 20ZM9316 -911C9335 -898 9345 -882 9349 -867C9186 -826 9234 -650 9385 -693C9513 -729 9501 -949 9316 -911ZM9501 -312C9517 -354 9532 -410 9540 -457C9570 -443 9606 -439 9645 -445C9471 -229 9476 20 9645 20C9797 20 9927 -189 9971 -312C9958 -334 9913 -330 9894 -326C9869 -252 9801 -158 9719 -158C9601 -158 9669 -381 9828 -537C9810 -565 9748 -632 9748 -632C9686 -566 9583 -554 9543 -612L9460 -533C9468 -480 9452 -396 9424 -326C9434 -314 9477 -305 9501 -312Z';
-const NAMES={e:'Rookie',m:'Starter',h:'All-Star'};
+const NAMES={e:'Easy',m:'Medium',h:'Hard'};
 const app=document.getElementById('app'), hdr=document.getElementById('hdr');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -734,21 +746,23 @@ const org={
   down(){[[67,0,.32],[66,.36,.32],[65,.72,.32],[64,1.08,1.1]].forEach(([n,t,d],i)=>organ(n-12,t,d,{vol:.06,bend:i===3?-1:0}))}
 };
 const FXC={aa:['#005A9C','#ffffff','#ffd24a','#7fb8ea'],mlb:['#005A9C','#ffffff','#E03A3E','#7fb8ea'],aaa:['#f6c343','#ffffff','#E03A3E','#3b5bab'],a:['#FD5A1E','#1c1c1c','#f3ead8'],rk:['#e0952f','#8a4b2a','#9bb35a','#ffffff']};
-const fx=document.getElementById('fx'),fc=fx.getContext('2d');let parts=[],fxRaf=0;
+const fx=document.getElementById('fx'),fc=fx.getContext('2d'),fxl=document.getElementById('fxl');let parts=[],fxRaf=0;
 function sizeFx(){const d=window.devicePixelRatio||1;fx.width=innerWidth*d;fx.height=innerHeight*d}
 sizeFx();window.addEventListener('resize',sizeFx);
-function burst(x,y,n=40,cols=FXC.mlb,power=9){if(RM)return;const d=window.devicePixelRatio||1;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=power*(.4+Math.random());parts.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:(Math.sin(a)*v-power*.6)*d,r:(3+Math.random()*5)*d,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:1,sq:Math.random()<.6})}if(!fxRaf)fxRaf=requestAnimationFrame(fxStep)}
+function burst(x,y,n=40,cols=FXC.mlb,power=9,fade=.008){if(RM)return;const d=window.devicePixelRatio||1;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=power*(.4+Math.random());parts.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:(Math.sin(a)*v-power*.6)*d,r:(3+Math.random()*5)*d,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:1,fade,sq:Math.random()<.6})}if(!fxRaf)fxRaf=requestAnimationFrame(fxStep)}
 function fxStep(){const d=window.devicePixelRatio||1;fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0&&p.y<fx.height+60);
-  for(const p of parts){p.vy+=.33*d;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=.008;fc.save();fc.globalAlpha=Math.max(0,Math.min(1,p.life*1.6));fc.translate(p.x,p.y);fc.rotate(p.rot);fc.fillStyle=p.c;if(p.sq)fc.fillRect(-p.r,-p.r*.5,p.r*2,p.r);else{fc.beginPath();fc.arc(0,0,p.r*.7,0,7);fc.fill()}fc.restore()}
+  for(const p of parts){p.vy+=.33*d;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=p.fade||.008;fc.save();fc.globalAlpha=Math.max(0,Math.min(1,p.life*1.6));fc.translate(p.x,p.y);fc.rotate(p.rot);fc.fillStyle=p.c;if(p.sq)fc.fillRect(-p.r,-p.r*.5,p.r*2,p.r);else{fc.beginPath();fc.arc(0,0,p.r*.7,0,7);fc.fill()}fc.restore()}
   fxRaf=parts.length?requestAnimationFrame(fxStep):0}
 function fireworks(cols,times=5){for(let i=0;i<times;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35),60,cols,11),i*260)}
-function pop(text,cls=''){if(RM)return;const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;document.body.appendChild(el);
+function pop(text,cls='',y){if(RM)return;const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;if(y!=null)el.style.top=y+'px';fxl.appendChild(el);
   const a=el.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-3deg)',opacity:1,offset:.3},{transform:'translate(-50%,-50%) scale(1) rotate(-3deg)',opacity:1,offset:.7},{transform:'translate(-50%,-90%) scale(1) rotate(-3deg)',opacity:0}],{duration:1150,easing:'ease-out'});a.onfinish=()=>el.remove()}
-function flash(col){if(RM)return;const el=document.createElement('div');el.className='flash';el.style.background=`radial-gradient(ellipse at center,transparent 35%,${col} 100%)`;document.body.appendChild(el);el.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:650}).onfinish=()=>el.remove()}
-function flyBall(x,y){if(RM)return;const b=document.createElement('div');b.className='flyball';b.style.left=x+'px';b.style.top=y+'px';document.body.appendChild(b);const dx=innerWidth-x+80,dy=-y-100;
+function flash(col){if(RM)return;const el=document.createElement('div');el.className='flash';el.style.background=`radial-gradient(ellipse at center,transparent 35%,${col} 100%)`;fxl.appendChild(el);el.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:650}).onfinish=()=>el.remove()}
+function flyBall(x,y){if(RM)return;const b=document.createElement('div');b.className='flyball';b.style.left=x+'px';b.style.top=y+'px';fxl.appendChild(b);const dx=innerWidth-x+80,dy=-y-100;
   b.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.45}px,${dy*1.1}px) scale(1.4) rotate(360deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.5) rotate(720deg)`}],{duration:950,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>b.remove()}
 const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
-function countUp(el,to){if(RM||!to){el.textContent=el.dataset.final;return}let n=0;const step=Math.max(45,900/to),t=setInterval(()=>{n++;el.textContent=n+el.dataset.rest;sfx.tick();if(n>=to){clearInterval(t);el.textContent=el.dataset.final}},step)}
+function countUp(el,to){if(RM||!to){el.textContent=el.dataset.final;return}const t0=performance.now(),dur=1000;let shown=0;el.textContent=0+el.dataset.rest;
+  const step=t=>{if(!el.isConnected)return;const n=Math.min(to,Math.floor((t-t0)/dur*(to+1)));if(n>shown){shown=n;el.textContent=n+el.dataset.rest;sfx.tick()}if(n<to)requestAnimationFrame(step);else el.textContent=el.dataset.final};requestAnimationFrame(step);
+  setTimeout(()=>{if(el.isConnected)el.textContent=el.dataset.final},dur+400)}
 function afterScore(win){const el=document.getElementById('sc');if(el)countUp(el,parseInt(el.dataset.final,10));
   setTimeout(()=>{if(win){(S.lv==='mlb'?org.grad:org.promote)();noise(2.2,{vol:.18,f:1000,q:.4,at:.3});fireworks(FXC[S.lv],6)}else{sfx.wrong();setTimeout(org.down,500)}},RM?0:950);setTimeout(()=>sfx.stamp(),1150)}
 document.addEventListener('pointermove',e=>{if(S.view!=='home'||RM)return;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;document.querySelectorAll('.px').forEach(g=>{const d=+g.dataset.d;g.style.transform=`translate(${(-dx*d).toFixed(1)}px,${(-dy*d*.5).toFixed(1)}px)`})});
@@ -993,12 +1007,23 @@ function boarding(from,to,up){
 }
 
 /* ---------- QUIZ ENGINE ---------- */
+/* Questions about the same moment share a topic: one exam never asks two of them, so one cannot give away another. */
+const TOPICS={
+  gibson88:'h2 m139 m140',brook55:'h7 m122 m130',jackie47:'m15 m103',ws2024:'m13 m100 m114',ws2025:'m113 m138',koufaxnh:'h4 m119',lasorda:'m118 m127',kershawcy:'m110 m111',roy:'m107 m135 m142',fernando:'h5 m4',retired:'e4 m6',wills62:'m121 m143',stadium:'m2 m12 m134',alston:'m125 m126',
+  decoy:'g4 g16 g18 g105 g112',organ:'g111 g122',walkup:'g124 g125 g126',
+  finley04:'d1 d15 dd106',nlds21:'d2 d5 d6 d7 d16 dd112 dd116 dd133',muncy19:'d3 d11',titles:'d4 dd104 dd111 dd134',y1993:'d8 d13 dd107 dd118 dd125 dd126',koufax63:'dd100 dd108 dd109 dd119',nohit:'dd121 dd122 dd123 dd124',erskine56:'dd115 dd132',y2014:'dd102 dd110',y1959:'dd113 dd128 dd129',y1965:'d12 dd114 dd127',y1934:'dd117 dd131',y2022:'dd105 dd130',
+  t1951:'r1 r6 r7 r8 r13 r106 r107 r118 r119',y2021:'r12 r102 r113 r114',nldsg21:'r105 r115 r116',bonds:'r15 r100 r127 r128 r131',y1958:'r5 r9 r121 r122',y1962:'r10 r11 r108 r109 r123',y1982:'r14 r111 r126',y1954:'r103 r118 r120',y1971:'r110 r118 r124',tauch21:'r104 r130'};
+const TOPIC={};for(const t in TOPICS)TOPICS[t].split(' ').forEach(id=>(TOPIC[id]=TOPIC[id]||[]).push(t));
 function build(lv){
-  const L=LV[lv];let seen=store.get('ds-seen',[]);const out={};
+  const L=LV[lv];let seen=store.get('ds-seen',[]);const out={},used=new Set();
+  const tk=q=>TOPIC[q.id]||[],clash=q=>tk(q).some(t=>used.has(t));
   for(const d in L.mix){
-    const pool=L.bank.filter(q=>q.d===d);let fresh=pool.filter(q=>!seen.includes(q.id));
-    if(fresh.length<L.mix[d]){seen=seen.filter(id=>!pool.some(q=>q.id===id));fresh=pool}
-    out[d]=shuf(fresh).slice(0,L.mix[d]);
+    const pool=L.bank.filter(q=>q.d===d),want=L.mix[d],got=[];
+    let fresh=pool.filter(q=>!seen.includes(q.id));
+    if(fresh.length<want){seen=seen.filter(id=>!pool.some(q=>q.id===id));fresh=pool}
+    const take=(list,strict)=>{for(const q of shuf(list)){if(got.length>=want)return;if(got.includes(q)||(strict&&clash(q)))continue;got.push(q);tk(q).forEach(t=>used.add(t))}};
+    take(fresh,true);take(pool,true);take(fresh,false);
+    out[d]=got;
   }
   const quiz=[],max=Math.max(...Object.values(L.mix));
   for(let i=0;i<max;i++)for(const d in out)if(out[d][i])quiz.push(out[d][i]);
@@ -1011,6 +1036,8 @@ function build(lv){
 const correctSet=q=>{const c=Array.isArray(q.c)?q.c:[q.c];return q.map.map((orig,i)=>c.includes(orig)?i:-1).filter(i=>i>=0)};
 const score=()=>S.ans.filter(Boolean).length;
 const mini=html=>html.replace('class="scene ','class="scene mini ');
+/* The slide-in on button bars is decoration only: once it should be over, pin the bars in place even if the animation stalled. */
+function settleDocks(){const ds=[...app.querySelectorAll('.dock')];if(ds.length)setTimeout(()=>ds.forEach(d=>{if(d.isConnected){d.style.animation='none';d.style.opacity='1';d.style.transform='none'}}),450)}
 function go(v){S.view=v;render();window.scrollTo(0,0)}
 const cta=(btns,extra='',cls='')=>`<div class="dock cta"><div class="next ${cls}">${btns}</div>${extra}</div>`;
 const BACK={
@@ -1023,20 +1050,22 @@ const BACK={
     aaa:'Back in Burbank and one phone call from the show again. Know your gossip: 4 of 5 earns the call-up.',
     mlb:'Your second shot at the big leagues. The crowd remembers you. Get 9 of 12 to stick this time and graduate from Dodger School.'}};
 function introFor(lv,up){const seen=store.get('ds-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
-function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-function render(){clearTimeout(draftT);document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');({signin,draft,welcome,home,quiz,result,flight,minors}[S.view]||home)();saveState()}
+function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.graded=false;S.pending=null;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
+function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');({signin,draft,welcome,home,quiz,result,flight,minors}[S.view]||home)();settleDocks();saveState()}
 function saveState(){if(['signin','draft','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
 function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'draft',lv:'rk',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,minors:null,trips:0,flight:null}}
+function confirmReset(row,yes){sfx.click();row.outerHTML=`<div class="sure" id="sure" role="alertdialog" aria-labelledby="sq"><p id="sq"><b>Are you sure?</b> This erases your levels and resets your flights to the minors. Your name stays.</p><div class="row"><button class="btn" id="sy">Yes, start over</button><button class="btn ghost" id="sn2">Cancel</button></div></div>`;
+  const box=document.getElementById('sure');box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});document.getElementById('sy').onclick=()=>{sfx.charge();yes()};document.getElementById('sn2').onclick=()=>{sfx.click();render()}}
 function where(sv){const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} in ${L.name}.`;if(sv.view==='flight'&&sv.flight)return `You were boarding a flight to ${LV[sv.flight.to].name}.`;if(sv.view==='home')return `You were about to report to ${L.name==='The Majors'?'the Majors':L.name}.`;return `You were in ${L.name==='The Majors'?'the Majors':L.name}.`}
 function welcome(){
   hdr.textContent='Welcome back';const sv=S.saved;
   app.innerHTML=`<div class="draft still"><div class="sun"></div><div class="bulbs"></div>
-    <div class="dstack signin wb"><h1 class="sh">Welcome back, ${esc((S.name||'rookie').split(' ')[0])}.</h1>
+    <div class="dstack signin wb"><h1 class="sh">Welcome back, <span class="nm">${esc((S.name||'rookie').split(' ')[0])}</span></h1>
       <p class="sinfo">${esc(where(sv))}${sv.trips?` Flights to the minors so far: ${sv.trips}.`:''} Pick up where you left off, or start the climb over from Rookie Ball?</p>
-      <div class="row wbrow"><button class="btn pulse" id="wc">Continue</button><button class="btn ghost" id="ws">Start over</button></div></div></div>`;
+      <div class="row wbrow" id="wrow"><button class="btn pulse" id="wc">Continue</button><button class="btn ghost" id="ws">Start over</button></div></div></div>`;
   document.getElementById('wc').onclick=()=>{sfx.charge();S={...sv,busy:false,enter:true};render()};
-  document.getElementById('ws').onclick=()=>{sfx.click();resetProgress(false);render()};
+  document.getElementById('ws').onclick=()=>confirmReset(document.getElementById('wrow'),()=>{resetProgress(false);render()});
 }
 
 /* ---------- DRAFT DAY CELEBRATION ---------- */
@@ -1084,13 +1113,19 @@ function draft(){
 
 function home(){
   hdr.textContent='How to play';
-  const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null;
+  const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null,pd=S.pending,mid=S.quiz.length&&S.graded===false&&LV[S.lv];
   const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'');
+  const fly='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5v-2L13 8V3.5a1.5 1.5 0 0 0-3 0V8l-8 4.5v2l8-2.5V18l-2.5 1.8V21l4-1 4 1v-1.2L13 18v-6z" fill="currentColor"/></svg>';
+  const main=pd&&pd.bp?'<button class="btn pulse" id="hbp">Back to batting practice</button>'
+    :pd&&LV[pd.to]?`<button class="btn pulse" id="hfly">${fly}Fly to ${esc(LV[pd.to].city)}</button>`
+    :mid?`<button class="btn pulse" id="hres">Back to ${LV[S.lv].name}</button>`
+    :cont?`<button class="btn pulse" id="cont">Back to ${LV[cont].name}</button>`:`<button class="btn pulse" id="go">Report to Rookie Ball</button>`;
+  const started=cont||pd||mid||S.trips;
   const who=S.name?`<p class="who">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'';
-  app.innerHTML=sMLB().replace('class="scene ','class="scene hero ').replace('xMidYMid slice','xMidYMax slice')+`<div class="wrap docked"><div class="home">
-    <div><h1>Welcome to the organization${S.name?', '+esc(S.name.split(' ')[0]):', rookie'}.</h1>
+  app.innerHTML=sMLB().replace('class="scene ','class="scene hero ').replace('xMidYMid slice','xMidYMax slice')+`<div class="wrap"><div class="home">
+    <div><h1>Welcome to the organization, <span class="nm">${esc(S.name?S.name.split(' ')[0]:'rookie')}</span></h1>
     <p class="lede">You’re five stops from a Major League debut. Here’s how the climb works.</p>
-    ${back}${cont?`<div class="row"><button class="btn ghost" id="go">Start over in Rookie Ball</button></div>`:''}</div>
+    ${back}<div class="row hgo">${main}</div>${started?`<div class="row" id="sorow"><button class="btn ghost" id="so">Start over in Rookie Ball</button></div>`:''}</div>
     <ol class="howto">
       <li><b>1</b><span><strong>Start in Rookie Ball.</strong> Every minor league level is ${total('rk')} questions. Get ${LV.rk.need} right to earn a promotion.</span></li>
       <li><b>2</b><span><strong>Collect your certificates.</strong> Each promotion comes with one in your name. Share it or save it.</span></li>
@@ -1099,9 +1134,17 @@ function home(){
     </ol></div>
     <div class="ladder"><div class="rung r4"><b>1 · Rookie Ball</b><span>Day one. Find out where first base is.</span></div><div class="rung r3"><b>2 · Single-A</b><span>First road trip, deep in Giants country.</span></div><div class="rung r5"><b>3 · Double-A</b><span>Payback Night. The fans start to know your name.</span></div><div class="rung r2"><b>4 · Triple-A</b><span>One phone call away. The paparazzi are watching.</span></div><div class="rung r1"><b>5 · The Majors</b><span>Your debut in Chavez Ravine.</span></div></div>
     ${who}
-    ${cta(cont?`<button class="btn pulse" id="cont">Back to ${LV[cont].name}</button>`:`<button class="btn pulse" id="go">Report to Rookie Ball</button>`)}</div>`;
-  document.getElementById('go').onclick=()=>{sfx.charge();startQuiz('rk')};
-  const c=document.getElementById('cont');if(c)c.onclick=()=>{sfx.charge();startQuiz(cont)};
+    </div>`;
+  const on=(id,fn)=>{const b=document.getElementById(id);if(b)b.onclick=fn};
+  hdr.classList.add('tap');hdr.setAttribute('role','button');hdr.tabIndex=0;
+  hdr.onclick=()=>{const ht=app.querySelector('.howto');if(!ht)return;sfx.click();ht.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});ht.classList.remove('glow');void ht.offsetWidth;ht.classList.add('glow')};
+  hdr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hdr.onclick()}};
+  on('go',()=>{sfx.charge();startQuiz('rk')});
+  on('cont',()=>{sfx.charge();startQuiz(cont)});
+  on('hres',()=>{sfx.charge();S.enter=true;go('quiz')});
+  on('hbp',()=>{sfx.click();freshBP();go('minors')});
+  on('hfly',()=>{S.flight={to:pd.to,up:pd.up};go('flight')});
+  on('so',()=>confirmReset(document.getElementById('sorow'),()=>{resetProgress(false);startQuiz('rk')}));
   const ch=document.getElementById('chg');if(ch)ch.onclick=()=>{sfx.click();go('signin')};
   const rs=document.getElementById('rst');if(rs)rs.onclick=()=>{if(rs.dataset.arm){resetProgress(true);render();return}rs.dataset.arm=1;rs.textContent='Tap again to erase your name, levels and progress';setTimeout(()=>{if(document.body.contains(rs)){delete rs.dataset.arm;rs.textContent='Clear my progress'}},5000)};
 }
@@ -1136,6 +1179,7 @@ function quiz(){
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
   const lk=document.getElementById('lock');if(lk)lk.onclick=()=>{S.fxAt=center(lk);lock()};
   const nx=document.getElementById('nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
+  settleDocks();
   saveState();
 }
 function choose(i,el){
@@ -1146,10 +1190,10 @@ function choose(i,el){
 function lock(){
   const ok=correctSet(S.quiz[S.i]),got=S.sel.length===ok.length&&S.sel.every(i=>ok.includes(i));
   S.ans[S.i]=got;S.locked=true;S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
-  const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak;
-  if(got){sfx[st>=3?'hot':'right']();burst(x,y,st>=3?90:45,FXC[S.lv]);flyBall(x,y);flash('#f6c34366');
-    pop(st>=5?'HOME RUN!':st>=3?'ON FIRE!':pick(['SAFE!','BASE HIT!','NICE!','GOT IT!']),st>=3?'hot':'');if(st>=5)fireworks(FXC[S.lv],3)}
-  else{sfx.wrong();flash('#E03A3E77');pop(pick(['STEE-RIKE!','YER OUT!','WHIFF!']),'bad')}
+  const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak,bd=app.querySelector('.board'),br=bd?bd.getBoundingClientRect():null,py=br&&br.bottom>0?Math.max(36,br.top+br.height/2):48;
+  if(got){sfx[st>=3?'hot':'right']();burst(innerWidth/2,py,st>=3?70:36,FXC[S.lv],7,.03);flyBall(x,y);flash('#f6c34366');
+    pop(st>=5?'HOME RUN!':st>=3?'ON FIRE!':pick(['SAFE!','BASE HIT!','NICE!','GOT IT!']),st>=3?'hot':'',py);if(st>=5)[.25,.75].forEach((k,i)=>setTimeout(()=>burst(innerWidth*k,py,50,FXC[S.lv],8,.03),200+i*180))}
+  else{sfx.wrong();flash('#E03A3E77');pop(pick(['STEE-RIKE!','YER OUT!','WHIFF!']),'bad',py)}
 }
 function next(){
   if(S.busy)return;S.busy=true;sfx.click();
@@ -1159,6 +1203,11 @@ function next(){
 
 function result(){
   const L=LV[S.lv],N=S.quiz.length,s=score(),pass=s>=L.need;
+  if(!S.graded){S.graded=true;
+    if(pass){if(UP[S.lv]){store.set('ds-lv',UP[S.lv]);S.pending={to:UP[S.lv],up:true}}else S.pending=null}
+    else if(S.lv==='rk'){S.pending={bp:true};S.minors={n:0,hits:0,log:[]}}
+    else{S.trips++;store.set('ds-lv',DOWN[S.lv]);S.pending={to:DOWN[S.lv],up:false}}
+    saveState()}
   const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
   if(pass)return passed(L,s,N,recap);
   if(S.lv==='rk'){
@@ -1166,7 +1215,7 @@ function result(){
     app.innerHTML=`<div class="res fly">`+sA()+`<div class="wrap docked"><div class="scorerow"><div class="big" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><div class="stamp big">BACK-<br>FIELDS</div></div><h2>Report to the backfields.</h2>
       <p class="lede">You needed ${L.need}. There is no lower league, so the Jackrabbits’ manager wants you in batting practice. Win it and you can retake Rookie Ball.</p>
       ${recap}${cta('<button class="btn pulse" id="bp">Grab a bat</button>')}</div></div><p class="reset"><button class="linkish" id="rst">Clear my progress</button></p>`;
-    document.getElementById('bp').onclick=()=>{sfx.click();S.minors={n:0,hits:0,log:[]};go('minors')};afterScore(false);return;
+    document.getElementById('bp').onclick=()=>{sfx.click();freshBP();go('minors')};afterScore(false);return;
   }
   const to=DOWN[S.lv],T2=LV[to];
   hdr.textContent='Sent down';
@@ -1174,7 +1223,7 @@ function result(){
     <h2>You’ve been sent down to ${T2.name}.</h2>
     <p class="lede">You needed ${L.need}. The front office has optioned you to the ${esc(T2.team)}. Your flight is boarding now.</p>
     ${boarding(S.lv,to,false)}${recap}${cta('<button class="btn pulse" id="fly"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5v-2L13 8V3.5a1.5 1.5 0 0 0-3 0V8l-8 4.5v2l8-2.5V18l-2.5 1.8V21l4-1 4 1v-1.2L13 18v-6z" fill="currentColor"/></svg>Hop on the plane</button>')}</div></div>`;
-  document.getElementById('fly').onclick=()=>{S.trips++;S.flight={to,up:false};go('flight')};afterScore(false);
+  document.getElementById('fly').onclick=()=>{S.flight={to,up:false};go('flight')};afterScore(false);
 }
 
 function passed(L,s,N,recap){
@@ -1298,6 +1347,7 @@ function cert(cv,L,name,s,N){
 
 /* ---------- BACKFIELDS MINI-GAME: hit 3 of 6 ---------- */
 const PITCHES=6,HITS=3;let raf=0,P=null;
+function freshBP(){const m=S.minors;if(!m||m.hits>=HITS||m.hits+PITCHES-m.n<HITS)S.minors={n:0,hits:0,log:[]}}
 function minors(){
   const m=S.minors;hdr.textContent='Backfields';
   app.innerHTML=mini(sA())+`<div class="wrap docked"><h2>Batting practice in the backfields</h2>
@@ -1335,10 +1385,11 @@ function resolve(hit,text){
   setTimeout(pitch,1200);
 }
 function bpDone(won){
+  if(won){S.pending=null;store.set('ds-lv','rk');S.view='home'}saveState();
   app.innerHTML=`<div class="fly">`+sA()+`<div class="wrap docked"><h2>${won?'The manager nodded. That’s basically a standing ovation.':'Not enough hits. The pitching machine is laughing at you.'}</h2>
     <p class="lede">${won?'You earned another shot at Rookie Ball. Time to climb the ladder.':`${S.minors.hits} hit${S.minors.hits===1?'':'s'} won’t cut it. One more round.`}</p>
     ${cta(`<button class="btn pulse" id="b2">${won?'Retake Rookie Ball':'Try again'}</button>`)}</div></div>`;
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);settleDocks();
   document.getElementById('b2').onclick=won?()=>{sfx.charge();startQuiz('rk')}:()=>{S.minors={n:0,hits:0,log:[]};minors()};
   if(won){org.promote();fireworks(FXC.rk,5)}else{sfx.wrong();setTimeout(org.down,500)}
 }
