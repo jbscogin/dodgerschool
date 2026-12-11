@@ -374,7 +374,39 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  .road .rk{margin-top:7px;font-size:11.5px}.road .rt{font-size:21px;gap:10px}.road .ric{width:40px;height:40px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.road .ric svg{width:23px;height:23px}
  .road .rb{font-size:15px;line-height:1.35}.road .rgo{align-self:stretch;text-align:center;font-size:15px;padding:11px 14px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
 }
-@media(max-width:700px) and (max-height:700px){.daily small{font-size:13.5px}.res:has(.cardpv) .lede{display:none}.cardpv canvas{width:min(210px,32vh)}}
+@media(max-width:700px) and (max-height:700px){.daily small{font-size:13.5px}.cardpv canvas{width:min(210px,32vh)}}
+.warn{display:block;color:#ffd38a;font-size:.9em;margin-top:4px}
+.crowd{display:block;margin-top:6px;padding-top:6px;border-top:2px dashed #0d1f3333;font-weight:600}
+.fsb{margin:18px 0 0}.fsb .linkish{font-size:17px;color:var(--gold)}
+.tabs{display:flex;gap:7px;margin:0 0 9px;flex-wrap:wrap}
+.tab{font:400 13px/1 Bungee,sans-serif;padding:9px 12px;min-height:38px;border:3px solid var(--ink);border-radius:999px;background:#24384f;color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.tab.on{background:var(--gold);color:var(--ink)}
+.pane{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink);padding:12px 14px;min-height:240px}
+.pane:has(canvas){background:none;border:0;box-shadow:none;padding:0;min-height:0}
+.pane canvas{transform:none!important}
+.pane p{margin:0 0 8px}.pmsg{font-weight:600;padding:20px 4px}
+.bhead{font:600 15px/1.3 Archivo,sans-serif}.bhead b{font-family:Bungee,sans-serif;font-weight:400;color:var(--blue)}
+.qbars{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.qbars li{display:grid;grid-template-columns:28px 22px minmax(0,1fr) 46px;align-items:center;gap:6px;font:400 14px/1 Bungee,sans-serif}
+.qy.y{color:var(--good)}.qy.n{color:var(--red)}
+.qb{height:16px;border:2px solid var(--ink);border-radius:999px;background:#dfe7f1;overflow:hidden}.qb i{display:block;height:100%;background:var(--blue)}
+.qp{text-align:right}
+.passed{font-size:14px;line-height:1.35}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.lb li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;padding:2px 6px;border-radius:6px;font-size:16px}
+.lb li span{font:400 14px/1 Bungee,sans-serif;color:#6b7d92}.lb li em{font:400 14px/1 Bungee,sans-serif;font-style:normal;color:var(--red)}
+.lb li.me{background:var(--gold)}
+.sample{font:italic 500 12.5px/1.3 Archivo,sans-serif;color:#5d6f84;margin:6px 0 0!important}
+.brd{max-width:520px}
+.dres .dstreak{display:inline;font-size:1em;margin:0}
+@media(min-width:701px){.dres .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:36px;align-content:start}.dres .wrap>*{grid-column:1}.dres .cardpv{grid-column:2;grid-row:1/span 6;float:none;margin:0;width:auto}.dres .dock{grid-column:auto}.dres .dacts{flex-direction:column;align-items:flex-start}.dres .dacts .btn{white-space:nowrap}.board-v .res .lede{display:none}.board-v h1{font-size:34px;margin-bottom:10px}}
+@media(max-width:700px){
+ .dres .cardpv{display:block}.cardpv .pane:has(canvas){display:flex;justify-content:center}.dres .cardpv canvas{width:min(222px,33vh)}
+ .cardpv.brd{width:auto}.tabs{gap:6px;margin-bottom:7px}.tab{font-size:12px;padding:7px 10px;min-height:34px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+ .pane{min-height:222px;padding:9px 11px;border-width:3px;box-shadow:4px 4px 0 var(--ink)}.qbars{gap:4px;margin-bottom:6px}.qb{height:14px}.passed{font-size:13px}.bhead{font-size:14px}.lb li{font-size:15px;padding:3px 6px}
+ .crowd{font-size:14px;margin-top:4px;padding-top:4px}
+}
+@media(max-width:700px) and (max-height:700px){.dres .lede{font-size:14px;line-height:1.3;display:block}.dres .pane{min-height:200px}.dres .cardpv canvas{width:200px}}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1099,8 +1131,8 @@ const BACK={
     mlb:'Your second shot at the big leagues. The crowd remembers you. Get 9 of 12 to stick this time and graduate from Dodger School.'}};
 function introFor(lv,up){const seen=store.get('ds-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
 function startQuiz(lv){S.daily=null;S.held=null;S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.graded=false;S.pending=null;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome','fork'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');({signin,draft,welcome,fork,home,quiz,result,flight,minors}[S.view]||home)();settleDocks();saveState()}
-function saveState(){if(['signin','draft','welcome','fork'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
+function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome','fork'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');document.body.classList.toggle('board-v',S.view==='board');({board,signin,draft,welcome,fork,home,quiz,result,flight,minors}[S.view]||home)();settleDocks();saveState()}
+function saveState(){if(['signin','draft','welcome','fork','board'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
 function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name','ds-daily']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'draft',lv:'rk',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,minors:null,trips:0,flight:null}}
 function confirmReset(row,yes){sfx.click();row.outerHTML=`<div class="sure" id="sure" role="alertdialog" aria-labelledby="sq"><p id="sq"><b>Are you sure?</b> This erases your levels and resets your flights to the minors. Your name stays.</p><div class="row"><button class="btn" id="sy">Yes, start over</button><button class="btn ghost" id="sn2">Cancel</button></div></div>`;
@@ -1160,7 +1192,7 @@ function draft(){
 }
 
 function home(){
-  dLeave();hdr.textContent='How to play';
+  dLeave();dSubmit();hdr.textContent='How to play';
   const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null,pd=S.pending,mid=S.quiz.length&&S.graded===false&&LV[S.lv];
   const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'');
   const fly='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5v-2L13 8V3.5a1.5 1.5 0 0 0-3 0V8l-8 4.5v2l8-2.5V18l-2.5 1.8V21l4-1 4 1v-1.2L13 18v-6z" fill="currentColor"/></svg>';
@@ -1215,7 +1247,7 @@ function quiz(){
   }).join('');
   const got=S.ans[S.i],fbs=(!S.daily&&FB[S.lv])||FB.def;
   if(S.locked&&!S.fbText)S.fbText=pick(got?fbs.y:fbs.n);
-  const fb=S.locked?`<div class="dock"><div class="fb ${got?'':'bad'}"><strong>${esc(S.fbText)}</strong>${esc(q.w)}</div>
+  const fb=S.locked?`<div class="dock"><div class="fb ${got?'':'bad'}"><strong>${esc(S.fbText)}</strong>${esc(q.w)}${crowdLine(S.i)}</div>
     <div class="next"><button class="btn" id="nx">${S.i+1<N?'Next question':'See my grade'}</button></div></div>`
     :(q.t==='ms'?`<div class="dock"><div class="next"><button class="btn alt" id="lock" ${S.sel.length?'':'disabled'}>Lock it in</button></div></div>`:'');
   const heat=st>=5?'heat3':st>=3?'heat2':st>=1?'heat1':'',sl=st>=5?'Unhittable':st>=3?'On fire':'Streak',bp=S.bump||'';
@@ -1344,7 +1376,7 @@ function dSaveRun(){if(!S.daily||S.daily.practice)return;const d=dget();if(d.don
 function dRecord(){const t=S.daily.date,d=dget();if(d.done===t)return d;const sc=S.ans.filter(Boolean).length;
   d.streak=d.last&&dnum(t)-dnum(d.last)===1?(d.streak||0)+1:1;d.last=t;d.done=t;d.best=Math.max(d.best||0,d.streak);
   d.hist={...(d.hist||{}),[t]:sc};const ks=Object.keys(d.hist).sort();while(ks.length>60)delete d.hist[ks.shift()];
-  d.run={date:t,ans:S.ans.slice()};store.set('ds-daily',d);return d}
+  d.run={date:t,ans:S.ans.slice()};d.pend={player:S.name,day:t,answers:S.ans.map(Boolean)};store.set('ds-daily',d);dSubmit();return d}
 /* the climb skips questions you have already met, so today's five count as seen there too */
 function dMarkSeen(){const s=store.get('ds-seen',[]),add=S.quiz.map(q=>q.id).filter(id=>!s.includes(id));if(add.length)store.set('ds-seen',s.concat(add))}
 /* starting a daily round parks any level exam in progress; home brings it back */
@@ -1355,6 +1387,7 @@ function dLeave(){if(!S.daily)return;S.daily=null;const h=S.held;S.held=null;
 function dReset(){S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false}
 function startDaily(practice){const t=today();dPark();dReset();
   if(practice){S.daily={date:t,practice:true};S.quiz=practiceQuiz(t);S.i=0;S.ans=[];return go('quiz')}
+  loadToday(t,true);
   const d=dget(),run=d.run&&d.run.date===t?d.run:{ans:[]};S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=run.ans.slice(0,S.quiz.length);S.i=Math.min(S.ans.length,S.quiz.length-1);
   go(S.ans.length>=S.quiz.length?'result':'quiz')}
 function showDaily(){const t=today(),d=dget();dPark();dReset();S.daily={date:t,seen:true};S.quiz=dailyQuiz(t);S.ans=(d.run&&d.run.date===t?d.run.ans:[]).slice();S.i=S.quiz.length-1;go('result')}
@@ -1373,11 +1406,12 @@ function dailyResult(){
   hdr.textContent=pr?'Practice round':'Daily Dodger';
   const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]==null?'s':S.ans[i]?'y':'n'}">${S.ans[i]==null?'–':S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
   const head=pr?`Practice: ${s} of ${N}.`:`You got ${s} of ${N} today.`,more=pr?`No score for practice. ${d.done===today()?`Today’s Daily Dodger: ${d.hist[d.done]}/5.`:'Today’s scored Daily Dodger is still waiting on the home screen.'}`:'Come back tomorrow for five new questions.';
-  app.innerHTML=`<div class="res ${s>=4?'win':''}">`+mini(sMLB())+`<div class="wrap docked"><div class="scorerow"><div class="big ${s>=4?'win':''}" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
-    <p class="lede">${more}</p>${pr?'':`<div class="cardpv" id="cpv"></div><div class="dstreak">${st}-day streak${st>1&&st>=(d.best||0)?' · your best yet':''}</div>`}
-    <div class="row acts">${pr?'':`<button class="btn share" id="share">${SHARE_I}Share it</button>`}<button class="btn ghost" id="prac">Extra BP (no score)</button></div>
+  app.innerHTML=`<div class="res dres">`+mini(sMLB())+`<div class="wrap docked"><div class="scorerow"><div class="big ${s>=4?'win':''}" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
+    <p class="lede">${more}${pr?'':` <b class="dstreak">${st}-day streak${st>1&&st>=(d.best||0)?', your best yet':''}.</b>`}${!pr&&d.taken===t?' <span class="warn">Someone named '+esc(S.name)+' already posted today, so this score stays on your phone.</span>':''}</p>${pr?'':`<div class="cardpv brd" id="cpv"></div>`}
+    <div class="row acts dacts">${pr?'':`<button class="btn share" id="share">${SHARE_I}Share it</button>`}<button class="btn ghost" id="prac">Extra BP (no score)</button></div>
     <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${recap}${yesterday()}${cta('<button class="btn pulse" id="hm">Back to the clubhouse</button>')}</div></div>`;
-  if(!pr){const card={kicker:'Daily Dodger',big:`${s}/${N}`,sub:st>1?`${st}-day streak`:'Day 1 of a new streak',file:'daily-'+t,day:t};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Dodger share card');document.getElementById('cpv').appendChild(cardCv);
+  if(!pr){const card={kicker:'Daily Dodger',big:`${s}/${N}`,sub:st>1?`${st}-day streak`:'Day 1 of a new streak',file:'daily-'+t,day:t};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Dodger share card');
+    const cpv=document.getElementById('cpv');if(online())boardTabs(cpv,[['card','My card'],['today','Everyone today'],['streaks','Streaks']],S.ans);else cpv.appendChild(cardCv);
     document.getElementById('share').onclick=()=>shareCard(card,`Daily Dodger at Dodger School: ${s}/${N}${st>1?`, ${st}-day streak`:''}. Same 5 questions for everyone today. ${SITE}`)}
   document.getElementById('prac').onclick=()=>{sfx.charge();startDaily(true)};
   document.getElementById('hm').onclick=()=>{sfx.click();dLeave();go('fork')};
@@ -1385,6 +1419,60 @@ function dailyResult(){
   S.daily.seen=true;dMarkSeen();saveState();const el=document.getElementById('sc');countUp(el,s);
   setTimeout(()=>{if(s>=4){org.promote();fireworks(FXC.mlb,s===N?6:3)}else sfx.whiff()},RM?0:950);
 }
+
+/* ---------- SCOREBOARD (Supabase). Project "dodger-school". Publishable key only: safe in a public page. Never put a secret key here. Blank = offline. ---------- */
+const SB={url:'https://iqudealepoigbkgigtiv.supabase.co',key:'sb_publishable_BKkXStA1Ac7oU5MTZ7Wlgw_VFx-drMY'};
+const DEMO=!!window.claude;/* the claude.ai preview cannot reach other sites: it shows sample numbers instead */
+const online=()=>DEMO||!!(SB.url&&SB.key);
+const short=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?`${w[0]} ${w[w.length-1][0].toUpperCase()}.`:w[0]};
+const pkey=n=>String(n||'').trim().replace(/\s+/g,' ').toLowerCase();
+async function sb(path,opt={}){if(!SB.url||!SB.key)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
+  try{const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('sb_')?{}:{Authorization:'Bearer '+SB.key}),'Content-Type':'application/json',...(opt.headers||{})}});
+    if(!r.ok)return {err:r.status};const tx=await r.text();return {data:tx?JSON.parse(tx):null}}catch(e){return null}finally{clearTimeout(t)}}
+const DEMO_N=['Mike Delgado','Linda Ortiz','Ron Takahashi','Sue Kowalski','Dale Brenner','Marge Feeney','Hector Ruiz','Pat Lindqvist','Carol Dunn','Walt Simmons','Ida Moreno','Frank Pellegrini','Joyce Hart','Earl Banks','Nancy Cho','Buck Anders','Rita Vance','Lou Gentry'];
+function demoRows(day){const r=srng(day+'/demo'),hard=DMIX.map(d=>({e:.85,m:.65,h:.4}[d]));
+  const rows=DEMO_N.filter(n=>pkey(n)!==pkey(S.name)).slice(0,10+Math.floor(r()*8)).map(n=>{const a=hard.map(p=>r()<p);return {player:n,answers:a,score:a.filter(Boolean).length,streak:1+Math.floor(r()*r()*24)}});
+  const d=dget();if(d.done===day&&d.run)rows.push({player:S.name,answers:d.run.ans,score:d.run.ans.filter(Boolean).length,streak:d.streak||1,me:1});return rows}
+let dTodayC=null,dStrC=null;
+async function loadToday(day,force){if(!online())return null;if(!force&&dTodayC&&dTodayC.day===day&&Date.now()-dTodayC.at<6e4)return dTodayC.rows;
+  let rows;if(DEMO)rows=demoRows(day);else{const r=await sb(`daily_results?day=eq.${day}&select=player,answers,score,streak&order=created_at.asc&limit=3000`);if(!r||!r.data)return null;rows=r.data}
+  dTodayC={day,rows,at:Date.now()};return rows}
+async function loadStreaks(){if(!online())return null;const t=today(),y=dstr(dnum(t)-1);
+  let rows;if(DEMO)rows=demoRows(y).map(x=>({...x,day:y})).concat(demoRows(t).map(x=>({...x,streak:x.me?x.streak:x.streak+1,day:t})));
+  else{const r=await sb(`daily_results?day=gte.${y}&select=player,streak,day&order=streak.desc&limit=200`);if(!r||!r.data)return null;rows=r.data}
+  const best={};rows.forEach(x=>{const k=pkey(x.player);if(!best[k]||x.streak>best[k].streak)best[k]=x});
+  dStrC=Object.values(best).sort((a,b)=>b.streak-a.streak);return dStrC}
+/* posts today's scored round once; a failed post stays in ds-daily.pend and retries on the next visit (until it is two days old) */
+async function dSubmit(){const d=dget(),p=d.pend;if(!p||DEMO||!SB.url||!SB.key)return;
+  if(dnum(today())-dnum(p.day)>1){delete d.pend;store.set('ds-daily',d);return}
+  const r=await sb('daily_results',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(p)});if(!r)return;
+  const d2=dget();delete d2.pend;if(r.err===409)d2.taken=p.day;else if(r.data&&r.data[0]){d2.srv=r.data[0].streak;d2.srvDay=p.day;if(d2.srv>(d2.streak||0)&&d2.last===p.day){d2.streak=d2.srv;d2.best=Math.max(d2.best||0,d2.srv)}}store.set('ds-daily',d2);dTodayC=null;dStrC=null}
+const pct=(rows,i)=>rows&&rows.length?Math.round(rows.filter(x=>x.answers&&x.answers[i]).length*100/rows.length):null;
+function crowdLine(i){if(!S.daily||S.daily.practice||!dTodayC||dTodayC.day!==S.daily.date)return '';const rows=dTodayC.rows.filter(x=>!x.me);
+  if(!rows.length)return `<span class="crowd">You’re one of the first fans in the box today.</span>`;
+  return `<span class="crowd"><b>${pct(rows,i)}%</b> of ${rows.length} fan${rows.length>1?'s':''} got this one right today.</span>`}
+const sampleNote=()=>DEMO?'<p class="sample">Sample numbers in this preview only.</p>':'';
+function paneToday(rows,mine){if(!rows)return `<p class="pmsg">Couldn’t reach the scoreboard. Your score is saved on this phone.</p>`;
+  if(!rows.length)return `<p class="pmsg">Nobody has finished today’s Daily Dodger yet. Be the first.</p>`;
+  const n=rows.length,avg=(rows.reduce((a,x)=>a+x.score,0)/n).toFixed(1),pass=rows.filter(x=>x.score>=4).map(x=>short(x.player)),shown=pass.slice(0,innerWidth<701?(innerHeight<700?3:5):8);
+  return `<p class="bhead"><b>${n}</b> fan${n>1?'s':''} played today · average <b>${avg}</b>/5</p>
+    <ul class="qbars">${DMIX.map((_,i)=>{const p=pct(rows,i),m=mine&&mine[i]!=null?(mine[i]?'y':'n'):'';return `<li><span class="ql">Q${i+1}</span><span class="qy ${m}">${m==='y'?'✓':m==='n'?'✗':''}</span><span class="qb"><i style="width:${p}%"></i></span><span class="qp">${p}%</span></li>`}).join('')}</ul>
+    <p class="passed"><b>Passed today (4 or 5 right):</b> ${pass.length?esc(shown.join(', '))+(pass.length>shown.length?` and ${pass.length-shown.length} more`:''):'nobody yet'}</p>${sampleNote()}`}
+function paneStreaks(list){if(!list)return `<p class="pmsg">Couldn’t reach the scoreboard. Try again in a bit.</p>`;if(!list.length)return `<p class="pmsg">No streaks yet. Start one today.</p>`;
+  const me=pkey(S.name),top=list.slice(0,innerWidth<701?(innerHeight<700?4:5):7),mi=list.findIndex(x=>pkey(x.player)===me);
+  return `<p class="bhead">Longest Daily Dodger streaks going now</p><ol class="lb">${top.map((x,i)=>`<li class="${pkey(x.player)===me?'me':''}"><span>${i+1}</span><b>${esc(short(x.player))}</b><em>${x.streak} day${x.streak>1?'s':''}</em></li>`).join('')}</ol>
+    ${mi>=top.length?`<p class="passed">You’re <b>#${mi+1}</b> with ${list[mi].streak} day${list[mi].streak>1?'s':''}.</p>`:''}${sampleNote()}`}
+/* tabs: My card / Everyone today / Streaks */
+function boardTabs(el,tabs,mine){const draw=k=>{el.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const pn=el.querySelector('.pane');
+    if(k==='card'){pn.innerHTML='';if(cardCv)pn.appendChild(cardCv);return}
+    pn.innerHTML='<p class="pmsg">Checking the scoreboard…</p>';
+    (k==='today'?loadToday(S.daily?S.daily.date:today(),true).then(r=>paneToday(r,mine)):loadStreaks().then(paneStreaks)).then(h=>{if(document.body.contains(pn)&&el.querySelector('.tab.on').dataset.k===k)pn.innerHTML=h})};
+  el.innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" data-k="${k}">${l}</button>`).join('')}</div><div class="pane"></div>`;
+  el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{sfx.click();draw(b.dataset.k)});draw(tabs[0][0])}
+function board(){hdr.textContent='Scoreboard';
+  app.innerHTML=`<div class="res"><div class="wrap docked"><h1>The scoreboard</h1><p class="lede">Today’s Daily Dodger and the longest streaks among all fans.</p><div class="brd" id="brd"></div>${cta('<button class="btn pulse" id="hm">Back to the clubhouse</button>')}</div></div>`;
+  boardTabs(document.getElementById('brd'),[['streaks','Streaks'],['today','Today']],null);
+  document.getElementById('hm').onclick=()=>{sfx.click();go('fork')}}
 
 /* ---------- THE FORK: Daily Dodger or the climb to the Majors ---------- */
 function fork(){
@@ -1401,7 +1489,8 @@ function fork(){
       <button class="road r-cert" id="fc"><span class="rk">The long season · 5 levels</span><span class="rt"><i class="ric">${seal}</i>Make the Majors</span>
         <span class="rb">Rookie Ball to Chavez Ravine. Graduate with your <b>Diploma of True Blue Fandom</b>.</span>
         <span class="rgo">${cont?`Back to ${esc(LV[cont].name)}`:'Start the climb'}</span></button>
-    </div></div></div>`;
+    </div>${online()?'<p class="fsb"><button class="linkish" id="fsb">See the streak leaderboard</button></p>':''}</div></div>`;
+  dSubmit();const sbl=document.getElementById('fsb');if(sbl)sbl.onclick=()=>{sfx.click();go('board')};
   document.getElementById('fd').onclick=openDaily;
   document.getElementById('fc').onclick=()=>{sfx.charge();go('home')};
 }
