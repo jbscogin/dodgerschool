@@ -327,6 +327,53 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .sure{background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px;margin-top:8px;text-align:left}
 .sure p{margin:0 0 12px;font-size:16px;line-height:1.4}.sure b{font:400 17px/1.2 Bungee,sans-serif;display:block;margin-bottom:4px;color:var(--red)}
 .sure .row{gap:12px}.sure .btn{min-height:50px;font-size:15px;padding:0 18px}
+/* ---------- DAILY DODGER ---------- */
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;margin:4px 0 18px;padding:10px 16px 10px 10px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-left-width:14px;border-left-color:var(--blue);border-radius:10px;box-shadow:6px 6px 0 var(--ink);transition:transform .08s,box-shadow .08s;position:relative}
+.daily:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.daily .dic{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center}
+.daily .dic svg{width:30px;height:30px}
+.daily.done .dic{background:var(--good)}
+.daily b{display:block;font:400 21px/1.1 Bungee,sans-serif;color:var(--blue)}
+.daily.done b{color:#1f7a43}
+.daily small{display:block;font:600 16px/1.3 Archivo,sans-serif;color:#33465c;margin-top:3px}
+.daily .dgo{font:400 16px/1 Bungee,sans-serif;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink);text-shadow:1px 1px 0 #0006;white-space:nowrap}
+.daily.done .dgo{background:#24384f}
+.cardpv{float:right;margin:0 0 10px 18px}.cardpv canvas{display:block;width:min(300px,34vh);height:auto;border:4px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--ink);transform:rotate(2deg)}
+.dstreak{display:inline-block;font:400 20px/1.2 Bungee,sans-serif;color:var(--gold);text-shadow:2px 2px 0 var(--ink);margin:2px 0 10px}
+.res .row.acts .btn.ghost{text-shadow:none}
+.recap .s{color:#9fb3c8}
+.recap em{display:block;font-style:normal;color:#6fe39a;font-weight:700;margin-top:2px}
+.forkpg h1{margin-bottom:6px}.forkpg .lede{margin:0 auto 22px;color:#e6eef8}
+.forks{display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+.road{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;font:inherit;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);cursor:pointer;text-align:left;transition:transform .1s,box-shadow .1s}
+.road:hover{transform:translate(-2px,-3px) rotate(-.6deg)}
+.road:active{transform:translate(5px,5px);box-shadow:3px 3px 0 var(--ink)}
+.road::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;border-bottom:3px solid var(--ink);border-radius:8px 8px 0 0;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,#fff 14px 28px)}
+.r-cert::before{background:repeating-linear-gradient(90deg,var(--red) 0 14px,#fff 14px 28px)}
+.road .rk{margin-top:10px;font:800 13px/1.2 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#4b5d72}
+.road .rt{display:flex;align-items:center;gap:12px;font:400 26px/1.05 Bungee,sans-serif;color:var(--blue)}
+.road .ric{flex:none;width:50px;height:50px;border-radius:50%;background:var(--blue);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center}
+.road .ric svg{width:28px;height:28px}
+.r-cert .rt{color:#a07800}.r-cert .ric{background:var(--gold);color:var(--ink)}
+.road.done .ric{background:var(--good)}.road.done .rt{color:#1f7a43}
+.road .rb{font-size:17px;line-height:1.4;color:#33465c;flex:1}.road .rb b{color:var(--ink)}
+.road .rgo{align-self:flex-start;font:400 17px/1 Bungee,sans-serif;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:13px 20px;box-shadow:4px 4px 0 var(--ink);text-shadow:1px 1px 0 #0006}
+.r-cert .rgo{background:#24384f}
+@media(max-width:700px){
+ .daily{margin:2px 0 12px;padding:7px 10px 7px 8px;gap:10px;border-width:3px;border-left-width:12px;box-shadow:4px 4px 0 var(--ink)}
+ .daily .dic{width:40px;height:40px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.daily .dic svg{width:24px;height:24px}
+ .daily b{font-size:17px}.daily small{font-size:14px;line-height:1.25;margin-top:2px}
+ .daily .dgo{font-size:0;width:34px;height:34px;padding:0;display:grid;place-items:center;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+ .daily .dgo::after{content:"";width:9px;height:9px;border:solid #fff;border-width:3.5px 3.5px 0 0;transform:translateX(-2px) rotate(45deg)}
+ .dstreak{font-size:17px;margin:0 0 8px}
+ .cardpv{float:none;margin:4px 0 12px;display:flex;justify-content:center}.cardpv canvas{width:min(250px,36vh);border-width:3px;box-shadow:4px 4px 0 var(--ink)}
+ .forks{grid-template-columns:minmax(0,1fr);gap:16px}.forkpg .lede{margin-bottom:14px;font-size:16px}
+ .forkpg h1{font-size:28px}
+ .road{padding:12px 14px 14px;gap:5px;box-shadow:5px 5px 0 var(--ink);border-width:3px}.road::before{height:11px;border-bottom-width:2px}
+ .road .rk{margin-top:7px;font-size:11.5px}.road .rt{font-size:21px;gap:10px}.road .ric{width:40px;height:40px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.road .ric svg{width:23px;height:23px}
+ .road .rb{font-size:15px;line-height:1.35}.road .rgo{align-self:stretch;text-align:center;font-size:15px;padding:11px 14px;border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+}
+@media(max-width:700px) and (max-height:700px){.daily small{font-size:13.5px}.res:has(.cardpv) .lede{display:none}.cardpv canvas{width:min(210px,32vh)}}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1050,21 +1097,21 @@ const BACK={
     aaa:'Back in Burbank and one phone call from the show again. Know your gossip: 4 of 5 earns the call-up.',
     mlb:'Your second shot at the big leagues. The crowd remembers you. Get 9 of 12 to stick this time and graduate from Dodger School.'}};
 function introFor(lv,up){const seen=store.get('ds-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
-function startQuiz(lv){S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.graded=false;S.pending=null;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');({signin,draft,welcome,home,quiz,result,flight,minors}[S.view]||home)();settleDocks();saveState()}
-function saveState(){if(['signin','draft','welcome'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
-function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+function startQuiz(lv){S.daily=null;S.held=null;S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.graded=false;S.pending=null;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
+function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome','fork'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');({signin,draft,welcome,fork,home,quiz,result,flight,minors}[S.view]||home)();settleDocks();saveState()}
+function saveState(){if(['signin','draft','welcome','fork'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
+function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name','ds-daily']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'draft',lv:'rk',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,minors:null,trips:0,flight:null}}
 function confirmReset(row,yes){sfx.click();row.outerHTML=`<div class="sure" id="sure" role="alertdialog" aria-labelledby="sq"><p id="sq"><b>Are you sure?</b> This erases your levels and resets your flights to the minors. Your name stays.</p><div class="row"><button class="btn" id="sy">Yes, start over</button><button class="btn ghost" id="sn2">Cancel</button></div></div>`;
   const box=document.getElementById('sure');box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});document.getElementById('sy').onclick=()=>{sfx.charge();yes()};document.getElementById('sn2').onclick=()=>{sfx.click();render()}}
-function where(sv){const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} in ${L.name}.`;if(sv.view==='flight'&&sv.flight)return `You were boarding a flight to ${LV[sv.flight.to].name}.`;if(sv.view==='home')return `You were about to report to ${L.name==='The Majors'?'the Majors':L.name}.`;return `You were in ${L.name==='The Majors'?'the Majors':L.name}.`}
+function where(sv){if(sv.daily)return sv.view==='quiz'?`You were on question ${sv.i+1} of ${sv.quiz.length} of ${sv.daily.practice?'a practice round':'today’s Daily Dodger'}.`:'You just finished a Daily Dodger.';const L=LV[sv.lv];if(sv.view==='quiz')return `You were on question ${sv.i+1} of ${sv.quiz.length} in ${L.name}.`;if(sv.view==='flight'&&sv.flight)return `You were boarding a flight to ${LV[sv.flight.to].name}.`;if(sv.view==='home')return `You were about to report to ${L.name==='The Majors'?'the Majors':L.name}.`;return `You were in ${L.name==='The Majors'?'the Majors':L.name}.`}
 function welcome(){
   hdr.textContent='Welcome back';const sv=S.saved;
   app.innerHTML=`<div class="draft still"><div class="sun"></div><div class="bulbs"></div>
     <div class="dstack signin wb"><h1 class="sh">Welcome back, <span class="nm">${esc((S.name||'rookie').split(' ')[0])}</span></h1>
       <p class="sinfo">${esc(where(sv))}${sv.trips?` Flights to the minors so far: ${sv.trips}.`:''} Pick up where you left off, or start the climb over from Rookie Ball?</p>
       <div class="row wbrow" id="wrow"><button class="btn pulse" id="wc">Continue</button><button class="btn ghost" id="ws">Start over</button></div></div></div>`;
-  document.getElementById('wc').onclick=()=>{sfx.charge();S={...sv,busy:false,enter:true};render()};
+  document.getElementById('wc').onclick=()=>{sfx.charge();S={...sv,busy:false,enter:true};if(S.daily&&(S.daily.practice?S.view!=='quiz':S.daily.date!==today())){dLeave();S.view='fork'}render()};
   document.getElementById('ws').onclick=()=>confirmReset(document.getElementById('wrow'),()=>{resetProgress(false);render()});
 }
 
@@ -1101,7 +1148,7 @@ function draft(){
       <div class="d5">${JERSEY}<p>Straight out of high school.<br>Welcome to the organization.</p></div>
       <button class="btn pulse d6" id="dgo">Let’s go</button>
     </div><p class="skip">Tap anywhere to skip</p></div>`;
-  const done=()=>{clearTimeout(draftT);go('home')};
+  const done=()=>{clearTimeout(draftT);go('fork')};
   const el=document.getElementById('dr');
   el.onclick=()=>{sfx.charge();done()};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sfx.charge();done()}};
   if(RM){draftT=setTimeout(done,4500);return}
@@ -1112,7 +1159,7 @@ function draft(){
 }
 
 function home(){
-  hdr.textContent='How to play';
+  dLeave();hdr.textContent='How to play';
   const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null,pd=S.pending,mid=S.quiz.length&&S.graded===false&&LV[S.lv];
   const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'');
   const fly='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5v-2L13 8V3.5a1.5 1.5 0 0 0-3 0V8l-8 4.5v2l8-2.5V18l-2.5 1.8V21l4-1 4 1v-1.2L13 18v-6z" fill="currentColor"/></svg>';
@@ -1123,7 +1170,7 @@ function home(){
   const started=cont||pd||mid||S.trips;
   const who=S.name?`<p class="who">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'';
   app.innerHTML=sMLB().replace('class="scene ','class="scene hero ').replace('xMidYMid slice','xMidYMax slice')+`<div class="wrap"><div class="home">
-    <div><h1>Welcome to the organization, <span class="nm">${esc(S.name?S.name.split(' ')[0]:'rookie')}</span></h1>
+    <div><h1>Welcome to the organization, <span class="nm">${esc(S.name?S.name.split(' ')[0]:'rookie')}</span></h1>${dailyCard()}
     <p class="lede">You’re five stops from a Major League debut. Here’s how the climb works.</p>
     ${back}<div class="row hgo">${main}</div>${started?`<div class="row" id="sorow"><button class="btn ghost" id="so">Start over in Rookie Ball</button></div>`:''}</div>
     <ol class="howto">
@@ -1139,6 +1186,7 @@ function home(){
   hdr.classList.add('tap');hdr.setAttribute('role','button');hdr.tabIndex=0;
   hdr.onclick=()=>{const ht=app.querySelector('.howto');if(!ht)return;sfx.click();ht.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});ht.classList.remove('glow');void ht.offsetWidth;ht.classList.add('glow')};
   hdr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hdr.onclick()}};
+  on('dly',openDaily);
   on('go',()=>{sfx.charge();startQuiz('rk')});
   on('cont',()=>{sfx.charge();startQuiz(cont)});
   on('hres',()=>{sfx.charge();S.enter=true;go('quiz')});
@@ -1155,8 +1203,8 @@ const FB={
   a:{y:['Correct. Still stings, doesn’t it?','Right. A Giants fan just high-fived a stranger.','Correct. Painful, but correct.','Yep. Write it down. Then burn it.'],n:['Wrong. Denial is a river in Chavez Ravine.','Nope. Even the sea lions knew that one.','Missed it. The garlic fries saw that.','Wrong. Selective memory, huh?']}
 };
 function quiz(){
-  const L=LV[S.lv],N=S.quiz.length,q=S.quiz[S.i],ok=correctSet(q),right=score(),wrong=S.ans.length-right,st=S.streak||0;
-  hdr.textContent=L.name;
+  const L=curL(),N=S.quiz.length,q=S.quiz[S.i],ok=correctSet(q),right=score(),wrong=S.ans.length-right,st=S.streak||0;
+  hdr.textContent=S.daily?(S.daily.practice?'Practice round':'Daily Dodger'):L.name;
   const keys='ABCD',hint={mc:'Pick one',tf:'True or false',ms:'Pick all that apply'}[q.t];
   const optHtml=q.o.map((o,i)=>{
     let cls='opt';
@@ -1164,14 +1212,14 @@ function quiz(){
     else if(S.sel.includes(i))cls+=' sel';
     return `<button class="${cls}" data-i="${i}" ${S.locked?'disabled':''}><span class="k">${q.t==='tf'?o[0]:keys[i]}</span><span>${esc(o)}</span></button>`;
   }).join('');
-  const got=S.ans[S.i],fbs=FB[S.lv]||FB.def;
+  const got=S.ans[S.i],fbs=(!S.daily&&FB[S.lv])||FB.def;
   if(S.locked&&!S.fbText)S.fbText=pick(got?fbs.y:fbs.n);
   const fb=S.locked?`<div class="dock"><div class="fb ${got?'':'bad'}"><strong>${esc(S.fbText)}</strong>${esc(q.w)}</div>
     <div class="next"><button class="btn" id="nx">${S.i+1<N?'Next question':'See my grade'}</button></div></div>`
     :(q.t==='ms'?`<div class="dock"><div class="next"><button class="btn alt" id="lock" ${S.sel.length?'':'disabled'}>Lock it in</button></div></div>`:'');
   const heat=st>=5?'heat3':st>=3?'heat2':st>=1?'heat1':'',sl=st>=5?'Unhittable':st>=3?'On fire':'Streak',bp=S.bump||'';
   app.innerHTML=mini(L.scene())+`<div class="wrap">
-    <div class="board"><div><small>Question</small><b>${S.i+1}/${N}</b></div><div class="${bp==='c'?'bump':''}"><small>Correct</small><b>${right}</b></div><div class="${bp==='m'?'bump':''}"><small>Misses</small><b>${wrong}</b></div><div><small>Need</small><b class="lvl">${L.need}</b></div><div class="${heat} ${bp==='c'?'bump':''}"><small>${sl}</small><b>${st}</b></div></div>
+    <div class="board"><div><small>Question</small><b>${S.i+1}/${N}</b></div><div class="${bp==='c'?'bump':''}"><small>Correct</small><b>${right}</b></div><div class="${bp==='m'?'bump':''}"><small>Misses</small><b>${wrong}</b></div>${S.daily?`<div><small>${S.daily.practice?'Practice':'Today'}</small><b class="lvl">${S.daily.practice?'–':+S.daily.date.slice(5,7)+'/'+ +S.daily.date.slice(8)}</b></div>`:`<div><small>Need</small><b class="lvl">${L.need}</b></div>`}<div class="${heat} ${bp==='c'?'bump':''}"><small>${sl}</small><b>${st}</b></div></div>
     <div class="bar"><i style="width:${(S.i+(S.locked?1:0))/N*100}%"></i></div>
     <div class="card ${S.enter?'enter':''} ${S.locked?(got?'hit':'miss'):''}"><span class="tag ${q.d}">${NAMES[q.d]}</span><span class="hint">${hint}</span>
     <p class="q">${esc(q.q)}</p><div class="opts ${q.t==='tf'?'tf':''} ${S.locked?'done':''}">${optHtml}</div></div>${fb}</div>`;
@@ -1189,7 +1237,7 @@ function choose(i,el){
 }
 function lock(){
   const ok=correctSet(S.quiz[S.i]),got=S.sel.length===ok.length&&S.sel.every(i=>ok.includes(i));
-  S.ans[S.i]=got;S.locked=true;S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
+  S.ans[S.i]=got;S.locked=true;dSaveRun();S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
   const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak,bd=app.querySelector('.board'),br=bd?bd.getBoundingClientRect():null,py=br&&br.bottom>0?Math.max(36,br.top+br.height/2):48;
   if(got){sfx[st>=3?'hot':'right']();burst(innerWidth/2,py,st>=3?70:36,FXC[S.lv],7,.03);flyBall(x,y);flash('#f6c34366');
     pop(st>=5?'HOME RUN!':st>=3?'ON FIRE!':pick(['SAFE!','BASE HIT!','NICE!','GOT IT!']),st>=3?'hot':'',py);if(st>=5)[.25,.75].forEach((k,i)=>setTimeout(()=>burst(innerWidth*k,py,50,FXC[S.lv],8,.03),200+i*180))}
@@ -1202,6 +1250,7 @@ function next(){
 }
 
 function result(){
+  if(S.daily)return dailyResult();
   const L=LV[S.lv],N=S.quiz.length,s=score(),pass=s>=L.need;
   if(!S.graded){S.graded=true;
     if(pass){if(UP[S.lv]){store.set('ds-lv',UP[S.lv]);S.pending={to:UP[S.lv],up:true}}else S.pending=null}
@@ -1259,6 +1308,147 @@ function flight(){
   sfx.whoosh();
 }
 
+/* ---------- DAILY DODGER: same 5 for everyone on a Los Angeles calendar day ---------- */
+const DZ='America/Los_Angeles',D0='2026-12-01',DMIX=['e','m','e','m','h'],DGAP=30,DORDER=['rk','a','aa','aaa','mlb'];
+const today=()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:DZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(v=>v.type===t).value;return `${g('year')}-${g('month')}-${g('day')}`}catch(e){return new Date(Date.now()-8*36e5).toISOString().slice(0,10)}};
+const dnum=d=>Math.round(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5),dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const hseed=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)%2147483645+1};
+const srng=t=>{const r=rng(hseed(t));r();r();r();return r};
+const DAILYL={name:'Daily Dodger',need:99,scene:c=>sMLB(c)};
+const curL=()=>S.daily?DAILYL:LV[S.lv];
+const dAll=()=>DORDER.flatMap(k=>LV[k].bank);
+let dCache={};
+/* walk forward from D0 so a question never comes back within DGAP days, and one day never asks two questions about the same moment; deterministic on every phone */
+function dailyIds(date){
+  const all=dAll(),key=all.length;if(dCache.key!==key)dCache={key,days:{}};
+  const by={e:[],m:[],h:[]};all.forEach(q=>by[q.d].push(q));
+  const recent=[],a=Math.min(dnum(D0),dnum(date)),z=dnum(date);
+  for(let n=a;n<=z;n++){const ds=dstr(n);let ids=dCache.days[ds];
+    if(!ids){const r=srng(ds),block=new Set(recent.flat()),tp=new Set();ids=[];
+      const ok=q=>!ids.includes(q.id)&&!(TOPIC[q.id]||[]).some(t=>tp.has(t));
+      for(const d of DMIX){let pool=by[d].filter(q=>ok(q)&&!block.has(q.id));if(!pool.length)pool=by[d].filter(ok);
+        const q=pool[Math.floor(r()*pool.length)];ids.push(q.id);(TOPIC[q.id]||[]).forEach(t=>tp.add(t))}
+      dCache.days[ds]=ids}
+    recent.push(ids);if(recent.length>=DGAP)recent.shift()}
+  return dCache.days[date];
+}
+const qById=id=>dAll().find(q=>q.id===id);
+function prepQ(q,r){if(q.t==='tf')return {...q,o:['True','False'],map:[0,1]};const o=q.o.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {...q,o:o.map(i=>q.o[i]),map:o}}
+function dailyQuiz(date){const r=srng(date+'/opts');return dailyIds(date).map(id=>prepQ(qById(id),r))}
+function practiceQuiz(date){const skip=new Set(dailyIds(date)),all=dAll().filter(q=>!skip.has(q.id)),used=new Set();
+  return DMIX.map(d=>{const q=pick(all.filter(q=>q.d===d&&!used.has(q.id)));used.add(q.id);return prepQ(q,Math.random)})}
+const dget=()=>store.get('ds-daily',{});
+function dStreak(){const d=dget();if(!d.last)return 0;return dnum(today())-dnum(d.last)<=1?(d.streak||0):0}
+function dSaveRun(){if(!S.daily||S.daily.practice)return;const d=dget();if(d.done===S.daily.date)return;d.run={date:S.daily.date,ans:S.ans.slice()};store.set('ds-daily',d)}
+function dRecord(){const t=S.daily.date,d=dget();if(d.done===t)return d;const sc=S.ans.filter(Boolean).length;
+  d.streak=d.last&&dnum(t)-dnum(d.last)===1?(d.streak||0)+1:1;d.last=t;d.done=t;d.best=Math.max(d.best||0,d.streak);
+  d.hist={...(d.hist||{}),[t]:sc};const ks=Object.keys(d.hist).sort();while(ks.length>60)delete d.hist[ks.shift()];
+  d.run={date:t,ans:S.ans.slice()};store.set('ds-daily',d);return d}
+/* the climb skips questions you have already met, so today's five count as seen there too */
+function dMarkSeen(){const s=store.get('ds-seen',[]),add=S.quiz.map(q=>q.id).filter(id=>!s.includes(id));if(add.length)store.set('ds-seen',s.concat(add))}
+/* starting a daily round parks any level exam in progress; home brings it back */
+function dPark(){if(!S.daily&&S.quiz.length&&S.graded===false)S.held={quiz:S.quiz,i:S.i,ans:S.ans,streak:S.streak,lv:S.lv}}
+function dLeave(){if(!S.daily)return;S.daily=null;const h=S.held;S.held=null;
+  if(h){S.quiz=h.quiz;S.i=h.i;S.ans=h.ans;S.streak=h.streak;S.lv=h.lv;S.graded=false}else{S.quiz=[];S.ans=[];S.i=0}
+  S.sel=[];S.locked=false;S.fbText='';S.enter=true}
+function dReset(){S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false}
+function startDaily(practice){const t=today();dPark();dReset();
+  if(practice){S.daily={date:t,practice:true};S.quiz=practiceQuiz(t);S.i=0;S.ans=[];return go('quiz')}
+  const d=dget(),run=d.run&&d.run.date===t?d.run:{ans:[]};S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=run.ans.slice(0,S.quiz.length);S.i=Math.min(S.ans.length,S.quiz.length-1);
+  go(S.ans.length>=S.quiz.length?'result':'quiz')}
+function showDaily(){const t=today(),d=dget();dPark();dReset();S.daily={date:t,seen:true};S.quiz=dailyQuiz(t);S.ans=(d.run&&d.run.date===t?d.run.ans:[]).slice();S.i=S.quiz.length-1;go('result')}
+const openDaily=()=>{if(dget().done===today()){sfx.click();showDaily()}else{sfx.charge();startDaily(false)}};
+const dIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 4.6c2 2.1 2.6 4.7 2.1 7.4-.4 2.4-1.5 4.4-3.2 6M16.8 4.6c-2 2.1-2.6 4.7-2.1 7.4.4 2.4 1.5 4.4 3.2 6" fill="none" stroke="#E03A3E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.6 1.4"/></svg>`;
+const okIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const streakTxt=n=>n?`Streak: ${n} day${n>1?'s':''}`:'Streak: 0, start a new one today!';
+function dailyCard(){const t=today(),d=dget(),done=d.done===t,st=dStreak(),prog=!done&&d.run&&d.run.date===t?d.run.ans.length:0;
+  const line=done?`Done: ${d.hist[t]}/5 · ${streakTxt(st)}. New one tomorrow.`:prog?`You’re on question ${prog+1} of 5. Tap to finish.`:`5 questions · ${streakTxt(st)}`;
+  return `<button class="daily ${done?'done':''}" id="dly"><span class="dic">${done?okIcon:dIcon}</span><span><b>Daily Dodger</b><small>${line}</small></span><span class="dgo">${done?'See it':prog?'Finish':'Go'}</span></button>`}
+const ansText=q=>(Array.isArray(q.c)?q.c:[q.c]).map(i=>q.t==='tf'?['True','False'][i]:q.o[i]).join(', ');
+function yesterday(){const y=dstr(dnum(today())-1),d=dget(),sc=d.hist&&d.hist[y];
+  return `<details><summary>Yesterday’s answers${sc!=null?` (you got ${sc}/5)`:''}</summary><ul class="recap">${dailyIds(y).map(id=>{const q=qById(id);return `<li><span class="s">?</span><span>${esc(q.q)}<em>${esc(ansText(q))}</em></span></li>`}).join('')}</ul></details>`}
+function dailyResult(){
+  const N=S.quiz.length,s=score(),pr=S.daily.practice,d=pr?dget():dRecord(),st=pr?dStreak():d.streak,t=S.daily.date;
+  hdr.textContent=pr?'Practice round':'Daily Dodger';
+  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]==null?'s':S.ans[i]?'y':'n'}">${S.ans[i]==null?'–':S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
+  const head=pr?`Practice: ${s} of ${N}.`:`You got ${s} of ${N} today.`,more=pr?`No score for practice. ${d.done===today()?`Today’s Daily Dodger: ${d.hist[d.done]}/5.`:'Today’s scored Daily Dodger is still waiting on the home screen.'}`:'Come back tomorrow for five new questions.';
+  app.innerHTML=`<div class="res ${s>=4?'win':''}">`+mini(sMLB())+`<div class="wrap docked"><div class="scorerow"><div class="big ${s>=4?'win':''}" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
+    <p class="lede">${more}</p>${pr?'':`<div class="cardpv" id="cpv"></div><div class="dstreak">${st}-day streak${st>1&&st>=(d.best||0)?' · your best yet':''}</div>`}
+    <div class="row acts">${pr?'':`<button class="btn share" id="share">${SHARE_I}Share it</button>`}<button class="btn ghost" id="prac">Extra BP (no score)</button></div>
+    <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${recap}${yesterday()}${cta('<button class="btn pulse" id="hm">Back to the clubhouse</button>')}</div></div>`;
+  if(!pr){const card={kicker:'Daily Dodger',big:`${s}/${N}`,sub:st>1?`${st}-day streak`:'Day 1 of a new streak',file:'daily-'+t,day:t};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Dodger share card');document.getElementById('cpv').appendChild(cardCv);
+    document.getElementById('share').onclick=()=>shareCard(card,`Daily Dodger at Dodger School: ${s}/${N}${st>1?`, ${st}-day streak`:''}. Same 5 questions for everyone today. ${SITE}`)}
+  document.getElementById('prac').onclick=()=>{sfx.charge();startDaily(true)};
+  document.getElementById('hm').onclick=()=>{sfx.click();dLeave();go('fork')};
+  if(S.daily.seen){const el=document.getElementById('sc');el.textContent=el.dataset.final;return}
+  S.daily.seen=true;dMarkSeen();saveState();const el=document.getElementById('sc');countUp(el,s);
+  setTimeout(()=>{if(s>=4){org.promote();fireworks(FXC.mlb,s===N?6:3)}else sfx.whiff()},RM?0:950);
+}
+
+/* ---------- THE FORK: Daily Dodger or the climb to the Majors ---------- */
+function fork(){
+  dLeave();hdr.textContent='Pick your path';
+  const t=today(),d=dget(),done=d.done===t,st=dStreak(),prog=!done&&d.run&&d.run.date===t?d.run.ans.length:0;
+  const lv=store.get('ds-lv','rk'),cont=LV[lv]&&lv!=='rk'?lv:null;
+  const seal=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v5a7 7 0 0 1-14 0z" fill="currentColor"/><path d="M5 5H2.5v1.5A3.5 3.5 0 0 0 6 10M19 5h2.5v1.5A3.5 3.5 0 0 1 18 10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15v4M7.5 21.5h9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+  app.innerHTML=`<div class="draft still"><div class="sun"></div><div class="bulbs"></div><div class="dstack forkpg">
+    <h1>What’s the play, <span class="nm">${esc((S.name||'rookie').split(' ')[0])}</span>?</h1><p class="lede">Your cleats are laced. Two ways to spend today at the ballpark.</p>
+    <div class="forks">
+      <button class="road r-day ${done?'done':''}" id="fd"><span class="rk">Quick at-bat · 2 minutes</span><span class="rt"><i class="ric">${done?okIcon:dIcon}</i>Daily Dodger</span>
+        <span class="rb">${done?`Done today: ${d.hist[t]}/5. ${streakTxt(st)}. New questions tomorrow.`:prog?`You’re on question ${prog+1} of 5. Pick up where you left off.`:`Five questions, the same ones for every fan today. ${streakTxt(st)}`}</span>
+        <span class="rgo">${done?'See my score':prog?'Finish today’s five':'Step in the box'}</span></button>
+      <button class="road r-cert" id="fc"><span class="rk">The long season · 5 levels</span><span class="rt"><i class="ric">${seal}</i>Make the Majors</span>
+        <span class="rb">Rookie Ball to Chavez Ravine. Graduate with your <b>Diploma of True Blue Fandom</b>.</span>
+        <span class="rgo">${cont?`Back to ${esc(LV[cont].name)}`:'Start the climb'}</span></button>
+    </div></div></div>`;
+  document.getElementById('fd').onclick=openDaily;
+  document.getElementById('fc').onclick=()=>{sfx.charge();go('home')};
+}
+
+/* ---------- SHARE CARD: one 1080x1080 template for the Daily Dodger ---------- */
+const CARD={bg:'#0a2149',ray:'#0f2c5e',band:'#005A9C',band2:'#004377',ink:'#0d1f33',paper:'#fffaf0',red:'#E03A3E',gold:'#ffd24a',soft:'#c3d1e6',site:'dodgerschool.com'};
+function drawCard(cv,{kicker,big,sub,day}){
+  const x=cv.getContext('2d'),W=1080,C=CARD,name=(S.name||'Dodger Fan').trim();
+  const fit=(t,font,size,max,min=20)=>{let f=size;x.font=font(f);while(x.measureText(t).width>max&&f>min){f-=2;x.font=font(f)}return f};
+  x.fillStyle=C.bg;x.fillRect(0,0,W,W);
+  x.fillStyle=C.ray;for(let i=0;i<26;i+=2){const a1=Math.PI*(i/26),a2=Math.PI*((i+1)/26);x.beginPath();x.moveTo(W/2,180);x.lineTo(W/2+Math.cos(a1)*1600,180+Math.sin(a1)*1600);x.lineTo(W/2+Math.cos(a2)*1600,180+Math.sin(a2)*1600);x.fill()}
+  const g=x.createLinearGradient(0,0,0,220);g.addColorStop(0,C.band);g.addColorStop(1,C.band2);x.fillStyle=g;x.fillRect(0,0,W,220);
+  x.fillStyle=C.ink;x.fillRect(0,220,W,10);x.fillStyle=C.red;x.fillRect(0,230,W,8);
+  for(let i=0;i<27;i++){x.fillStyle='#fff6c2';x.beginPath();x.arc(20+i*40.8,198,7,0,Math.PI*2);x.fill()}
+  {const k=820/7912;x.save();x.translate(W/2-k*4019+6,150+6);x.scale(k,k);x.fillStyle=C.ink;x.fill(new Path2D(WM_DS));x.restore();
+   x.save();x.translate(W/2-k*4019,150);x.scale(k,k);x.fillStyle='#fff';x.fill(new Path2D(WM_DS));x.restore()}
+  x.textAlign='center';x.textBaseline='alphabetic';
+  const cx=70,cy=290,cw=W-140,ch=560,r=26,rr=(ox,oy)=>{x.beginPath();x.roundRect?x.roundRect(cx+ox,cy+oy,cw,ch,r):x.rect(cx+ox,cy+oy,cw,ch)};
+  x.fillStyle=C.ink;rr(16,16);x.fill();x.fillStyle=C.paper;rr(0,0);x.fill();x.lineWidth=8;x.strokeStyle=C.ink;rr(0,0);x.stroke();
+  /* baseball stitches across the top of the card */
+  x.strokeStyle=C.red;x.lineWidth=5;x.lineCap='round';for(let i=0;i<24;i++){const sx=cx+40+i*((cw-80)/23);x.beginPath();x.moveTo(sx-9,cy+26);x.lineTo(sx+5,cy+40);x.moveTo(sx-9,cy+54);x.lineTo(sx+5,cy+40);x.stroke()}
+  fit(name,f=>`${f}px Bungee, sans-serif`,84,cw-90,40);x.fillStyle=C.ink;x.fillText(name,W/2,cy+150);
+  fit(kicker.toUpperCase(),f=>`${f}px Bungee, sans-serif`,52,cw-90,28);x.fillStyle=C.band;x.fillText(kicker.toUpperCase(),W/2,cy+222);
+  fit(big,f=>`${f}px Bungee, sans-serif`,250,cw-160,120);x.fillStyle=C.ink;x.fillText(big,W/2+10,cy+445);x.fillStyle=C.gold;x.fillText(big,W/2,cy+435);
+  x.lineWidth=5;x.strokeStyle=C.ink;x.strokeText(big,W/2,cy+435);
+  fit(sub,f=>`800 ${f}px Archivo, sans-serif`,54,cw-90,30);x.fillStyle=C.ink;x.fillText(sub,W/2,cy+520);
+  const date=(day?new Date(dnum(day)*864e5):new Date()).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',...(day?{timeZone:'UTC'}:{})});
+  x.font='600 40px Archivo, sans-serif';x.fillStyle=C.soft;x.fillText(date,W/2,945);
+  x.font='58px Bungee, sans-serif';x.fillStyle=C.ink;x.fillText(C.site,W/2+5,1025);x.fillStyle=C.gold;x.fillText(C.site,W/2,1020);
+  x.fillStyle=C.red;x.fillRect(0,1060,W,20);x.fillStyle='#fff';x.fillRect(0,1052,W,8);
+}
+let cardFile=null,cardCv=null;
+function prepCard(info){cardFile=null;const cv=cardCv=document.createElement('canvas');cv.width=cv.height=1080;
+  const draw=()=>{if(cv!==cardCv)return;drawCard(cv,info);try{cv.toBlob(b=>{if(b&&cv===cardCv)cardFile=new File([b],`dodger-school-${info.file||'card'}.png`,{type:'image/png'})},'image/png')}catch(e){}};
+  draw();document.fonts.ready.then(()=>Promise.all(['40px Bungee','800 40px Archivo','600 40px Archivo'].map(f=>document.fonts.load(f)))).then(draw,draw)}
+async function shareCard(info,text){
+  const msg=document.getElementById('msg');if(!S.name){go('signin');return}
+  sfx.click();
+  try{if(cardFile&&navigator.canShare&&navigator.canShare({files:[cardFile]})){await navigator.share({files:[cardFile],text,title:'Dodger School'});if(msg)msg.textContent='Shared. Your group chat has been warned.';return}
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text,title:'Dodger School'});if(msg)msg.textContent='Shared.';return}}
+  catch(e){if(e&&e.name==='AbortError'){if(msg)msg.textContent='Share cancelled.';return}}
+  const fn=`Daily Dodger ${info.day||''} - ${(S.name||'Fan').replace(/[^\w .-]/g,'')}.png`;let saved=false;
+  if(dl&&cardFile){try{await dl.save({filename:fn,data:cardFile});saved=true}catch(e){}}
+  else{try{const u=(cardCv||document.createElement('canvas')).toDataURL('image/png'),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();saved=true}catch(e){}}
+  shareFallback(text,saved?'Your card is in your downloads.':null);
+}
+
+const SHARE_I='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 /* ---------- SHARING ---------- */
 const SITE='https://dodgerschool.com';
 let shareFile=null,prepT=0;
@@ -1281,9 +1471,9 @@ async function share(L,s,N){
   }catch(e){if(e&&e.name==='AbortError'){msg.textContent='Share cancelled.';return}}
   shareFallback(text);
 }
-function shareFallback(text){
+function shareFallback(text,saved){
   const box=document.getElementById('shr');if(!box)return;
-  box.innerHTML=`<div class="sharebox"><b>Your phone’s share menu isn’t available here.</b><p>Save the certificate above, then post it with this caption:</p>
+  box.innerHTML=`<div class="sharebox"><b>${saved||'Your phone’s share menu isn’t available here.'}</b><p>${saved?'Post the picture with this caption:':S.daily?'Press and hold the card to save it, then post it with this caption:':'Save the certificate above, then post it with this caption:'}</p>
     <textarea id="cap" readonly rows="4">${esc(text)}</textarea>
     <div class="row"><button class="btn alt" id="cp">Copy caption</button><a class="btn ghost" id="sms" href="sms:?&body=${encodeURIComponent(text)}">Text it</a></div><p class="note" id="cpm"></p></div>`;
   const cap=document.getElementById('cap'),cpm=document.getElementById('cpm');
