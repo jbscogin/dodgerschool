@@ -55,12 +55,12 @@ p{margin:0 0 14px}
 .rung span{font-size:14px;line-height:1.35;display:block}
 .r4{background:#4a90cf}.r3{background:#3a80c2}.r5{background:#2a70b4}.r2{background:#1765a8}.r1{background:#005A9C}.rung b,.rung span{text-shadow:1px 1px 0 #0d1f3399}
 .btn{font:400 17px/1 Bungee,sans-serif;min-height:56px;padding:0 28px;border-radius:999px;border:4px solid var(--ink);background:var(--red);color:#fff;cursor:pointer;box-shadow:5px 5px 0 var(--ink);text-shadow:2px 2px 0 #0006;transition:transform .08s,box-shadow .08s}
-.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+@media(hover:hover){.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}}
 .btn:active:not(:disabled){transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
 .btn.alt{background:var(--blue)}
 .btn.ghost{background:var(--paper);color:var(--ink);text-shadow:none}
 .btn.share{background:var(--paper);color:var(--blue);text-shadow:none;padding-left:9px;padding-right:22px;box-shadow:5px 5px 0 var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--blue)}
-.btn.share:hover:not(:disabled){box-shadow:7px 7px 0 var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--blue)}
+@media(hover:hover){.btn.share:hover:not(:disabled){box-shadow:7px 7px 0 var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--blue)}}
 .btn.share:active:not(:disabled){box-shadow:0 0 0 var(--ink),inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--blue)}
 .btn.share .bi{width:34px;height:34px;padding:7px;box-sizing:border-box;background:var(--blue);color:#fff;border-radius:50%;margin-right:.5em}
 .btn .bi{width:1.15em;height:1.15em;margin-right:.45em;flex:none;vertical-align:-.2em}
@@ -91,10 +91,9 @@ p{margin:0 0 14px}
 .opts{position:relative;display:grid;gap:14px}
 .opts.tf{grid-template-columns:1fr 1fr}
 .opt{display:flex;gap:14px;align-items:center;text-align:left;min-height:60px;padding:10px 16px;border-radius:10px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);font:600 18px/1.3 Archivo,sans-serif;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .15s}
-.opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+@media(hover:hover){.opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}.opt:hover:not(:disabled) .k{background:var(--gold);box-shadow:0 0 12px var(--gold)}}
 .opt:active:not(:disabled){transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
 .opt .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:400 15px/1 Bungee,sans-serif;background:#e7dec8;border:3px solid var(--ink);color:var(--ink);transition:background .15s,box-shadow .15s}
-.opt:hover:not(:disabled) .k{background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .opt.sel{background:#fff1bf}
 .opt.sel .k{background:var(--gold);box-shadow:0 0 12px var(--gold)}
 .opt.ok{background:#d6f5e0;animation:okpop .45s}
@@ -108,6 +107,8 @@ p{margin:0 0 14px}
 .next{position:relative;margin-top:20px;display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
 .big{font:400 clamp(60px,12vw,110px)/1 Bungee,sans-serif;color:var(--red);text-shadow:6px 6px 0 var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}
 .big.win{color:var(--gold)}
+.big{white-space:nowrap}
+.big.slam{animation:slamsc .5s cubic-bezier(.2,1.6,.4,1)}@keyframes slamsc{from{transform:scale(2.4);opacity:0}}
 .field{display:grid;gap:8px;margin:16px 0}
 .field label{font-weight:700}
 input[type=text]{font:600 17px Archivo,sans-serif;min-height:52px;padding:0 14px;border-radius:8px;border:4px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);width:min(100%,420px)}
@@ -151,16 +152,16 @@ summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .dots i.m{background:var(--red)}
 .swing{width:100%;min-height:68px;font-size:26px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+body.calm #fx{z-index:1}body.calm main{position:relative;z-index:2}
 #fxl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:61}
 .pop{position:fixed;left:50%;top:40%;z-index:61;pointer-events:none;font:400 clamp(40px,10vw,92px)/1 Bungee,sans-serif;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink);white-space:nowrap;transform:translate(-50%,-50%)}
 .pop.bad{color:var(--red)}
 .pop.hot{color:var(--gold)}
+.pop.corner{left:auto;transform:none;transform-origin:100% 50%;font-size:clamp(24px,6.4vw,40px);-webkit-text-stroke:2px var(--ink);text-shadow:3px 3px 0 var(--ink)}
 .flash{position:fixed;inset:0;pointer-events:none;z-index:59}
 .flyball{position:fixed;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#fff;border:2px solid #e04848;box-shadow:inset -4px -3px 0 #d8d8d8,0 4px 10px #0004;z-index:61;pointer-events:none}
 .card.enter{animation:slidein .45s cubic-bezier(.2,.8,.3,1.15)}
 .enter .q{animation:rise .45s .05s backwards}
-.enter .opt{animation:rise .4s backwards}
-.enter .opt:nth-child(1){animation-delay:.1s}.enter .opt:nth-child(2){animation-delay:.16s}.enter .opt:nth-child(3){animation-delay:.22s}.enter .opt:nth-child(4){animation-delay:.28s}
 .card.out{animation:slideout .22s forwards}
 .card.hit{outline:6px solid var(--good);outline-offset:4px}
 .card.miss{animation:shake .45s;outline:6px solid var(--red);outline-offset:4px}
@@ -316,6 +317,18 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  .fly .scene{height:clamp(150px,30vh,220px)}
  .res .scene.mini{display:none}
 }
+.fly .scene{height:min(clamp(220px,42vh,400px),62vw)}
+@media(max-width:700px) and (max-height:700px){.fly .scene{height:min(clamp(150px,30vh,220px),62vw)}}
+/* phone quiz: the card fills the screen and the answers sit low, in thumb reach */
+@media(max-width:700px){
+ body.quizzing{min-height:100dvh}
+ body.quizzing main{display:flex;flex-direction:column}
+ body.quizzing main>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+ body.quizzing .card{flex:1;display:flex;flex-direction:column}
+ body.quizzing .card .opts{margin-top:auto}
+ body.quizzing .card .q{margin-bottom:18px;font-size:clamp(18px,2.7vh,24px)}
+}
+@media(max-width:700px) and (min-height:740px){body.quizzing .scene.mini{display:block;height:clamp(84px,12vh,120px)}}
 @keyframes dockup{from{transform:translateY(100%)}to{transform:none}}
 @keyframes fbin{from{opacity:0;transform:translateY(14px)}}
 .hgo{margin:4px 0 16px}.hgo .btn{min-width:min(100%,340px)}
@@ -344,6 +357,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .res .row.acts .btn.ghost{text-shadow:none}
 .recap .s{color:#9fb3c8}
 .recap em{display:block;font-style:normal;color:#6fe39a;font-weight:700;margin-top:2px}
+.recap .you{display:block;font-style:normal;color:#ff9c9c;font-weight:600;margin-top:2px}.recap em b,.recap .you b{font:400 11px/1 Bungee,sans-serif;letter-spacing:.04em;margin-right:6px;opacity:.85}
 .forkpg h1{margin-bottom:6px}.forkpg .lede{margin:0 auto 22px;color:#e6eef8}
 .forks{display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
 .road{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;font:inherit;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);cursor:pointer;text-align:left;transition:transform .1s,box-shadow .1s}
@@ -407,6 +421,39 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  .crowd{font-size:14px;margin-top:4px;padding-top:4px}
 }
 @media(max-width:700px) and (max-height:700px){.dres .lede{font-size:14px;line-height:1.3;display:block}.dres .pane{min-height:200px}.dres .cardpv canvas{width:200px}}
+/* ---------- HOME RUN DERBY ---------- */
+.derby .wrap{max-width:620px}
+.dhud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#121212;border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);margin-bottom:10px;overflow:hidden}
+.dhud div{text-align:center;padding:4px;border-right:2px solid #2c2c2c}.dhud div:last-child{border:0}
+.dhud small{display:block;font:600 11px/1.2 Archivo,sans-serif;color:#9da7b3}.dhud b{font:400 22px/1.15 Bungee,sans-serif;color:#ffb02e;text-shadow:0 0 10px #ffb02e99;font-variant-numeric:tabular-nums}
+.dstage{position:relative;height:clamp(250px,calc(100dvh - 340px),520px);border:4px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#0a2149}
+.dstage canvas{display:block;width:100%;height:100%}
+.dcall{position:absolute;left:0;right:0;top:7%;text-align:center;font:400 clamp(20px,6vw,34px)/1.1 Bungee,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink);pointer-events:none;padding:0 10px}
+.ddots{justify-content:center;margin:10px 0 4px}.dots i.f{background:var(--gold)}
+.dtip{text-align:center;margin:4px 0 0;font-size:14px}
+@media(max-width:700px){.derby .wrap{padding-top:10px}.dhud b{font-size:18px}.ddots i{width:20px;height:20px;border-width:2px}.dtip{font-size:12.5px;line-height:1.3}}
+/* ---------- TROPHY ROOM ---------- */
+.troom{min-height:100%;background:radial-gradient(ellipse 80% 60% at 50% 0,#7a5639 0,#4a3324 55%,#2e2016 100%)}
+.troom h2{margin-bottom:4px}.troom .lede{color:#e9dcc6;font-size:16px;margin-bottom:14px}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0;row-gap:14px;max-width:720px}
+.relic{position:relative;display:grid;justify-items:center;align-content:end;gap:5px;padding:6px 4px 7px;background:none;border:0;border-bottom:9px solid #9a6a3e;box-shadow:0 4px 0 var(--ink);color:#f3ead8;font:inherit;cursor:pointer;animation:rise .35s var(--d) backwards}
+.relic svg{width:min(82px,17vw);height:auto;filter:drop-shadow(3px 3px 0 #0007);transition:transform .15s}
+.relic span{font:400 11px/1.15 Bungee,sans-serif;text-align:center;min-height:2.3em;text-shadow:1px 1px 0 var(--ink)}
+.relic:active svg{transform:scale(.92)}
+@media(hover:hover){.relic:hover svg{transform:translateY(-4px) rotate(-3deg)}}
+.relic.new::before{content:"NEW";position:absolute;top:0;right:2px;font:400 9px/1 Bungee,sans-serif;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:4px;padding:3px 4px;transform:rotate(8deg)}
+.relic:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:50;background:#0a1e40cc;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.sheet[hidden]{display:none}
+.sbox{width:100%;max-width:560px;display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 14px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:16px;animation:fbin .25s ease-out}
+.sbox>svg{width:100px;height:auto}
+.sbox .ry{font:400 12px/1 Bungee,sans-serif;color:var(--red)}
+.sbox h3{margin:4px 0 6px;color:var(--blue);text-shadow:none;font-size:19px}
+.sbox p{margin:0;font-size:15.5px;line-height:1.42}
+.sbox .row{grid-column:1/-1;gap:10px;flex-wrap:nowrap}.sbox .btn{flex:1 1 0;min-height:50px;font-size:14px;padding:0 10px}
+@media(max-width:700px){.troom .wrap{padding-top:14px}.troom h2{font-size:24px}.troom .lede{font-size:14.5px;line-height:1.35;margin-bottom:10px}.relic span{font-size:9.5px}.relic svg{width:min(64px,16vw)}.shelf{row-gap:10px}.sbox{grid-template-columns:72px minmax(0,1fr);padding:13px}.sbox>svg{width:72px}.sbox p{font-size:14.5px}}
+@media(max-width:700px) and (max-height:700px){.relic svg{width:54px}.troom .lede{display:none}.shelf{row-gap:8px}}
+.grad-note{display:inline-block;font:400 13px/1.2 Bungee,sans-serif;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:6px;padding:6px 10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg);margin:0 0 12px}
 @media(prefers-reduced-motion:reduce){.mo{display:none}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -470,7 +517,7 @@ const Q=[
 {"id": "m101", "d": "e", "t": "mc", "q": "Who did the Dodgers beat in the 2020 World Series?", "o": ["Tampa Bay Rays", "Houston Astros", "Minnesota Twins", "Oakland A’s"], "c": 0, "w": "The Dodgers beat the Rays 4–2 in the 2020 Series, played at a neutral site in Arlington, Texas."},
 {"id": "m102", "d": "e", "t": "tf", "q": "Shohei Ohtani signed with the Dodgers before the 2024 season.", "c": 0, "w": "True. He signed in December 2023 and won the 2024 NL MVP in his first Dodger year. Not bad for a debut."},
 {"id": "m103", "d": "e", "t": "mc", "q": "At which ballpark did Jackie Robinson make his big-league debut in 1947?", "o": ["Ebbets Field", "Dodger Stadium", "Yankee Stadium", "The Polo Grounds"], "c": 0, "w": "Robinson debuted at Ebbets Field on April 15, 1947, and scored the winning run in a 5–3 Brooklyn win."},
-{"id": "m104", "d": "e", "t": "mc", "q": "How many sports did Jackie Robinson letter in at UCLA?", "o": ["Two", "Three", "Four", "Five"], "c": 2, "w": "Four: baseball, basketball, football and track. UCLA’s first four-sport letterman, and he was a long-jump champ too."},
+{"id": "m104", "d": "m", "t": "mc", "q": "How many sports did Jackie Robinson letter in at UCLA?", "o": ["Two", "Three", "Four", "Five"], "c": 2, "w": "Four: baseball, basketball, football and track. UCLA’s first four-sport letterman, and he was a long-jump champ too."},
 {"id": "m105", "d": "e", "t": "mc", "q": "What was Fernando Valenzuela’s famous signature pitch?", "o": ["Knuckleball", "Screwball", "Splitter", "Cutter"], "c": 1, "w": "The screwball. Fernando looked skyward, wound up, and baffled hitters during his 1981 Fernandomania run."},
 {"id": "m106", "d": "e", "t": "tf", "q": "Fernando Valenzuela was born in Puerto Rico.", "c": 1, "w": "False. He was born in Etchohuaquila, Sonora, Mexico, and became a hero to Mexican fans everywhere."},
 {"id": "m107", "d": "e", "t": "mc", "q": "Hideo Nomo was the Dodgers’ 1995 Rookie of the Year. Which country did he come from?", "o": ["South Korea", "Japan", "Taiwan", "Mexico"], "c": 1, "w": "Japan. “Nomomania” in 1995 helped open the door for many Japanese stars to follow, Ohtani included."},
@@ -481,10 +528,10 @@ const Q=[
 {"id": "m112", "d": "e", "t": "mc", "q": "The Dodgers’ 2020 title ended a championship drought dating back to which year?", "o": ["1981", "1988", "1995", "2004"], "c": 1, "w": "1988, the year of Gibson and Hershiser. The 2020 title ended a 32-year wait."},
 {"id": "m113", "d": "e", "t": "mc", "q": "Who did the Dodgers beat in the 2025 World Series?", "o": ["Philadelphia Phillies", "Seattle Mariners", "Toronto Blue Jays", "Chicago Cubs"], "c": 2, "w": "The Blue Jays, 4–3 in 2025. Yoshinobu Yamamoto was named World Series MVP."},
 {"id": "m114", "d": "e", "t": "mc", "q": "Who was the 2024 World Series MVP?", "o": ["Shohei Ohtani", "Mookie Betts", "Yoshinobu Yamamoto", "Freddie Freeman"], "c": 3, "w": "Freddie Freeman. He homered in the first four games and tied a Series record with 12 RBIs."},
-{"id": "m115", "d": "e", "t": "mc", "q": "Which Hall of Fame Dodgers pitcher was nicknamed “Big D”?", "o": ["Sandy Koufax", "Don Sutton", "Don Drysdale", "Orel Hershiser"], "c": 2, "w": "Don Drysdale, a famously intimidating right-hander who set the NL record for hit batters."},
-{"id": "m116", "d": "e", "t": "tf", "q": "Tommy Lasorda managed the U.S. Olympic baseball team to a gold medal in 2000.", "c": 0, "w": "True. Lasorda led Team USA to gold at the 2000 Sydney Olympics. Spaghetti was served."},
-{"id": "m117", "d": "e", "t": "mc", "q": "In 1963, the Dodgers swept which team in the World Series?", "o": ["Minnesota Twins", "Chicago White Sox", "Boston Red Sox", "New York Yankees"], "c": 3, "w": "The Yankees. Sandy Koufax won two games, and the Dodgers swept 4–0."},
-{"id": "m118", "d": "e", "t": "mc", "q": "Who was Walter Alston’s successor as Dodgers manager in 1976?", "o": ["Tommy Lasorda", "Bill Russell", "Leo Durocher", "Dave Roberts"], "c": 0, "w": "Tommy Lasorda took over in 1976 and managed 20 more seasons, winning titles in 1981 and 1988."},
+{"id": "m115", "d": "m", "t": "mc", "q": "Which Hall of Fame Dodgers pitcher was nicknamed “Big D”?", "o": ["Sandy Koufax", "Don Sutton", "Don Drysdale", "Orel Hershiser"], "c": 2, "w": "Don Drysdale, a famously intimidating right-hander who set the NL record for hit batters."},
+{"id": "m116", "d": "m", "t": "tf", "q": "Tommy Lasorda managed the U.S. Olympic baseball team to a gold medal in 2000.", "c": 0, "w": "True. Lasorda led Team USA to gold at the 2000 Sydney Olympics. Spaghetti was served."},
+{"id": "m117", "d": "m", "t": "mc", "q": "In 1963, the Dodgers swept which team in the World Series?", "o": ["Minnesota Twins", "Chicago White Sox", "Boston Red Sox", "New York Yankees"], "c": 3, "w": "The Yankees. Sandy Koufax won two games, and the Dodgers swept 4–0."},
+{"id": "m118", "d": "m", "t": "mc", "q": "Who was Walter Alston’s successor as Dodgers manager in 1976?", "o": ["Tommy Lasorda", "Bill Russell", "Leo Durocher", "Dave Roberts"], "c": 0, "w": "Tommy Lasorda took over in 1976 and managed 20 more seasons, winning titles in 1981 and 1988."},
 {"id": "m119", "d": "m", "t": "mc", "q": "How many no-hitters did Sandy Koufax throw in his career?", "o": ["Two", "Three", "Four", "Five"], "c": 2, "w": "Four, one per year from 1962 to 1965. The last was a perfect game against the Cubs."},
 {"id": "m120", "d": "m", "t": "mc", "q": "Sandy Koufax retired after the 1966 season. How old was he?", "o": ["30", "33", "35", "37"], "c": 0, "w": "Just 30. Arthritis in his elbow ended a Hall of Fame career at its peak."},
 {"id": "m121", "d": "m", "t": "mc", "q": "In 1962, Maury Wills stole 104 bases, breaking whose modern single-season record?", "o": ["Lou Brock", "Ty Cobb", "Honus Wagner", "Rickey Henderson"], "c": 1, "w": "Ty Cobb’s 96 from 1915. Wills also won the NL MVP in 1962."},
@@ -523,7 +570,39 @@ const Q=[
 {"id": "m154", "d": "h", "t": "mc", "q": "Which Dodger won the 1924 NL MVP?", "o": ["Burleigh Grimes", "Dazzy Vance", "Zack Wheat", "Van Lingle Mungo"], "c": 1, "w": "Pitcher Dazzy Vance won the 1924 MVP with Brooklyn after leading the NL in strikeouts."},
 {"id": "m158", "d": "h", "t": "mc", "q": "Duke Snider hit 40 or more home runs in how many straight seasons for Brooklyn?", "o": ["Three", "Four", "Five", "Six"], "c": 2, "w": "Five, from 1953 through 1957. The Duke of Flatbush owned center field."},
 {"id": "m156", "d": "h", "t": "mc", "q": "Ebbets Field hosted its final Dodgers game on Sept. 24, 1957. Who did Brooklyn beat?", "o": ["Pittsburgh Pirates", "Philadelphia Phillies", "Cincinnati Redlegs", "St. Louis Cardinals"], "c": 0, "w": "The Pirates, on September 24, 1957. It was Ebbets Field’s last Dodgers game."},
-{"id": "m157", "d": "h", "t": "ms", "q": "Which were official nicknames of Brooklyn’s National League team in the early years? Pick all that apply.", "o": ["Bridegrooms", "Trolley Dodgers", "Skyliners", "Sluggers"], "c": [0, 1], "w": "Bridegrooms and Trolley Dodgers are real. Skyliners and Sluggers are not."},
+{"id": "m157", "d": "h", "t": "ms", "q": "Which were official nicknames of Brooklyn’s National League team in the early years? Pick all that apply.", "o": ["Bridegrooms", "Trolley Dodgers", "Skyliners", "Sluggers"], "c": [0, 1], "w": "Bridegrooms and Trolley Dodgers are real. Skyliners and Sluggers are not."},,
+{id:"q200",d:"e",t:"mc",q:"What uniform number did Clayton Kershaw wear for the Dodgers?",o:["22","21","32","54"],c:0,w:"No. 22, for all 18 of his seasons in L.A."},
+{id:"q201",d:"e",t:"mc",q:"Which number does Mookie Betts wear for the Dodgers?",o:["50","5","17","33"],c:0,w:"Mookie wears 50. Freddie Freeman wears 5 and Ohtani 17."},
+{id:"q202",d:"e",t:"tf",q:"“Think Blue” is a longtime Dodgers slogan.",c:0,w:"True. You’ll see it on signs, shirts and the stadium itself."},
+{id:"q203",d:"e",t:"mc",q:"Every April 15, every MLB player wears the same number. Which one?",o:["42","1","24","99"],c:0,w:"Jackie Robinson Day. Everyone wears 42."},
+{id:"q204",d:"e",t:"mc",q:"Who has managed the Dodgers since the 2016 season?",o:["Dave Roberts","Don Mattingly","Joe Torre","Bud Black"],c:0,w:"Dave Roberts took over in 2016 and has won three World Series titles in L.A."},
+{id:"q205",d:"e",t:"tf",q:"The Dodgers lost the 2017 World Series to the Houston Astros.",c:0,w:"True, in seven games. The Astros’ sign-stealing scandal came out two years later."},
+{id:"q206",d:"e",t:"mc",q:"Brooklyn great Duke Snider had a royal nickname. What was it?",o:["The Duke of Flatbush","The King of Queens","The Prince of Ebbets","The Earl of Brooklyn"],c:0,w:"The Duke of Flatbush, center fielder and Hall of Famer."},
+{id:"q207",d:"e",t:"mc",q:"Which number does Freddie Freeman wear for the Dodgers?",o:["5","25","15","55"],c:0,w:"No. 5. He wore it in Atlanta too."},
+{id:"q208",d:"m",t:"mc",q:"Who did the Dodgers beat in the 1959 World Series, their first title in L.A.?",o:["Chicago White Sox","New York Yankees","Cleveland Indians","Detroit Tigers"],c:0,w:"The Go-Go White Sox, in six games. Three of the games drew over 90,000 at the Coliseum."},
+{id:"q209",d:"m",t:"mc",q:"Who did the Dodgers beat in the 1965 World Series?",o:["Minnesota Twins","Baltimore Orioles","New York Yankees","Boston Red Sox"],c:0,w:"The Twins, in seven. Koufax threw a Game 7 shutout on two days’ rest."},
+{id:"q210",d:"m",t:"mc",q:"Who beat the Dodgers in the 2018 World Series?",o:["Boston Red Sox","Houston Astros","New York Yankees","Tampa Bay Rays"],c:0,w:"The Red Sox, in five games, a year after the Astros loss."},
+{id:"q211",d:"m",t:"mc",q:"Whose consecutive scoreless innings record did Orel Hershiser break in 1988?",o:["Don Drysdale","Sandy Koufax","Bob Gibson","Walter Johnson"],c:0,w:"Big D set it in 1968. Hershiser passed him with 59 straight."},
+{id:"q212",d:"m",t:"tf",q:"Orel Hershiser was named MVP of the 1988 World Series.",c:0,w:"True. He was NLCS MVP too, and won the Cy Young."},
+{id:"q213",d:"m",t:"mc",q:"Rick Monday’s pennant-winning homer at Montreal in the 1981 NLCS is remembered as what?",o:["Blue Monday","Manic Monday","Monday Night Magic","Cyber Monday"],c:0,w:"Blue Monday, Oct. 19, 1981. Expos fans still wince."},
+{id:"q214",d:"m",t:"mc",q:"In 1976, while playing for the Cubs, future Dodger Rick Monday rescued what from two protesters at Dodger Stadium?",o:["An American flag","A home run ball","A Dodger Dog cart","The bullpen phone"],c:0,w:"He grabbed the flag before they could burn it in the outfield, and got a standing ovation."},
+{id:"q215",d:"m",t:"mc",q:"In March 2024, the Dodgers opened the season against the Padres in which city?",o:["Seoul","Tokyo","Mexico City","London"],c:0,w:"The Seoul Series at Gocheok Sky Dome, MLB’s first regular-season games in South Korea."},
+{id:"q216",d:"m",t:"mc",q:"The Dodgers opened 2025 with two games against the Cubs in which city?",o:["Tokyo","Seoul","Sydney","Mexico City"],c:0,w:"The Tokyo Series at the Tokyo Dome. The Dodgers won both."},
+{id:"q217",d:"m",t:"mc",q:"Before joining the Dodgers in 2025, Roki Sasaki pitched for which Japanese team?",o:["Chiba Lotte Marines","Yomiuri Giants","Hokkaido Nippon-Ham Fighters","Orix Buffaloes"],c:0,w:"The Marines, where he threw a perfect game at age 20 in 2022."},
+{id:"q218",d:"m",t:"mc",q:"Which Dodgers executive has run baseball operations since late 2014?",o:["Andrew Friedman","Theo Epstein","Ned Colletti","Brian Cashman"],c:0,w:"Friedman came over from the Rays. Three titles and counting."},
+{id:"q219",d:"m",t:"mc",q:"Tommy John surgery is named for a Dodgers pitcher. Which doctor performed the first one in 1974?",o:["Dr. Frank Jobe","Dr. James Andrews","Dr. Neal ElAttrache","Dr. Lewis Yocum"],c:0,w:"Dr. Frank Jobe, the Dodgers’ team doctor. John won 164 more games after it."},
+{id:"q220",d:"m",t:"mc",q:"Who holds the Dodgers’ career record for pitching wins?",o:["Don Sutton","Sandy Koufax","Clayton Kershaw","Don Drysdale"],c:0,w:"Don Sutton, with 233. Kershaw finished with 223, all as a Dodger."},
+{id:"q221",d:"m",t:"mc",q:"What kept Clayton Kershaw’s 2014 no-hitter from being a perfect game?",o:["An error","A walk","A hit batter","A dropped third strike"],c:0,w:"A throwing error in the seventh. He struck out 15 Rockies anyway."},
+{id:"q222",d:"m",t:"mc",q:"In Game 4 of the 2025 NLCS, Shohei Ohtani hit three homers and also did what?",o:["Struck out 10 as the starting pitcher","Stole home twice","Played shortstop","Caught the final out in center"],c:0,w:"Three homers and 10 strikeouts over six scoreless innings. NLCS MVP, obviously."},
+{id:"q223",d:"h",t:"mc",q:"Hideo Nomo threw a 1996 no-hitter at which ballpark, famous for being a hitter’s paradise?",o:["Coors Field","Wrigley Field","Fenway Park","Chase Field"],c:0,w:"Coors Field in Denver, still the only no-hitter ever thrown there."},
+{id:"q224",d:"h",t:"mc",q:"About how many fans came to the Dodgers’ first game in L.A., at the Coliseum on April 18, 1958?",o:["78,000","45,000","56,000","101,000"],c:0,w:"78,672 watched them beat the Giants 6-5."},
+{id:"q225",d:"h",t:"mc",q:"Max Muncy ended the longest game in World Series history with a walk-off homer in 2018. In which inning?",o:["18th","14th","16th","13th"],c:0,w:"The 18th inning of Game 3 against Boston, after more than seven hours."},
+{id:"q226",d:"h",t:"mc",q:"Steve Garvey set the National League record for consecutive games played. How many?",o:["1,207","2,131","982","1,500"],c:0,w:"1,207 straight games. Cal Ripken’s 2,632 is the overall record."},
+{id:"q227",d:"h",t:"mc",q:"Dodgers reliever Mike Marshall set an MLB record in 1974 by pitching in how many games?",o:["106","86","92","121"],c:0,w:"106 games, and he won the Cy Young."},
+{id:"q228",d:"h",t:"tf",q:"Kirk Gibson’s 1988 walk-off homer was his only plate appearance of that World Series.",c:0,w:"True. His legs were done. One swing was enough."},
+{id:"q229",d:"h",t:"mc",q:"Who owned the Dodgers before the Mark Walter group bought the team in 2012?",o:["Frank McCourt","Peter O’Malley","Rupert Murdoch","Arte Moreno"],c:0,w:"Frank McCourt. The Walter group, with Magic Johnson, paid about $2 billion."},
+{id:"q230",d:"h",t:"tf",q:"The O’Malley family sold the Dodgers to Rupert Murdoch’s Fox group in 1998.",c:0,w:"True. Peter O’Malley sold the team after nearly 50 years of family control."},
+{id:"q231",d:"h",t:"mc",q:"What replaced Ebbets Field after it was torn down in 1960?",o:["An apartment complex","A shopping mall","A parking garage","A public park"],c:0,w:"The Ebbets Field Apartments, still standing in Brooklyn."}
 ];
 const G=[
 {id:'g1',d:'e',t:'mc',q:'Which Lakers legend is part of the Dodgers’ ownership group?',o:['Magic Johnson','Shaquille O’Neal','Kareem Abdul-Jabbar','Jerry West'],c:0,w:'Magic joined the group that bought the Dodgers in 2012.'},
@@ -552,10 +631,10 @@ const G=[
 {"id": "g137", "d": "e", "t": "mc", "q": "Mookie Betts’ nickname comes from which basketball player his parents admired?", "o": ["Mookie Blaylock", "Magic Johnson", "Muggsy Bogues", "Michael Jordan"], "c": 0, "w": "Mookie Blaylock, the NBA point guard. Mom and Dad had good taste."},
 {"id": "g138", "d": "e", "t": "mc", "q": "Before he joined the Dodgers, Freddie Freeman spent 12 seasons with which team?", "o": ["Atlanta Braves", "San Diego Padres", "New York Mets", "Toronto Blue Jays"], "c": 0, "w": "The Braves. He won a title in Atlanta in 2021, then came home to Southern California."},
 {"id": "g139", "d": "e", "t": "tf", "q": "Clayton Kershaw met his wife, Ellen, when they were kids in school in Dallas.", "c": 0, "w": "True. They met as kids and married in 2010. Peak high school sweethearts."},
-{"id": "g140", "d": "e", "t": "mc", "q": "Yoshinobu Yamamoto signed with the Dodgers before 2024. How many years was the deal?", "o": ["12", "5", "8", "10"], "c": 0, "w": "Twelve years and $325 million, the biggest deal ever for a pitcher at the time."},
+{"id": "g140", "d": "m", "t": "mc", "q": "Yoshinobu Yamamoto signed with the Dodgers before 2024. How many years was the deal?", "o": ["12", "5", "8", "10"], "c": 0, "w": "Twelve years and $325 million, the biggest deal ever for a pitcher at the time."},
 {"id": "g141", "d": "e", "t": "mc", "q": "Outfielder Mookie Betts surprised everyone in 2024 by moving to which position?", "o": ["Shortstop", "Catcher", "Pitcher", "First base"], "c": 0, "w": "Shortstop. A Gold Glove right fielder learning short on the fly. Showoff."},
 {"id": "g105", "d": "e", "t": "tf", "q": "In August 2024, Ohtani’s dog Decoy threw a first pitch for a strike on bobblehead night.", "c": 0, "w": "True. Strike one, cutest moment of the year."},
-{"id": "g106", "d": "e", "t": "mc", "q": "Which tennis legend is part of the Dodgers’ ownership group?", "o": ["Martina Navratilova", "Venus Williams", "Serena Williams", "Billie Jean King"], "c": 3, "w": "Billie Jean King is a Guggenheim Baseball Management partner. Game, set, Dodgers."},
+{"id": "g106", "d": "m", "t": "mc", "q": "Which tennis legend is part of the Dodgers’ ownership group?", "o": ["Martina Navratilova", "Venus Williams", "Serena Williams", "Billie Jean King"], "c": 3, "w": "Billie Jean King is a Guggenheim Baseball Management partner. Game, set, Dodgers."},
 {"id": "g142", "d": "m", "t": "mc", "q": "In 2020, Dodgers reliever Joe Kelly mocked which team with a famous pouty face?", "o": ["Houston Astros", "San Francisco Giants", "San Diego Padres", "New York Yankees"], "c": 0, "w": "The Astros, after the sign-stealing scandal. The pout became a T-shirt overnight."},
 {"id": "g108", "d": "m", "t": "tf", "q": "Shohei Ohtani wears No. 17 for the Dodgers.", "c": 0, "w": "True. Same number he wore in Anaheim, now in Dodger blue."},
 {"id": "g109", "d": "m", "t": "tf", "q": "Tommy Lasorda once played himself on the sitcom “Who’s the Boss?”", "c": 0, "w": "True. Lasorda guest-starred as himself on several TV shows, including that one."},
@@ -585,7 +664,20 @@ const G=[
 {"id": "g133", "d": "h", "t": "ms", "q": "Which pitchers threw perfect games at Dodger Stadium? Pick all that apply.", "o": ["Sandy Koufax", "Dennis Martínez", "Don Drysdale", "Clayton Kershaw"], "c": [0, 1], "w": "Koufax (1965) and Martínez (1991, vs. the Dodgers). Kershaw’s no-hitter came in 2014."},
 {"id": "g134", "d": "h", "t": "tf", "q": "Dodger Stadium’s first NHL game in January 2014 was won by the Anaheim Ducks over the Kings.", "c": 0, "w": "True, 3-0 before 54,099 fans."},
 {"id": "g135", "d": "h", "t": "mc", "q": "Clayton Kershaw has been honored with which humanitarian prize for his charity work?", "o": ["Roberto Clemente Award", "Lou Gehrig Award", "Hutch Award", "Heart and Hustle"], "c": 0, "w": "He has won the Roberto Clemente Award for his off-field work."},
-{"id": "g136", "d": "h", "t": "mc", "q": "Kiké Hernández’s “KIKÉ” jersey nickname is a nickname shared by whom?", "o": ["His wife", "His dad and grandfather", "His hometown", "His agent"], "c": 1, "w": "A family nickname shared by his father and grandfather."},
+{"id": "g136", "d": "h", "t": "mc", "q": "Kiké Hernández’s “KIKÉ” jersey nickname is a nickname shared by whom?", "o": ["His wife", "His dad and grandfather", "His hometown", "His agent"], "c": 1, "w": "A family nickname shared by his father and grandfather."},,
+{id:"g200",d:"e",t:"mc",q:"Which Dodger won the 2024 Home Run Derby?",o:["Teoscar Hernández","Shohei Ohtani","Max Muncy","Mookie Betts"],c:0,w:"Teoscar won it in Arlington in July 2024, one of the best moments of his first Dodgers season."},
+{id:"g201",d:"e",t:"tf",q:"“Doyers” is an affectionate L.A. nickname for the Dodgers.",c:0,w:"True. Viva los Doyers."},
+{id:"g202",d:"e",t:"mc",q:"Which number does Max Muncy wear?",o:["13","31","3","23"],c:0,w:"No. 13. Lucky for him, unlucky for baseballs."},
+{id:"g203",d:"m",t:"mc",q:"Who got the final out of the 2024 World Series, out of the bullpen?",o:["Walker Buehler","Blake Treinen","Evan Phillips","Clayton Kershaw"],c:0,w:"Starter Walker Buehler came in to close Game 5 and struck out Alex Verdugo."},
+{id:"g204",d:"m",t:"mc",q:"In the 2024 World Series, two Yankees fans were ejected for trying to pull the ball out of whose glove?",o:["Mookie Betts","Teoscar Hernández","Kiké Hernández","Tommy Edman"],c:0,w:"Mookie, at the right-field wall in Game 4. He held on and the out stood."},
+{id:"g205",d:"m",t:"mc",q:"In March 2024 the Dodgers fired Ohtani’s longtime interpreter. What was his name?",o:["Ippei Mizuhara","Will Ireton","Hideki Okuda","Kenta Maeda"],c:0,w:"Ippei Mizuhara, who later admitted stealing millions from Ohtani. Will Ireton took over."},
+{id:"g206",d:"m",t:"tf",q:"Shohei Ohtani went on the paternity list in April 2025 for the birth of his first child.",c:0,w:"True. A daughter. Decoy got a sibling."},
+{id:"g207",d:"m",t:"mc",q:"Complete Vin Scully’s greeting: “Hi everybody and a very pleasant good evening to you, ___.”",o:["wherever you may be","from Chavez Ravine","and welcome to the ballpark","my friends"],c:0,w:"“Wherever you may be.” Pull up a chair."},
+{id:"g208",d:"m",t:"mc",q:"Which talk show legend, famous for suspenders, was a regular in the seats near the Dodgers dugout?",o:["Larry King","Johnny Carson","Jay Leno","Regis Philbin"],c:0,w:"Larry King, a Brooklyn kid who followed the team west."},
+{id:"g209",d:"m",t:"mc",q:"In December 1984, which act closed its huge tour with shows at Dodger Stadium?",o:["The Jacksons","Bruce Springsteen","Prince","The Police"],c:0,w:"The Jacksons’ Victory Tour, with Michael, wrapped up at Dodger Stadium."},
+{id:"g210",d:"m",t:"mc",q:"Dodger Stadium hosted baseball at which Olympic Games?",o:["1984 Los Angeles","1932 Los Angeles","1996 Atlanta","2028 Los Angeles, only"],c:0,w:"Baseball was a demonstration sport at the 1984 Games, played at Dodger Stadium."},
+{id:"g212",d:"h",t:"mc",q:"Tommy Lasorda’s most famous profane postgame rant in 1978 was about which slugger’s three-homer game?",o:["Dave Kingman","Mike Schmidt","Dave Parker","George Foster"],c:0,w:"Dave Kingman of the Cubs. The tape is not safe for work or for church."},
+{id:"g213",d:"h",t:"mc",q:"Who took over the Dodger Stadium organ after Nancy Bea Hefley retired in 2015?",o:["Dieter Ruehle","Helen Dell","Gladys Goodding","Josh Kantor"],c:0,w:"Dieter Ruehle, who also plays for the Kings."}
 ];
 const R=[
 {id:'r1',d:'e',t:'mc',q:'Bobby Thomson’s 1951 pennant-winning homer against Brooklyn has a famous name. What is it?',o:['The Shot Heard ’Round the World','The Catch','The Called Shot','The Bat Flip'],c:0,w:'The Shot Heard ’Round the World. Giants win the pennant. Dodger fans still flinch.'},
@@ -599,7 +691,6 @@ const R=[
 {id:'r9',d:'m',t:'mc',q:'The first MLB game ever on the West Coast was Giants vs. Dodgers on April 15, 1958. Who won?',o:['Giants, 8-0','Dodgers, 8-0','It ended in a tie','It was rained out'],c:0,w:'Giants 8, Dodgers 0, at Seals Stadium. Starting as they meant to go on.'},
 {id:'r10',d:'m',t:'mc',q:'In 1962 the Dodgers accused the Giants of doing what at Candlestick Park to slow down Maury Wills?',o:['Soaking the basepaths with water','Stealing signs with a telescope','Hiding the bases','Serving him extra garlic fries'],c:0,w:'The infield got very wet. Giants manager Alvin Dark earned the nickname “the Swamp Fox.”'},
 {id:'r11',d:'m',t:'mc',q:'The Giants and Dodgers tied for the 1962 pennant. How did the playoff end?',o:['The Giants scored four in the 9th of Game 3 at Dodger Stadium','The Dodgers swept two straight','A coin flip','The Giants forfeited'],c:0,w:'A ninth-inning rally in L.A. sent the Giants to the World Series.'},
-{id:'r12',d:'m',t:'tf',q:'In 2021, the Giants won the NL West and finished one game ahead of the Dodgers.',c:0,w:'True: 107 wins to 106. Let’s not bring up what happened next.'},
 {id:'r13',d:'m',t:'mc',q:'Bobby Thomson’s 1951 homer happened at which ballpark?',o:['The Polo Grounds','Ebbets Field','Yankee Stadium','Candlestick Park'],c:0,w:'The Polo Grounds, the Giants’ home in Manhattan.'},
 {id:'r14',d:'h',t:'mc',q:'On the final day of 1982, whose three-run homer knocked the Dodgers out of the pennant race?',o:['Joe Morgan','Will Clark','Jack Clark','Darrell Evans'],c:0,w:'Joe Morgan, at Candlestick. Season over, L.A.'},
 {id:'r15',d:'h',t:'mc',q:'Barry Bonds broke the single-season home run record with No. 71 in 2001. Against which team?',o:['Dodgers','Padres','Rockies','Astros'],c:0,w:'The Dodgers. He hit No. 72 in the same game too.'},
@@ -609,9 +700,9 @@ const R=[
 {"id": "r100", "d": "e", "t": "mc", "q": "When Barry Bonds hit No. 71 against the Dodgers in 2001, whose single-season record did he break?", "o": ["Sammy Sosa", "Mark McGwire", "Hack Wilson", "Roger Maris"], "c": 1, "w": "Mark McGwire’s 70 fell on Oct. 5, 2001, against L.A. The Dodgers had a front-row seat."},
 {"id": "r132", "d": "e", "t": "mc", "q": "Which Giants catcher won the 2012 NL MVP and three World Series rings?", "o": ["Buster Posey", "Bengie Molina", "Pablo Sandoval", "Joe Panik"], "c": 0, "w": "Buster Posey. Giants fans will mention this. Often."},
 {"id": "r102", "d": "e", "t": "tf", "q": "The 2021 Giants won 107 games, the best record in baseball, one more than the Dodgers’ 106.", "c": 0, "w": "True. A franchise-record 107 wins, and the Dodgers had to settle for the Wild Card."},
-{"id": "r103", "d": "e", "t": "mc", "q": "In 1954, the New York Giants finished ahead of the Dodgers, then swept which team in the World Series?", "o": ["New York Yankees", "Chicago White Sox", "Cleveland Indians", "Boston Red Sox"], "c": 2, "w": "The Giants swept the Cleveland Indians 4–0, the year of Willie Mays’ famous catch."},
-{"id": "r104", "d": "e", "t": "mc", "q": "In May 2021 at Dodger Stadium, Giants outfielder Mike Tauchman robbed which Dodger of a walk-off homer?", "o": ["Max Muncy", "Albert Pujols", "Mookie Betts", "Justin Turner"], "c": 1, "w": "Tauchman leaped at the wall to rob Albert Pujols, and the Giants won 8–5 in 10 innings."},
-{"id": "r105", "d": "e", "t": "tf", "q": "In the 2021 NLDS, the Giants won two of the five games against the Dodgers.", "c": 0, "w": "True. Wins in Games 1 and 3, including a 4–0 gem from Logan Webb."},
+{"id": "r103", "d": "m", "t": "mc", "q": "In 1954, the New York Giants finished ahead of the Dodgers, then swept which team in the World Series?", "o": ["New York Yankees", "Chicago White Sox", "Cleveland Indians", "Boston Red Sox"], "c": 2, "w": "The Giants swept the Cleveland Indians 4–0, the year of Willie Mays’ famous catch."},
+{"id": "r104", "d": "m", "t": "mc", "q": "In May 2021 at Dodger Stadium, Giants outfielder Mike Tauchman robbed which Dodger of a walk-off homer?", "o": ["Max Muncy", "Albert Pujols", "Mookie Betts", "Justin Turner"], "c": 1, "w": "Tauchman leaped at the wall to rob Albert Pujols, and the Giants won 8–5 in 10 innings."},
+{"id": "r105", "d": "m", "t": "tf", "q": "In the 2021 NLDS, the Giants won two of the five games against the Dodgers.", "c": 0, "w": "True. Wins in Games 1 and 3, including a 4–0 gem from Logan Webb."},
 {"id": "r106", "d": "m", "t": "mc", "q": "What was the final score of the 1951 playoff finale at the Polo Grounds, won by Thomson’s homer?", "o": ["Giants 4, Dodgers 3", "Giants 3, Dodgers 2", "Giants 2, Dodgers 1", "Giants 5, Dodgers 4"], "c": 3, "w": "Giants 5, Dodgers 4, after trailing 4–1 entering the ninth. Brooklyn is still lying down."},
 {"id": "r107", "d": "m", "t": "tf", "q": "In Game 3 of the 1951 playoff, the Giants trailed 4–1 going into the ninth inning.", "c": 0, "w": "True. They scored four in the ninth, capped by Thomson’s three-run homer off Branca."},
 {"id": "r108", "d": "m", "t": "mc", "q": "Which Giants star hit two homers in Game 1 of the 1962 playoff, an 8–0 win over Sandy Koufax and the Dodgers?", "o": ["Willie McCovey", "Willie Mays", "Felipe Alou", "Orlando Cepeda"], "c": 1, "w": "Willie Mays hit two as Billy Pierce shut out L.A. and Koufax was chased early."},
@@ -619,7 +710,6 @@ const R=[
 {"id": "r110", "d": "m", "t": "tf", "q": "In 1971, the Dodgers edged the Giants by one game to win the NL West.", "c": 1, "w": "False. The Giants won the division by one game, 90–72 to 89–73. Dodgers fans, look away."},
 {"id": "r111", "d": "m", "t": "mc", "q": "On the last day of 1982, Joe Morgan’s homer eliminated the Dodgers. Which team won the NL West instead?", "o": ["Cincinnati Reds", "Houston Astros", "Atlanta Braves", "San Diego Padres"], "c": 2, "w": "The Braves won by one game after Morgan’s 5–3 Giants win knocked L.A. out."},
 {"id": "r112", "d": "m", "t": "tf", "q": "Brian Johnson’s 1997 walk-off homer against the Dodgers came in the ninth inning.", "c": 1, "w": "False. It came in the 12th, a 6–5 Giants win that tied them for first place."},
-{"id": "r113", "d": "m", "t": "mc", "q": "How many games did the 2021 Giants win, a franchise record?", "o": ["98", "103", "107", "111"], "c": 2, "w": "107 wins, one more than the Dodgers, who still won the Wild Card game."},
 {"id": "r114", "d": "m", "t": "mc", "q": "On the final day of 2021, the Giants clinched the NL West. Which pitcher hit his first career homer in the 11–4 win?", "o": ["Alex Wood", "Anthony DeSclafani", "Kevin Gausman", "Logan Webb"], "c": 3, "w": "Logan Webb homered, drove in two and pitched into the eighth to end the Dodgers’ run."},
 {"id": "r115", "d": "m", "t": "mc", "q": "Who struck out 10 and went 7⅔ scoreless innings in the Giants’ 4–0 win in Game 1 of the 2021 NLDS?", "o": ["Kevin Gausman", "Johnny Cueto", "Logan Webb", "Anthony DeSclafani"], "c": 2, "w": "Logan Webb dealt, and Buster Posey’s two-run homer off Walker Buehler gave him all the support he needed."},
 {"id": "r116", "d": "m", "t": "mc", "q": "Which Giant hit the only run in the 1–0 win over the Dodgers in Game 3 of the 2021 NLDS?", "o": ["Kris Bryant", "Evan Longoria", "Buster Posey", "Brandon Crawford"], "c": 1, "w": "Evan Longoria’s fifth-inning homer beat Max Scherzer; Tyler Rogers and Camilo Doval closed it out."},
@@ -637,7 +727,28 @@ const R=[
 {"id": "r128", "d": "h", "t": "mc", "q": "Barry Bonds’ record-setting 73rd homer in 2001 came off which Dodgers knuckleballer?", "o": ["Chan Ho Park", "Dennis Springer", "Andy Ashby", "Hideo Nomo"], "c": 1, "w": "Dennis Springer served up No. 73 on Oct. 7, 2001. Bonds had already gone deep off Park."},
 {"id": "r129", "d": "h", "t": "mc", "q": "In September 2025, who hit a walk-off grand slam in the 10th to beat the Dodgers 5–1 at Oracle Park?", "o": ["Patrick Bailey", "Matt Chapman", "Willy Adames", "Heliot Ramos"], "c": 0, "w": "Patrick Bailey cleared the bases in the 10th inning of a 5–1 Giants win."},
 {"id": "r130", "d": "h", "t": "mc", "q": "Mike Tauchman’s catch in May 2021 helped the Giants win in extra innings. What was the final score?", "o": ["8–5", "6–4", "7–5", "5–3"], "c": 0, "w": "Giants 8, Dodgers 5 in 10 innings, after Barnes’ ninth-inning three-run homer tied it for L.A."},
-{"id": "r131", "d": "h", "t": "ms", "q": "Which of these Barry Bonds milestone homers came against the Dodgers? Pick all that apply.", "o": ["500th career", "71st of 2001", "600th career", "755th career"], "c": [0, 1], "w": "Nos. 500 and 71 came against L.A. The 600th was off Pittsburgh and 755 off San Diego."},
+{"id": "r131", "d": "h", "t": "ms", "q": "Which of these Barry Bonds milestone homers came against the Dodgers? Pick all that apply.", "o": ["500th career", "71st of 2001", "600th career", "755th career"], "c": [0, 1], "w": "Nos. 500 and 71 came against L.A. The 600th was off Pittsburgh and 755 off San Diego."},,
+{id:"r200",d:"e",t:"mc",q:"Which Giants pitcher was the 2014 World Series MVP?",o:["Madison Bumgarner","Tim Lincecum","Matt Cain","Sergio Romo"],c:0,w:"MadBum, with five shutout innings of relief in Game 7. Fine. We said it."},
+{id:"r201",d:"e",t:"mc",q:"What is the water beyond Oracle Park’s right-field wall called?",o:["McCovey Cove","Bonds Bay","Mays Harbor","Splash Lagoon"],c:0,w:"McCovey Cove, named for Willie “Stretch” McCovey."},
+{id:"r202",d:"e",t:"mc",q:"Who managed the Giants to all three titles in 2010, 2012 and 2014?",o:["Bruce Bochy","Dusty Baker","Felipe Alou","Gabe Kapler"],c:0,w:"Bruce Bochy. He won a fourth ring with Texas in 2023."},
+{id:"r203",d:"e",t:"mc",q:"Willie Mays’ famous over-the-shoulder grab in the 1954 World Series is known as what?",o:["The Catch","The Grab","The Snag","The Miracle Mitt"],c:0,w:"The Catch, off Vic Wertz at the Polo Grounds."},
+{id:"r204",d:"e",t:"tf",q:"Barry Bonds hit 762 career home runs, the most in MLB history.",c:0,w:"True. Giants fans will tell you. Often."},
+{id:"r205",d:"e",t:"mc",q:"Which number did the Giants retire for Willie Mays?",o:["24","44","25","22"],c:0,w:"No. 24, the Say Hey Kid."},
+{id:"r206",d:"m",t:"mc",q:"Willie McCovey’s nickname was what?",o:["Stretch","Big Mac","The Hammer","Long Tall Willie"],c:0,w:"Stretch, for his reach at first base."},
+{id:"r207",d:"m",t:"mc",q:"Who did the Giants beat in the 2010 World Series?",o:["Texas Rangers","Detroit Tigers","Kansas City Royals","New York Yankees"],c:0,w:"The Rangers, in five games."},
+{id:"r208",d:"m",t:"mc",q:"Who did the Giants sweep in the 2012 World Series?",o:["Detroit Tigers","Texas Rangers","Kansas City Royals","Tampa Bay Rays"],c:0,w:"The Tigers, four straight."},
+{id:"r209",d:"m",t:"mc",q:"Who did the Giants beat in seven games in the 2014 World Series?",o:["Kansas City Royals","Detroit Tigers","Texas Rangers","Baltimore Orioles"],c:0,w:"The Royals, with Bumgarner closing Game 7 in Kansas City."},
+{id:"r210",d:"m",t:"mc",q:"Which Giants pitcher threw a perfect game in June 2012?",o:["Matt Cain","Tim Lincecum","Madison Bumgarner","Jonathan Sánchez"],c:0,w:"Matt Cain, 14 strikeouts against the Astros."},
+{id:"r211",d:"m",t:"mc",q:"Which Giants slugger was nicknamed “Will the Thrill”?",o:["Will Clark","Will Venable","Willie Mays","Will Smith"],c:0,w:"Will Clark, the sweet-swinging first baseman of the late ’80s."},
+{id:"r212",d:"m",t:"mc",q:"What interrupted the 1989 World Series between the Giants and A’s?",o:["An earthquake","A blackout","A players’ strike","A rainstorm"],c:0,w:"The Loma Prieta earthquake hit before Game 3. The Series resumed 10 days later."},
+{id:"r213",d:"m",t:"tf",q:"The Oakland A’s swept the Giants in the 1989 World Series.",c:0,w:"True. Even Giants fans skip that one."},
+{id:"r214",d:"m",t:"mc",q:"Which Giants catcher won the 2010 NL Rookie of the Year?",o:["Buster Posey","Bengie Molina","Joey Bart","Hector Sánchez"],c:0,w:"Buster Posey, then three rings in five years."},
+{id:"r215",d:"m",t:"tf",q:"Decades later, the 1951 Giants were reported to have stolen signs with a telescope from their clubhouse.",c:0,w:"True. A 2001 Wall Street Journal story laid it out. Giants fans say it was still a great swing."},
+{id:"r216",d:"h",t:"mc",q:"Tim Lincecum no-hit the same team twice. Which team?",o:["San Diego Padres","Los Angeles Dodgers","Arizona Diamondbacks","Colorado Rockies"],c:0,w:"The Padres, in 2013 and 2014."},
+{id:"r217",d:"h",t:"mc",q:"Pablo Sandoval hit three homers in Game 1 of the 2012 World Series. Two came off which ace?",o:["Justin Verlander","Max Scherzer","Doug Fister","Aníbal Sánchez"],c:0,w:"Verlander. The Kung Fu Panda’s big night."},
+{id:"r218",d:"h",t:"mc",q:"Who threw the first no-hitter for the Giants in San Francisco, in 1963?",o:["Juan Marichal","Gaylord Perry","Jack Sanford","Mike McCormick"],c:0,w:"Juan Marichal, against the Houston Colt .45s."},
+{id:"r219",d:"h",t:"mc",q:"Which Giants first baseman won the 1958 NL Rookie of the Year, the team’s first in S.F.?",o:["Orlando Cepeda","Willie McCovey","Felipe Alou","Jim Davenport"],c:0,w:"Orlando Cepeda, the Baby Bull. McCovey won it the next year."},
+{id:"r220",d:"h",t:"mc",q:"In the 1965 Marichal–Roseboro fight, what did Juan Marichal swing at John Roseboro?",o:["His bat","His glove","A batting helmet","A fungo"],c:0,w:"His bat. They later made peace and became friends."}
 ];
 const T=[
 {id:'t1',d:'e',t:'mc',q:'How many strikes make a strikeout?',o:['3','4','2','5'],c:0,w:'Three strikes, you’re out.'},
@@ -699,7 +810,34 @@ const T=[
 {"id": "t136", "d": "m", "t": "mc", "q": "How many double stitches does an official baseball have?", "o": ["72", "88", "108", "144"], "c": 2, "w": "108 double stitches, or 216 individual stitches. That’s a lot of thread for one little ball."},
 {"id": "t137", "d": "m", "t": "mc", "q": "Leading a league in batting average, home runs and what makes a hitting Triple Crown?", "o": ["Stolen bases", "RBIs", "Walks", "Doubles"], "c": 1, "w": "Batting average, home runs and RBIs, all led in the same season."},
 {"id": "t138", "d": "m", "t": "mc", "q": "Batting average is hits divided by what?", "o": ["Plate appearances", "At-bats", "Innings", "Pitches seen"], "c": 1, "w": "Hits divided by at-bats. Walks and sacrifice flies don’t count as at-bats."},
-{"id": "t139", "d": "m", "t": "mc", "q": "Earned run average scales runs to how many innings?", "o": ["6", "7", "9", "12"], "c": 2, "w": "ERA figures earned runs per nine innings, a full game. Unearned runs don’t count."},
+{"id": "t139", "d": "m", "t": "mc", "q": "Earned run average scales runs to how many innings?", "o": ["6", "7", "9", "12"], "c": 2, "w": "ERA figures earned runs per nine innings, a full game. Unearned runs don’t count."},,
+{id:"t200",d:"e",t:"mc",q:"A hit that gets the batter safely to second base is called a what?",o:["Double","Single","Triple","Sacrifice"],c:0,w:"A double. Two bases, one swing."},
+{id:"t201",d:"e",t:"mc",q:"What does the home plate umpire shout to start a game?",o:["“Play ball!”","“Batter up!”","“Let’s go!”","“Game on!”"],c:0,w:"“Play ball!”"},
+{id:"t202",d:"e",t:"mc",q:"Where do relief pitchers warm up?",o:["The bullpen","The dugout","The on-deck circle","The clubhouse"],c:0,w:"The bullpen."},
+{id:"t203",d:"e",t:"mc",q:"Where do players sit during the game?",o:["The dugout","The bullpen","The press box","The batter’s box"],c:0,w:"The dugout, along each baseline."},
+{id:"t204",d:"e",t:"mc",q:"A pitch outside the strike zone that the batter doesn’t swing at is called a what?",o:["Ball","Strike","Balk","Foul"],c:0,w:"A ball. Four of them and you walk."},
+{id:"t205",d:"e",t:"mc",q:"What is a walk-off?",o:["A hit that wins the game for the home team in its last at-bat","A pitcher leaving the mound in anger","A batter walking on four balls","A team forfeiting"],c:0,w:"The home team wins, and everyone walks off the field."},
+{id:"t206",d:"e",t:"tf",q:"A batter can be out when a fielder catches a foul fly ball.",c:0,w:"True. Foul pop-ups count if they’re caught."},
+{id:"t207",d:"e",t:"mc",q:"In a box score, what does “E” stand for?",o:["Error","Earned run","Extra innings","Ejection"],c:0,w:"Error, a misplay by a fielder."},
+{id:"t208",d:"e",t:"mc",q:"What is the World Series also called?",o:["The Fall Classic","The Summer Showdown","The Diamond Bowl","The October Cup"],c:0,w:"The Fall Classic."},
+{id:"t209",d:"e",t:"mc",q:"How many games are in a full MLB regular season?",o:["162","154","144","182"],c:0,w:"162 games, from spring to fall."},
+{id:"t210",d:"e",t:"mc",q:"Which base does a runner touch right before scoring?",o:["Third base","Second base","First base","The pitcher’s mound"],c:0,w:"Third base, then home."},
+{id:"t211",d:"e",t:"mc",q:"What is the warning track?",o:["A dirt strip in front of the outfield wall","A painted line on the bases","A track for the grounds crew cart","The path from the bullpen"],c:0,w:"It warns outfielders the wall is near."},
+{id:"t212",d:"e",t:"tf",q:"The pitcher’s mound sits in the middle of the infield.",c:0,w:"True, inside the diamond."},
+{id:"t213",d:"e",t:"mc",q:"What does ERA stand for?",o:["Earned run average","Extra run allowance","Error rate average","Each run allowed"],c:0,w:"Earned run average, a pitcher’s key stat."},
+{id:"t214",d:"m",t:"tf",q:"A walk counts as an official at-bat.",c:1,w:"False. Walks don’t count as at-bats, so they don’t hurt your average."},
+{id:"t215",d:"m",t:"mc",q:"What is a “golden sombrero”?",o:["Striking out four times in one game","Hitting four homers in one game","A Mexican League batting title","A rookie hazing hat"],c:0,w:"Four strikeouts in one game. Not a souvenir anyone wants."},
+{id:"t216",d:"m",t:"mc",q:"What is the “Mendoza Line”?",o:["A .200 batting average","The foul line in left field","A 2.00 ERA","The on-deck circle"],c:0,w:"A .200 average, named for light-hitting shortstop Mario Mendoza."},
+{id:"t217",d:"m",t:"mc",q:"What does WHIP measure for a pitcher?",o:["Walks plus hits per inning pitched","Wins and holds in playoffs","Wild pitches and hit batters","Pitch speed"],c:0,w:"Walks plus hits, divided by innings pitched. Lower is better."},
+{id:"t218",d:"m",t:"mc",q:"What is a “Texas Leaguer”?",o:["A bloop hit that drops between infielders and outfielders","A home run to the opposite field","A pitch thrown sidearm","A long rain delay"],c:0,w:"A soft blooper that falls in. Ugly, but it counts."},
+{id:"t219",d:"m",t:"mc",q:"On a scorecard, what position is number 6?",o:["Shortstop","Second base","Third base","Left field"],c:0,w:"Pitcher 1, catcher 2, first 3, second 4, third 5, shortstop 6."},
+{id:"t220",d:"m",t:"mc",q:"On a scorecard, what does 6-4-3 mean?",o:["A double play, shortstop to second to first","Three straight strikeouts","A triple off the wall","A pickoff at third"],c:0,w:"The classic double play."},
+{id:"t221",d:"m",t:"mc",q:"Since 2020, how many players are on an MLB team’s active roster in the regular season?",o:["26","25","24","28"],c:0,w:"26, with a limit of 13 pitchers."},
+{id:"t222",d:"m",t:"mc",q:"A “quality start” means a starter goes at least six innings and allows no more than how many earned runs?",o:["3","2","4","1"],c:0,w:"Six innings, three earned runs or fewer."},
+{id:"t223",d:"m",t:"mc",q:"On a caught fly ball, what must a runner do before advancing?",o:["Tag up on the base he started from","Wait for the umpire’s signal","Touch home plate","Nothing"],c:0,w:"Tag up. Leave early and you can be doubled off."},
+{id:"t224",d:"m",t:"mc",q:"What is a “Baltimore chop”?",o:["A ball that bounces high off the ground near home plate","A hard slide into second","A two-seam fastball","A bunt down the third-base line"],c:0,w:"It bounces so high the batter can beat it out."},
+{id:"t225",d:"m",t:"tf",q:"The American League and National League champions meet in the World Series.",c:0,w:"True. That’s been the format since 1903."},
+{id:"t226",d:"m",t:"mc",q:"What is a “twin killing”?",o:["A double play","A doubleheader sweep","Back-to-back homers","Two errors on one play"],c:0,w:"Old-school slang for a double play."}
 ];
 
 /* ---------- LEAGUES ---------- */
@@ -722,11 +860,11 @@ const D=[
 {id:'d16',d:'h',t:'mc',q:'Max Scherzer closed out the 2021 NLDS against the Giants. What was special about that?',o:['It was his first career save','It was his first career start','It was his last game ever','He pitched left-handed'],c:0,w:'His first save ever, and it eliminated the Giants.'},
 {"id": "dd100", "d": "e", "t": "mc", "q": "Which Dodgers lefty no-hit the Giants on May 11, 1963?", "o": ["Don Drysdale", "Johnny Podres", "Sandy Koufax", "Claude Osteen"], "c": 2, "w": "Sandy Koufax, at Dodger Stadium, 8-0. Willie Mays and company went hitless."},
 {"id": "dd101", "d": "e", "t": "tf", "q": "Clayton Kershaw’s 2014 no-hitter came against the Giants.", "c": 1, "w": "False. It was the Rockies, 8-0, on June 18. The Giants were spared that one."},
-{"id": "dd102", "d": "e", "t": "mc", "q": "In September 2014 at the Giants’ own park, the Dodgers won by what score?", "o": ["17-0", "11-0", "14-2", "9-0"], "c": 0, "w": "17-0, the Giants’ worst shutout loss since 1906. Zack Greinke even homered."},
+{"id": "dd102", "d": "m", "t": "mc", "q": "In September 2014 at the Giants’ own park, the Dodgers won by what score?", "o": ["17-0", "11-0", "14-2", "9-0"], "c": 0, "w": "17-0, the Giants’ worst shutout loss since 1906. Zack Greinke even homered."},
 {"id": "dd134", "d": "e", "t": "tf", "q": "Since both teams moved west in 1958, the Dodgers have won more than twice as many NL pennants as the Giants.", "c": 0, "w": "True. Through 2025 it is 14 pennants in L.A. to 6 in San Francisco. Read that to a Giants fan."},
 {"id": "dd104", "d": "e", "t": "mc", "q": "Through the 2025 season, how many World Series titles do the Dodgers have?", "o": ["7", "9", "8", "10"], "c": 1, "w": "Nine titles: 1955, 59, 63, 65, 81, 88, 2020, 2024, 2025. The Giants have eight."},
-{"id": "dd105", "d": "e", "t": "tf", "q": "In 2022 the Dodgers beat the Giants 15 times in 19 games.", "c": 0, "w": "True, 15-4. That .789 mark is the Dodgers’ best vs. the Giants since 1900."},
-{"id": "dd106", "d": "e", "t": "tf", "q": "Steve Finley’s 2004 grand slam against the Giants sent the Dodgers to their first playoffs since 1996.", "c": 0, "w": "True. Finley’s slam in a 7-3 win ended a seven-season postseason drought, and the Giants watched."},
+{"id": "dd105", "d": "m", "t": "tf", "q": "In 2022 the Dodgers beat the Giants 15 times in 19 games.", "c": 0, "w": "True, 15-4. That .789 mark is the Dodgers’ best vs. the Giants since 1900."},
+{"id": "dd106", "d": "m", "t": "tf", "q": "Steve Finley’s 2004 grand slam against the Giants sent the Dodgers to their first playoffs since 1996.", "c": 0, "w": "True. Finley’s slam in a 7-3 win ended a seven-season postseason drought, and the Giants watched."},
 {"id": "dd107", "d": "m", "t": "mc", "q": "Which Dodgers pitcher threw a complete game in the 12-1 win that ended the Giants’ 1993 season?", "o": ["Kevin Gross", "Orel Hershiser", "Ramón Martínez", "Tom Candiotti"], "c": 0, "w": "Kevin Gross went the distance on Oct. 3, 1993. He had no-hit the Giants the year before, too."},
 {"id": "dd108", "d": "m", "t": "mc", "q": "What was the final score of Sandy Koufax’s 1963 no-hitter against the Giants?", "o": ["8-0", "1-0", "3-0", "5-0"], "c": 0, "w": "8-0 at Dodger Stadium. Wally Moon homered and Marichal was gone by the 6th."},
 {"id": "dd109", "d": "m", "t": "mc", "q": "Which Giants ace did Koufax outduel in his 1963 no-hitter?", "o": ["Gaylord Perry", "Juan Marichal", "Billy O’Dell", "Jack Sanford"], "c": 1, "w": "Juan Marichal started for San Francisco and was pulled in the 6th. Koufax took it from there."},
@@ -753,7 +891,16 @@ const D=[
 {"id": "dd130", "d": "h", "t": "mc", "q": "Before 2022, when did the Dodgers last win 15 games against the Giants in a season?", "o": ["1953", "1941", "1965", "1988"], "c": 0, "w": "1953, with Brooklyn. Then 2022 went 15-4."},
 {"id": "dd131", "d": "h", "t": "mc", "q": "Who managed the 1934 Dodgers when they beat the Giants and cost them the pennant?", "o": ["Leo Durocher", "Casey Stengel", "Burleigh Grimes", "Wilbert Robinson"], "c": 1, "w": "Casey Stengel, a former Giant himself, managed Brooklyn to an 8-5 win over New York."},
 {"id": "dd132", "d": "h", "t": "mc", "q": "In Erskine’s 1956 no-hitter, who made a diving catch on a liner by Willie Mays?", "o": ["Pee Wee Reese", "Jim Gilliam", "Jackie Robinson", "Gil Hodges"], "c": 2, "w": "Jackie Robinson dove for Mays’s liner at third base in Brooklyn’s 3-0 win."},
-{"id": "dd133", "d": "h", "t": "ms", "q": "Which Dodgers reached base in the 9th-inning rally in Game 5 of the 2021 NLDS? Pick all that apply.", "o": ["Mookie Betts", "Gavin Lux", "Cody Bellinger", "Max Muncy"], "c": [0, 1, 2], "w": "Betts (hit by pitch), Lux and Bellinger (singles). Muncy missed the series injured."},
+{"id": "dd133", "d": "h", "t": "ms", "q": "Which Dodgers reached base in the 9th-inning rally in Game 5 of the 2021 NLDS? Pick all that apply.", "o": ["Mookie Betts", "Gavin Lux", "Cody Bellinger", "Max Muncy"], "c": [0, 1, 2], "w": "Betts (hit by pitch), Lux and Bellinger (singles). Muncy missed the series injured."},,
+{id:"d200",d:"e",t:"tf",q:"Since 1969, the Dodgers have won more NL West titles than the Giants.",c:0,w:"True, and it isn’t close."},
+{id:"d201",d:"e",t:"mc",q:"How many games did the 2022 Dodgers win, a franchise record?",o:["111","106","104","100"],c:0,w:"111 wins. The Giants went 81-81."},
+{id:"d202",d:"m",t:"tf",q:"In 2022 the Dodgers finished 30 games ahead of the .500 Giants.",c:0,w:"True. 111-51 against 81-81."},
+{id:"d203",d:"m",t:"mc",q:"What was the final score of Game 5 of the 2021 NLDS in San Francisco?",o:["Dodgers 2, Giants 1","Dodgers 7, Giants 2","Dodgers 4, Giants 3","Dodgers 9, Giants 2"],c:0,w:"2-1 Dodgers. Season over for the 107-win Giants."},
+{id:"d204",d:"m",t:"mc",q:"What was the score when the Dodgers won Game 2 of the 2021 NLDS?",o:["Dodgers 9, Giants 2","Dodgers 2, Giants 1","Dodgers 5, Giants 4","Dodgers 3, Giants 0"],c:0,w:"9-2, evening the series in San Francisco."},
+{id:"d205",d:"m",t:"tf",q:"In 1966, the Dodgers beat out the Giants for the NL pennant.",c:0,w:"True, by a game and a half."},
+{id:"d206",d:"h",t:"mc",q:"In Game 5 of the 2021 NLDS, who pitched four innings after opener Corey Knebel?",o:["Julio Urías","Walker Buehler","Max Scherzer","Clayton Kershaw"],c:0,w:"Julio Urías, before Kenley Jansen and Max Scherzer finished it."},
+{id:"d207",d:"h",t:"mc",q:"In 1968, Don Drysdale’s scoreless streak survived a bases-loaded hit-by-pitch when the umpire ruled the batter didn’t try to get out of the way. Against which team?",o:["Giants","Cubs","Mets","Cardinals"],c:0,w:"The Giants. Dick Dietz was ruled out of the way, the run didn’t count, and the streak lived."},
+{id:"d208",d:"h",t:"mc",q:"Jerry Reuss no-hit the Giants at Candlestick in 1980. How did their only baserunner reach?",o:["An error","A walk","A hit batter","Catcher’s interference"],c:0,w:"A first-inning error. Otherwise perfect."}
 ];
 const LV={
   mlb:{bank:Q,mix:{e:4,m:4,h:4},need:9,name:'The Majors',team:'Dodger School',code:'LAX',city:'Los Angeles',scene:c=>sMLB(c),
@@ -775,6 +922,9 @@ const LV={
 const DOWN={mlb:'aaa',aaa:'aa',aa:'a',a:'rk'}, UP={rk:'a',a:'aa',aa:'aaa',aaa:'mlb'};
 const WM_DS='M434 24C483 3 525 -23 561 -52C642 -12 745 24 892 24C1414 24 1652 -1000 885 -1105C253 -1192 83 -754 169 -620C255 -486 478 -523 478 -721C194 -676 398 -1136 875 -1004C894 -999 911 -993 928 -986C562 -773 568 -443 510 -232C446 -260 376 -281 292 -277C-78 -260 24 196 434 24ZM300 -166C354 -166 402 -142 457 -110C434 -80 405 -57 364 -44C187 13 159 -166 300 -166ZM657 -160C829 -414 791 -799 1000 -949C1318 -739 1158 -164 888 -115C802 -99 730 -125 657 -160ZM1503 -13C1670 36 1821 -125 1879 -293C1949 -294 1995 -300 2028 -312C2036 -343 2036 -376 2023 -399C1992 -387 1955 -380 1900 -379C1914 -481 1887 -573 1800 -606C1668 -656 1523 -558 1438 -428C1339 -275 1330 -63 1503 -13ZM1588 -414C1625 -351 1697 -313 1775 -299C1740 -224 1675 -164 1607 -177C1520 -195 1533 -322 1588 -414ZM1656 -484C1656 -527 1702 -539 1742 -520C1788 -499 1809 -445 1801 -384C1725 -397 1656 -434 1656 -484ZM2295 20C2460 39 2572 -189 2616 -312C2603 -334 2558 -330 2539 -326C2502 -218 2437 -125 2389 -139C2365 -146 2360 -177 2380 -250C2399 -319 2560 -795 2632 -1026C2595 -1034 2501 -1022 2460 -1001L2318 -542C2303 -580 2274 -601 2232 -601C2155 -601 2026 -541 1936 -290C1875 -119 1924 20 2035 20C2095 20 2147 -7 2205 -84C2211 -28 2238 13 2295 20ZM2100 -319C2141 -431 2214 -508 2253 -492C2293 -475 2280 -428 2247 -309C2247 -309 2247 -309 2247 -309L2227 -243C2198 -170 2157 -126 2116 -126C2074 -126 2059 -208 2100 -319ZM2435 842C2652 806 2726 406 2815 117C3069 -48 3161 -172 3210 -312C3196 -334 3151 -330 3133 -326C3097 -219 3002 -112 2859 -14C2890 -104 3030 -380 3097 -598C3059 -607 2967 -595 2926 -573L2912 -531C2897 -576 2867 -601 2820 -601C2744 -601 2614 -541 2524 -290C2464 -119 2494 20 2606 20C2659 20 2700 8 2739 -23L2707 72C2638 125 2562 191 2491 281C2235 606 2224 876 2435 842ZM2494 614C2432 608 2448 502 2515 405C2574 321 2627 260 2677 214C2600 480 2578 622 2494 614ZM2682 -296C2722 -408 2795 -484 2835 -469C2873 -452 2862 -408 2833 -299L2796 -193C2769 -136 2733 -103 2697 -103C2655 -103 2641 -185 2682 -296ZM3313 24C3556 24 3706 -189 3750 -312C3737 -334 3692 -330 3673 -326C3636 -218 3479 -93 3339 -124C3319 -128 3303 -141 3290 -158C3613 -273 3667 -571 3523 -615C3384 -656 3251 -546 3166 -397C3036 -172 3118 24 3313 24ZM3262 -246C3260 -287 3270 -334 3294 -379C3329 -442 3403 -512 3465 -515C3545 -515 3449 -310 3262 -246ZM3750 -312C3766 -354 3781 -410 3789 -457C3819 -443 3855 -439 3894 -445C3720 -229 3725 20 3894 20C4046 20 4176 -189 4220 -312C4207 -334 4162 -330 4143 -326C4118 -252 4050 -158 3968 -158C3850 -158 3918 -381 4077 -537C4059 -565 3997 -632 3997 -632C3935 -566 3832 -554 3792 -612L3709 -533C3717 -480 3701 -396 3673 -326C3683 -314 3726 -305 3750 -312ZM4836 141C5135 100 5281 -132 5156 -555C5307 -721 5354 -951 5195 -978C5011 -1009 4858 -791 4981 -436C5086 -132 4929 17 4796 28C4602 43 4474 -214 4564 -353C4646 -481 4765 -415 4789 -298C4812 -182 4762 -93 4712 -75C4854 -24 5010 -162 4952 -364C4888 -588 4609 -575 4489 -397C4313 -136 4513 185 4836 141ZM5128 -650C5084 -827 5124 -900 5178 -886C5225 -873 5222 -764 5128 -650ZM5434 20C5664 43 5836 -189 5878 -312C5865 -334 5819 -330 5801 -326C5764 -218 5617 -84 5479 -130C5408 -154 5372 -256 5434 -379C5466 -443 5549 -524 5611 -527C5657 -527 5663 -487 5639 -461C5535 -447 5531 -347 5581 -325C5637 -300 5729 -355 5744 -463C5754 -532 5726 -592 5664 -607C5524 -641 5389 -546 5306 -397C5175 -172 5238 0 5434 20ZM6100 20C6252 3 6363 -189 6405 -312C6392 -334 6347 -330 6328 -326C6291 -218 6241 -150 6179 -149C6146 -148 6144 -193 6178 -256C6236 -362 6314 -463 6286 -543C6260 -617 6141 -628 6010 -491L6175 -1026C6137 -1034 6045 -1022 6004 -1001L5699 13L5860 -4L5941 -266C5997 -423 6045 -463 6084 -446C6137 -422 5990 -230 5978 -105C5971 -31 6018 29 6100 20ZM6439 -13C6606 36 6757 -125 6815 -293C6885 -294 6931 -300 6964 -312C6972 -343 6972 -376 6959 -399C6928 -387 6891 -380 6836 -379C6850 -481 6823 -573 6736 -606C6604 -656 6459 -558 6374 -428C6275 -275 6266 -63 6439 -13ZM6524 -414C6561 -351 6633 -313 6711 -299C6676 -224 6611 -164 6543 -177C6456 -195 6469 -322 6524 -414ZM6592 -484C6592 -527 6638 -539 6678 -520C6724 -499 6745 -445 6737 -384C6661 -397 6592 -434 6592 -484ZM6998 -13C7165 36 7316 -125 7374 -293C7444 -294 7490 -300 7523 -312C7531 -343 7531 -376 7518 -399C7487 -387 7450 -380 7395 -379C7409 -481 7382 -573 7295 -606C7163 -656 7018 -558 6933 -428C6834 -275 6825 -63 6998 -13ZM7083 -414C7120 -351 7192 -313 7270 -299C7235 -224 7170 -164 7102 -177C7015 -195 7028 -322 7083 -414ZM7151 -484C7151 -527 7197 -539 7237 -520C7283 -499 7304 -445 7296 -384C7220 -397 7151 -434 7151 -484ZM7582 20C7696 28 7817 -71 7903 -312C7890 -334 7845 -330 7826 -326C7789 -218 7738 -149 7677 -149C7615 -149 7566 -219 7565 -313V-326C7902 -489 8086 -1006 7903 -1060C7718 -1115 7488 -661 7444 -326C7413 -90 7478 13 7582 20ZM7573 -427C7605 -658 7729 -895 7800 -849C7863 -809 7748 -532 7573 -427Z',WM_AIR='M434 24C483 3 525 -23 561 -52C642 -12 745 24 892 24C1414 24 1652 -1000 885 -1105C253 -1192 83 -754 169 -620C255 -486 478 -523 478 -721C194 -676 398 -1136 875 -1004C894 -999 911 -993 928 -986C562 -773 568 -443 510 -232C446 -260 376 -281 292 -277C-78 -260 24 196 434 24ZM300 -166C354 -166 402 -142 457 -110C434 -80 405 -57 364 -44C187 13 159 -166 300 -166ZM657 -160C829 -414 791 -799 1000 -949C1318 -739 1158 -164 888 -115C802 -99 730 -125 657 -160ZM1503 -13C1670 36 1821 -125 1879 -293C1949 -294 1995 -300 2028 -312C2036 -343 2036 -376 2023 -399C1992 -387 1955 -380 1900 -379C1914 -481 1887 -573 1800 -606C1668 -656 1523 -558 1438 -428C1339 -275 1330 -63 1503 -13ZM1588 -414C1625 -351 1697 -313 1775 -299C1740 -224 1675 -164 1607 -177C1520 -195 1533 -322 1588 -414ZM1656 -484C1656 -527 1702 -539 1742 -520C1788 -499 1809 -445 1801 -384C1725 -397 1656 -434 1656 -484ZM2295 20C2460 39 2572 -189 2616 -312C2603 -334 2558 -330 2539 -326C2502 -218 2437 -125 2389 -139C2365 -146 2360 -177 2380 -250C2399 -319 2560 -795 2632 -1026C2595 -1034 2501 -1022 2460 -1001L2318 -542C2303 -580 2274 -601 2232 -601C2155 -601 2026 -541 1936 -290C1875 -119 1924 20 2035 20C2095 20 2147 -7 2205 -84C2211 -28 2238 13 2295 20ZM2100 -319C2141 -431 2214 -508 2253 -492C2293 -475 2280 -428 2247 -309C2247 -309 2247 -309 2247 -309L2227 -243C2198 -170 2157 -126 2116 -126C2074 -126 2059 -208 2100 -319ZM2435 842C2652 806 2726 406 2815 117C3069 -48 3161 -172 3210 -312C3196 -334 3151 -330 3133 -326C3097 -219 3002 -112 2859 -14C2890 -104 3030 -380 3097 -598C3059 -607 2967 -595 2926 -573L2912 -531C2897 -576 2867 -601 2820 -601C2744 -601 2614 -541 2524 -290C2464 -119 2494 20 2606 20C2659 20 2700 8 2739 -23L2707 72C2638 125 2562 191 2491 281C2235 606 2224 876 2435 842ZM2494 614C2432 608 2448 502 2515 405C2574 321 2627 260 2677 214C2600 480 2578 622 2494 614ZM2682 -296C2722 -408 2795 -484 2835 -469C2873 -452 2862 -408 2833 -299L2796 -193C2769 -136 2733 -103 2697 -103C2655 -103 2641 -185 2682 -296ZM3313 24C3556 24 3706 -189 3750 -312C3737 -334 3692 -330 3673 -326C3636 -218 3479 -93 3339 -124C3319 -128 3303 -141 3290 -158C3613 -273 3667 -571 3523 -615C3384 -656 3251 -546 3166 -397C3036 -172 3118 24 3313 24ZM3262 -246C3260 -287 3270 -334 3294 -379C3329 -442 3403 -512 3465 -515C3545 -515 3449 -310 3262 -246ZM3750 -312C3766 -354 3781 -410 3789 -457C3819 -443 3855 -439 3894 -445C3720 -229 3725 20 3894 20C4046 20 4176 -189 4220 -312C4207 -334 4162 -330 4143 -326C4118 -252 4050 -158 3968 -158C3850 -158 3918 -381 4077 -537C4059 -565 3997 -632 3997 -632C3935 -566 3832 -554 3792 -612L3709 -533C3717 -480 3701 -396 3673 -326C3683 -314 3726 -305 3750 -312ZM4836 141C5135 100 5281 -132 5156 -555C5307 -721 5354 -951 5195 -978C5011 -1009 4858 -791 4981 -436C5086 -132 4929 17 4796 28C4602 43 4474 -214 4564 -353C4646 -481 4765 -415 4789 -298C4812 -182 4762 -93 4712 -75C4854 -24 5010 -162 4952 -364C4888 -588 4609 -575 4489 -397C4313 -136 4513 185 4836 141ZM5128 -650C5084 -827 5124 -900 5178 -886C5225 -873 5222 -764 5128 -650ZM5434 20C5664 43 5836 -189 5878 -312C5865 -334 5819 -330 5801 -326C5764 -218 5617 -84 5479 -130C5408 -154 5372 -256 5434 -379C5466 -443 5549 -524 5611 -527C5657 -527 5663 -487 5639 -461C5535 -447 5531 -347 5581 -325C5637 -300 5729 -355 5744 -463C5754 -532 5726 -592 5664 -607C5524 -641 5389 -546 5306 -397C5175 -172 5238 0 5434 20ZM6100 20C6252 3 6363 -189 6405 -312C6392 -334 6347 -330 6328 -326C6291 -218 6241 -150 6179 -149C6146 -148 6144 -193 6178 -256C6236 -362 6314 -463 6286 -543C6260 -617 6141 -628 6010 -491L6175 -1026C6137 -1034 6045 -1022 6004 -1001L5699 13L5860 -4L5941 -266C5997 -423 6045 -463 6084 -446C6137 -422 5990 -230 5978 -105C5971 -31 6018 29 6100 20ZM6439 -13C6606 36 6757 -125 6815 -293C6885 -294 6931 -300 6964 -312C6972 -343 6972 -376 6959 -399C6928 -387 6891 -380 6836 -379C6850 -481 6823 -573 6736 -606C6604 -656 6459 -558 6374 -428C6275 -275 6266 -63 6439 -13ZM6524 -414C6561 -351 6633 -313 6711 -299C6676 -224 6611 -164 6543 -177C6456 -195 6469 -322 6524 -414ZM6592 -484C6592 -527 6638 -539 6678 -520C6724 -499 6745 -445 6737 -384C6661 -397 6592 -434 6592 -484ZM6998 -13C7165 36 7316 -125 7374 -293C7444 -294 7490 -300 7523 -312C7531 -343 7531 -376 7518 -399C7487 -387 7450 -380 7395 -379C7409 -481 7382 -573 7295 -606C7163 -656 7018 -558 6933 -428C6834 -275 6825 -63 6998 -13ZM7083 -414C7120 -351 7192 -313 7270 -299C7235 -224 7170 -164 7102 -177C7015 -195 7028 -322 7083 -414ZM7151 -484C7151 -527 7197 -539 7237 -520C7283 -499 7304 -445 7296 -384C7220 -397 7151 -434 7151 -484ZM7582 20C7696 28 7817 -71 7903 -312C7890 -334 7845 -330 7826 -326C7789 -218 7738 -149 7677 -149C7615 -149 7566 -219 7565 -313V-326C7902 -489 8086 -1006 7903 -1060C7718 -1115 7488 -661 7444 -326C7413 -90 7478 13 7582 20ZM7573 -427C7605 -658 7729 -895 7800 -849C7863 -809 7748 -532 7573 -427ZM8292 50C8444 97 8595 -4 8711 -158C8733 -44 8799 20 8891 20C9078 20 9173 -189 9217 -312C9204 -334 9159 -330 9140 -326C9105 -219 9022 -103 8935 -110C8881 -110 8882 -213 8959 -453C9064 -779 9174 -921 9263 -934C9243 -983 9094 -1011 8980 -928C8968 -952 8950 -975 8927 -997C8807 -1109 8515 -1006 8300 -706C8123 -459 8024 -33 8292 50ZM8411 -103C8285 -132 8323 -417 8453 -615C8603 -843 8780 -960 8855 -915C8935 -867 8788 -607 8623 -612C8658 -555 8702 -528 8748 -523C8732 -472 8720 -423 8713 -377C8610 -201 8501 -82 8411 -103ZM9204 20C9355 32 9459 -189 9501 -312C9488 -334 9442 -330 9424 -326C9388 -218 9334 -131 9281 -139C9257 -143 9241 -173 9258 -236C9276 -305 9312 -367 9385 -598C9347 -607 9254 -595 9213 -573C9213 -573 9124 -284 9108 -227C9067 -83 9103 12 9204 20ZM9316 -911C9335 -898 9345 -882 9349 -867C9186 -826 9234 -650 9385 -693C9513 -729 9501 -949 9316 -911ZM9501 -312C9517 -354 9532 -410 9540 -457C9570 -443 9606 -439 9645 -445C9471 -229 9476 20 9645 20C9797 20 9927 -189 9971 -312C9958 -334 9913 -330 9894 -326C9869 -252 9801 -158 9719 -158C9601 -158 9669 -381 9828 -537C9810 -565 9748 -632 9748 -632C9686 -566 9583 -554 9543 -612L9460 -533C9468 -480 9452 -396 9424 -326C9434 -314 9477 -305 9501 -312Z';
 const NAMES={e:'Easy',m:'Medium',h:'Hard'};
+/* Daily Dodger mixes every level, so its tag says which level a question comes from */
+const LVS={rk:'Rookie',a:'Single-A',aa:'Double-A',aaa:'Triple-A',mlb:'Majors'};let QLV=null;
+const tagFor=q=>{if(!S.daily)return NAMES[q.d];if(!QLV){QLV={};for(const k in LV)LV[k].bank.forEach(x=>QLV[x.id]=k)}return `${LVS[QLV[q.id]]||''} · ${NAMES[q.d]}`};
 const app=document.getElementById('app'), hdr=document.getElementById('hdr');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -836,13 +986,16 @@ function fxStep(){const d=window.devicePixelRatio||1;fc.clearRect(0,0,fx.width,f
 function fireworks(cols,times=5){for(let i=0;i<times;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.35),60,cols,11),i*260)}
 function pop(text,cls='',y){if(RM)return;const el=document.createElement('div');el.className='pop '+cls;el.textContent=text;if(y!=null)el.style.top=y+'px';fxl.appendChild(el);
   const a=el.animate([{transform:'translate(-50%,-50%) scale(.2) rotate(-8deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(-3deg)',opacity:1,offset:.3},{transform:'translate(-50%,-50%) scale(1) rotate(-3deg)',opacity:1,offset:.7},{transform:'translate(-50%,-90%) scale(1) rotate(-3deg)',opacity:0}],{duration:1150,easing:'ease-out'});a.onfinish=()=>el.remove()}
+/* answer stamps sit in the question card's top corner, clear of the scoreboard, and fade fast */
+function cornerPop(text,cls=''){const c=app.querySelector('.card'),r=c?c.getBoundingClientRect():{right:innerWidth-12,top:90};if(RM)return [r.right-40,r.top+20];
+  const el=document.createElement('div');el.className='pop corner '+cls;el.textContent=text;el.style.right=Math.max(6,innerWidth-r.right+4)+'px';el.style.top=Math.max(4,r.top-10)+'px';fxl.appendChild(el);
+  el.animate([{transform:'scale(.3) rotate(-12deg)',opacity:0},{transform:'scale(1.12) rotate(-6deg)',opacity:1,offset:.22},{transform:'scale(1) rotate(-6deg)',opacity:1,offset:.6},{transform:'translateY(-10px) scale(.96) rotate(-6deg)',opacity:0}],{duration:720,easing:'ease-out'}).onfinish=()=>el.remove();
+  return [r.right-50,r.top+18]}
 function flash(col){if(RM)return;const el=document.createElement('div');el.className='flash';el.style.background=`radial-gradient(ellipse at center,transparent 35%,${col} 100%)`;fxl.appendChild(el);el.animate([{opacity:0},{opacity:1,offset:.2},{opacity:0}],{duration:650}).onfinish=()=>el.remove()}
 function flyBall(x,y){if(RM)return;const b=document.createElement('div');b.className='flyball';b.style.left=x+'px';b.style.top=y+'px';fxl.appendChild(b);const dx=innerWidth-x+80,dy=-y-100;
   b.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.45}px,${dy*1.1}px) scale(1.4) rotate(360deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.5) rotate(720deg)`}],{duration:950,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>b.remove()}
 const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
-function countUp(el,to){if(RM||!to){el.textContent=el.dataset.final;return}const t0=performance.now(),dur=1000;let shown=0;el.textContent=0+el.dataset.rest;
-  const step=t=>{if(!el.isConnected)return;const n=Math.min(to,Math.floor((t-t0)/dur*(to+1)));if(n>shown){shown=n;el.textContent=n+el.dataset.rest;sfx.tick()}if(n<to)requestAnimationFrame(step);else el.textContent=el.dataset.final};requestAnimationFrame(step);
-  setTimeout(()=>{if(el.isConnected)el.textContent=el.dataset.final},dur+400)}
+function countUp(el,to){el.textContent=el.dataset.final;if(RM)return;el.classList.remove('slam');void el.offsetWidth;el.classList.add('slam');setTimeout(()=>sfx.tick(),120)}
 function afterScore(win){const el=document.getElementById('sc');if(el)countUp(el,parseInt(el.dataset.final,10));
   setTimeout(()=>{if(win){(S.lv==='mlb'?org.grad:org.promote)();noise(2.2,{vol:.18,f:1000,q:.4,at:.3});fireworks(FXC[S.lv],6)}else{sfx.wrong();setTimeout(org.down,500)}},RM?0:950);setTimeout(()=>sfx.stamp(),1150)}
 document.addEventListener('pointermove',e=>{if(S.view!=='home'||RM)return;const dx=e.clientX/innerWidth-.5,dy=e.clientY/innerHeight-.5;document.querySelectorAll('.px').forEach(g=>{const d=+g.dataset.d;g.style.transform=`translate(${(-dx*d).toFixed(1)}px,${(-dy*d*.5).toFixed(1)}px)`})});
@@ -1089,10 +1242,10 @@ function boarding(from,to,up){
 /* ---------- QUIZ ENGINE ---------- */
 /* Questions about the same moment share a topic: one exam never asks two of them, so one cannot give away another. */
 const TOPICS={
-  gibson88:'h2 m139 m140',brook55:'h7 m122 m130',jackie47:'m15 m103',ws2024:'m13 m100 m114',ws2025:'m113 m138',koufaxnh:'h4 m119',lasorda:'m118 m127',kershawcy:'m110 m111',roy:'m107 m135 m142',fernando:'h5 m4',retired:'e4 m6',wills62:'m121 m143',stadium:'m2 m12 m134',alston:'m125 m126',
-  decoy:'g4 g16 g18 g105 g112',organ:'g111 g122',walkup:'g124 g125 g126',
-  finley04:'d1 d15 dd106',nlds21:'d2 d5 d6 d7 d16 dd112 dd116 dd133',muncy19:'d3 d11',titles:'d4 dd104 dd111 dd134',y1993:'d8 d13 dd107 dd118 dd125 dd126',koufax63:'dd100 dd108 dd109 dd119',nohit:'dd121 dd122 dd123 dd124',erskine56:'dd115 dd132',y2014:'dd102 dd110',y1959:'dd113 dd128 dd129',y1965:'d12 dd114 dd127',y1934:'dd117 dd131',y2022:'dd105 dd130',
-  t1951:'r1 r6 r7 r8 r13 r106 r107 r118 r119',y2021:'r12 r102 r113 r114',nldsg21:'r105 r115 r116',bonds:'r15 r100 r127 r128 r131',y1958:'r5 r9 r121 r122',y1962:'r10 r11 r108 r109 r123',y1982:'r14 r111 r126',y1954:'r103 r118 r120',y1971:'r110 r118 r124',tauch21:'r104 r130'};
+  gibson88:'h2 m139 m140 m3 m132 g123 q228',brook55:'h7 m122 m130',jackie47:'m15 m103 e4 q203',ws2024:'m13 m100 m114 g203 g204',ws2025:'m113 m138',koufaxnh:'h4 m119',lasorda:'m118 m127',kershawcy:'m110 m111',roy:'m107 m135 m142',fernando:'h5 m4 m105 m106 g129 m149',retired:'e4 m6',wills62:'m121 m143',stadium:'m2 m12 m134',alston:'m125 m126',
+  decoy:'g4 g16 g18 g105 g112',jarrin:'m128 m151 g115 g129',ohtani5050:'m7 g19',ohtani25:'g206 q222',ippei:'g205 q215',hersh88:'h3 m129 q211 q212',drysdale:'q211 d207',kershawnh:'q221 dd101',ws65:'q209 d12',ws59:'q208 h11',ws2017:'q205 g142',muncy18:'q225 q210',owners:'q229 q230 m10',mon81:'q213 q214',bums:'q206 m14',numbers:'q200 q201 q207 g202 g108',bochy:'r202 r207 r208 r209 r200',posey:'r132 r214',marichal:'r16 r220 r218',y1989:'r212 r213',mays:'r3 r203 r205',bondsc:'r204 t19',y2022:'d201 d202 dd105 dd130',organ:'g111 g122 g213',walkup:'g124 g125 g126',
+  finley04:'d1 d15 dd106',nlds21:'d2 d5 d6 d7 d16 dd112 dd116 dd133 r105 r115 r116 d203 d204 d206',muncy19:'d3 d11',titles:'d4 dd104 dd111 dd134 r4',y1993:'d8 d13 dd107 dd118 dd125 dd126',koufax63:'dd100 dd108 dd109 dd119',nohit:'dd121 dd122 dd123 dd124',erskine56:'dd115 dd132',y2014:'dd102 dd110',y1959:'dd113 dd128 dd129',y1965:'d12 dd114 dd127',y1934:'dd117 dd131',
+  t1951:'r1 r6 r7 r8 r13 r106 r107 r118 r119',y2021:'r102 r114 d5 d200',bonds:'r15 r100 r127 r128 r131',y1958:'r5 r9 r121 r122',y1962:'r10 r11 r108 r109 r123',y1982:'r14 r111 r126',y1954:'r103 r118 r120',y1971:'r110 r118 r124',tauch21:'r104 r130'};
 const TOPIC={};for(const t in TOPICS)TOPICS[t].split(' ').forEach(id=>(TOPIC[id]=TOPIC[id]||[]).push(t));
 function build(lv){
   const L=LV[lv];let seen=store.get('ds-seen',[]);const out={},used=new Set();
@@ -1113,11 +1266,17 @@ function build(lv){
     const order=shuf(q.o.map((_,i)=>i));return {...q,o:order.map(i=>q.o[i]),map:order};
   });
 }
+/* review list: what you picked next to the right answer */
+function recapHtml(){const P=S.picks||[];return `<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>{const a=S.ans[i],right=correctSet(q).map(k=>q.o[k]).join(', '),p=P[i];
+  return `<li><span class="${a==null?'s':a?'y':'n'}">${a==null?'–':a?'✓':'✗'}</span><span>${esc(q.q)}${a==null?'':a?`<em><b>YOU</b>${esc(right)}</em>`:`<i class="you"><b>YOU</b>${p&&p.length?esc(p.join(', ')):'No answer'}</i><em><b>ANSWER</b>${esc(right)}</em>`}</span></li>`}).join('')}</ul></details>`}
 const correctSet=q=>{const c=Array.isArray(q.c)?q.c:[q.c];return q.map.map((orig,i)=>c.includes(orig)?i:-1).filter(i=>i>=0)};
 const score=()=>S.ans.filter(Boolean).length;
 const mini=html=>html.replace('class="scene ','class="scene mini ');
 /* The slide-in on button bars is decoration only: once it should be over, pin the bars in place even if the animation stalled. */
-function settleDocks(){const ds=[...app.querySelectorAll('.dock')];if(ds.length)setTimeout(()=>ds.forEach(d=>{if(d.isConnected){d.style.animation='none';d.style.opacity='1';d.style.transform='none'}}),450)}
+let dockRO=null;
+function padDock(){if(dockRO){dockRO.disconnect();dockRO=null}const d=app.querySelector('.dock.cta'),w=d&&d.closest('.wrap');if(!w)return;
+  const fit=()=>{if(d.isConnected)w.style.paddingBottom=(d.offsetHeight+28)+'px'};fit();if(window.ResizeObserver){dockRO=new ResizeObserver(fit);dockRO.observe(d)}}
+function settleDocks(){padDock();const ds=[...app.querySelectorAll('.dock')];if(ds.length)setTimeout(()=>ds.forEach(d=>{if(d.isConnected){d.style.animation='none';d.style.opacity='1';d.style.transform='none'}}),450)}
 function go(v){S.view=v;render();window.scrollTo(0,0)}
 const cta=(btns,extra='',cls='')=>`<div class="dock cta"><div class="next ${cls}">${btns}</div>${extra}</div>`;
 const BACK={
@@ -1130,10 +1289,10 @@ const BACK={
     aaa:'Back in Burbank and one phone call from the show again. Know your gossip: 4 of 5 earns the call-up.',
     mlb:'Your second shot at the big leagues. The crowd remembers you. Get 9 of 12 to stick this time and graduate from Dodger School.'}};
 function introFor(lv,up){const seen=store.get('ds-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
-function startQuiz(lv){S.daily=null;S.held=null;S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.sel=[];S.locked=false;S.streak=0;S.graded=false;S.pending=null;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome','fork'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');document.body.classList.toggle('board-v',S.view==='board');({board,signin,draft,welcome,fork,home,quiz,result,flight,minors}[S.view]||home)();settleDocks();saveState()}
-function saveState(){if(['signin','draft','welcome','fork','board'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
-function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name','ds-daily']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+function startQuiz(lv){S.daily=null;S.held=null;S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.picks=[];S.sel=[];S.locked=false;S.streak=0;S.graded=false;S.pending=null;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
+function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome','fork'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');document.body.classList.toggle('board-v',S.view==='board');document.body.classList.toggle('calm',['result','flight','board','trophy','derby'].includes(S.view));({board,signin,draft,welcome,fork,home,quiz,result,flight,minors,trophy,derby}[S.view]||home)();settleDocks();saveState()}
+function saveState(){if(['signin','draft','welcome','fork','board','trophy','derby'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
+function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name','ds-daily','ds-grad','ds-relics','ds-aka','ds-derby']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'draft',lv:'rk',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,minors:null,trips:0,flight:null}}
 function confirmReset(row,yes){sfx.click();row.outerHTML=`<div class="sure" id="sure" role="alertdialog" aria-labelledby="sq"><p id="sq"><b>Are you sure?</b> This erases your levels and resets your flights to the minors. Your name stays.</p><div class="row"><button class="btn" id="sy">Yes, start over</button><button class="btn ghost" id="sn2">Cancel</button></div></div>`;
   const box=document.getElementById('sure');box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});document.getElementById('sy').onclick=()=>{sfx.charge();yes()};document.getElementById('sn2').onclick=()=>{sfx.click();render()}}
@@ -1165,6 +1324,7 @@ function signin(){
   const f=document.getElementById('sf'),n=document.getElementById('sn');
   setTimeout(()=>n.focus({preventScroll:true}),300);
   f.onsubmit=e=>{e.preventDefault();const v=n.value.trim().replace(/\s+/g,' ');if(!v){document.getElementById('se').textContent='Scouts can’t draft a blank line. Add your name.';n.focus();sfx.wrong();return}
+    if(S.name&&pkey(S.name)!==pkey(v)){const aka=store.get('ds-aka',[]);if(!aka.includes(pkey(S.name)))store.set('ds-aka',aka.concat(pkey(S.name)).slice(-6));const d=dget();if(d.pend){d.pend.player=v;store.set('ds-daily',d)}}
     S.name=v;store.set('ds-name',v);sfx.click();go('draft')};
 }
 function draft(){
@@ -1194,18 +1354,20 @@ function draft(){
 function home(){
   dLeave();dSubmit();hdr.textContent='How to play';
   const saved=store.get('ds-lv','rk'),cont=LV[saved]&&saved!=='rk'?saved:null,pd=S.pending,mid=S.quiz.length&&S.graded===false&&LV[S.lv];
+  const grad=isGrad(),lap=cont&&cont!=='mlb'||pd||mid;
   const back=(S.trips?`<p class="note">Welcome back. Flights to the minors so far: ${S.trips}.</p>`:'');
   const fly='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5v-2L13 8V3.5a1.5 1.5 0 0 0-3 0V8l-8 4.5v2l8-2.5V18l-2.5 1.8V21l4-1 4 1v-1.2L13 18v-6z" fill="currentColor"/></svg>';
   const main=pd&&pd.bp?'<button class="btn pulse" id="hbp">Back to batting practice</button>'
     :pd&&LV[pd.to]?`<button class="btn pulse" id="hfly">${fly}Fly to ${esc(LV[pd.to].city)}</button>`
     :mid?`<button class="btn pulse" id="hres">Back to ${LV[S.lv].name}</button>`
+    :grad&&!lap?`<button class="btn pulse" id="htr">Enter the Trophy Room</button>`
     :cont?`<button class="btn pulse" id="cont">Back to ${LV[cont].name}</button>`:`<button class="btn pulse" id="go">Report to Rookie Ball</button>`;
   const started=cont||pd||mid||S.trips;
   const who=S.name?`<p class="who">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'';
   app.innerHTML=sMLB().replace('class="scene ','class="scene hero ').replace('xMidYMid slice','xMidYMax slice')+`<div class="wrap"><div class="home">
-    <div><h1>Welcome to the organization, <span class="nm">${esc(S.name?S.name.split(' ')[0]:'rookie')}</span></h1>${dailyCard()}
-    <p class="lede">You’re five stops from a Major League debut. Here’s how the climb works.</p>
-    ${back}<div class="row hgo">${main}</div>${started?`<div class="row" id="sorow"><button class="btn ghost" id="so">Start over in Rookie Ball</button></div>`:''}</div>
+    <div><h1>${grad?'Welcome back, graduate':'Welcome to the organization'}, <span class="nm">${esc(S.name?S.name.split(' ')[0]:'rookie')}</span></h1>${dailyCard()}
+    <p class="lede">${grad?(lap?'Your diploma is on the wall and you’re climbing again. The Trophy Room stays open the whole way.':'You made it from Rookie Ball to the Majors. Your Trophy Room is open, or run the climb again for fun.'):'You’re five stops from a Major League debut. Here’s how the climb works.'}</p>
+    ${grad?'':back}<div class="row hgo">${main}</div>${grad?`<div class="row" id="sorow">${lap?'<button class="btn ghost" id="htr">Trophy Room</button>':'<button class="btn ghost" id="again2">Climb again from Rookie Ball</button>'}</div>`:started?`<div class="row" id="sorow"><button class="btn ghost" id="so">Start over in Rookie Ball</button></div>`:''}</div>
     <ol class="howto">
       <li><b>1</b><span><strong>Start in Rookie Ball.</strong> Every minor league level is ${total('rk')} questions. Get ${LV.rk.need} right to earn a promotion.</span></li>
       <li><b>2</b><span><strong>Collect your certificates.</strong> Each promotion comes with one in your name. Share it or save it.</span></li>
@@ -1221,6 +1383,8 @@ function home(){
   hdr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hdr.onclick()}};
   on('dly',openDaily);
   on('go',()=>{sfx.charge();startQuiz('rk')});
+  on('htr',()=>{sfx.charge();go('trophy')});
+  on('again2',()=>{sfx.charge();S.trips=0;startQuiz('rk')});
   on('cont',()=>{sfx.charge();startQuiz(cont)});
   on('hres',()=>{sfx.charge();S.enter=true;go('quiz')});
   on('hbp',()=>{sfx.click();freshBP();go('minors')});
@@ -1254,7 +1418,7 @@ function quiz(){
   app.innerHTML=mini(L.scene())+`<div class="wrap">
     <div class="board"><div><small>Question</small><b>${S.i+1}/${N}</b></div><div class="${bp==='c'?'bump':''}"><small>Correct</small><b>${right}</b></div><div class="${bp==='m'?'bump':''}"><small>Misses</small><b>${wrong}</b></div>${S.daily?`<div><small>${S.daily.practice?'Practice':'Today'}</small><b class="lvl">${S.daily.practice?'–':+S.daily.date.slice(5,7)+'/'+ +S.daily.date.slice(8)}</b></div>`:`<div><small>Need</small><b class="lvl">${L.need}</b></div>`}<div class="${heat} ${bp==='c'?'bump':''}"><small>${sl}</small><b>${st}</b></div></div>
     <div class="bar"><i style="width:${(S.i+(S.locked?1:0))/N*100}%"></i></div>
-    <div class="card ${S.enter?'enter':''} ${S.locked?(got?'hit':'miss'):''}"><span class="tag ${q.d}">${NAMES[q.d]}</span><span class="hint">${hint}</span>
+    <div class="card ${S.enter?'enter':''} ${S.locked?(got?'hit':'miss'):''}"><div class="qhead"><span class="tag ${q.d}">${tagFor(q)}</span><span class="hint">${hint}</span></div>
     <p class="q">${esc(q.q)}</p><div class="opts ${q.t==='tf'?'tf':''} ${S.locked?'done':''}">${optHtml}</div></div>${fb}</div>`;
   S.enter=false;S.bump='';
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
@@ -1270,11 +1434,11 @@ function choose(i,el){
 }
 function lock(){
   const ok=correctSet(S.quiz[S.i]),got=S.sel.length===ok.length&&S.sel.every(i=>ok.includes(i));
-  S.ans[S.i]=got;S.locked=true;dSaveRun();S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
-  const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak,bd=app.querySelector('.board'),br=bd?bd.getBoundingClientRect():null,py=br&&br.bottom>0?Math.max(36,br.top+br.height/2):48;
-  if(got){sfx[st>=3?'hot':'right']();burst(innerWidth/2,py,st>=3?70:36,FXC[S.lv],7,.03);flyBall(x,y);flash('#f6c34366');
-    pop(st>=5?'HOME RUN!':st>=3?'ON FIRE!':pick(['SAFE!','BASE HIT!','NICE!','GOT IT!']),st>=3?'hot':'',py);if(st>=5)[.25,.75].forEach((k,i)=>setTimeout(()=>burst(innerWidth*k,py,50,FXC[S.lv],8,.03),200+i*180))}
-  else{sfx.wrong();flash('#E03A3E77');pop(pick(['STEE-RIKE!','YER OUT!','WHIFF!']),'bad',py)}
+  S.picks=S.picks||[];S.picks[S.i]=S.sel.map(i=>S.quiz[S.i].o[i]);S.ans[S.i]=got;S.locked=true;dSaveRun();S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
+  const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak,cols=FXC[S.lv]||FXC.mlb;
+  if(got){sfx[st>=3?'hot':'right']();flyBall(x,y);flash('#f6c34366');
+    const [px,py]=cornerPop(st>=5?'HOME RUN!':st>=3?'ON FIRE!':pick(['SAFE!','BASE HIT!','NICE!','GOT IT!']),st>=3?'hot':'');burst(px,py,st>=3?50:28,cols,6,.035);if(st>=5)setTimeout(()=>burst(px,py,40,cols,8,.035),200)}
+  else{sfx.wrong();flash('#E03A3E77');cornerPop(pick(['STEE-RIKE!','YER OUT!','WHIFF!']),'bad')}
 }
 function next(){
   if(S.busy)return;S.busy=true;sfx.click();
@@ -1286,11 +1450,11 @@ function result(){
   if(S.daily)return dailyResult();
   const L=LV[S.lv],N=S.quiz.length,s=score(),pass=s>=L.need;
   if(!S.graded){S.graded=true;
-    if(pass){if(UP[S.lv]){store.set('ds-lv',UP[S.lv]);S.pending={to:UP[S.lv],up:true}}else S.pending=null}
+    if(pass){if(UP[S.lv]){store.set('ds-lv',UP[S.lv]);S.pending={to:UP[S.lv],up:true}}else{S.pending=null;S.newGrad=!isGrad();store.set('ds-grad',{day:today(),s,N})}}
     else if(S.lv==='rk'){S.pending={bp:true};S.minors={n:0,hits:0,log:[]}}
     else{S.trips++;store.set('ds-lv',DOWN[S.lv]);S.pending={to:DOWN[S.lv],up:false}}
     saveState()}
-  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]?'y':'n'}">${S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
+  const recap=recapHtml();
   if(pass)return passed(L,s,N,recap);
   if(S.lv==='rk'){
     hdr.textContent='Backfields';
@@ -1312,7 +1476,7 @@ function passed(L,s,N,recap){
   const top=S.lv==='mlb',to=UP[S.lv];
   hdr.textContent=top?'Graduated':`${L.name} passed`;
   const head=top?'You climbed all the way. Congratulations, you graduated from Dodger School.':S.lv==='aa'?'Payback complete. Go tell a Giants fan.':S.lv==='a'?'You survived Rivalry Week. A Giants fan somewhere is smiling.':`You passed ${L.name}!`;
-  const after=top?`<div id="shr"></div><div class="row subrow"><button class="btn ghost" id="again">Climb again from Rookie Ball</button></div>`
+  const after=top?`<div id="shr"></div><p class="grad-note">${S.newGrad?'New! ':''}Trophy Room unlocked</p><div class="row subrow acts"><button class="btn pulse" id="troom">Enter the Trophy Room</button><button class="btn ghost" id="again">Climb again</button></div>`
     :`<div class="row acts"><button class="btn share" id="share"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Share it</button><button class="btn alt" id="save">Download certificate</button></div><p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>
       <h3 class="promo">${to==='mlb'?'Called up to the Majors!':`Promoted to ${LV[to].name}!`}</h3>
       <p class="lede">The ${esc(L.team)} are sad to see you go. Your flight to ${esc(LV[to].city)} is boarding.</p>
@@ -1326,6 +1490,7 @@ function passed(L,s,N,recap){
   if(phoneShare()){const sv=document.getElementById('save');if(sv)sv.remove()}
   else document.getElementById('save').onclick=()=>save(L);
   document.getElementById('share').onclick=()=>share(L,s,N);
+  const tr=document.getElementById('troom');if(tr)tr.onclick=()=>{sfx.charge();go('trophy')};
   const ag=document.getElementById('again');if(ag)ag.onclick=()=>{sfx.charge();S.trips=0;startQuiz('rk')};
   const fl=document.getElementById('fly');if(fl)fl.onclick=()=>{S.flight={to,up:true};go('flight')};
   afterScore(true);
@@ -1368,15 +1533,13 @@ function dailyIds(date){
 const qById=id=>dAll().find(q=>q.id===id);
 function prepQ(q,r){if(q.t==='tf')return {...q,o:['True','False'],map:[0,1]};const o=q.o.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {...q,o:o.map(i=>q.o[i]),map:o}}
 function dailyQuiz(date){const r=srng(date+'/opts');return dailyIds(date).map(id=>prepQ(qById(id),r))}
-function practiceQuiz(date){const skip=new Set(dailyIds(date)),all=dAll().filter(q=>!skip.has(q.id)),used=new Set();
-  return DMIX.map(d=>{const q=pick(all.filter(q=>q.d===d&&!used.has(q.id)));used.add(q.id);return prepQ(q,Math.random)})}
 const dget=()=>store.get('ds-daily',{});
 function dStreak(){const d=dget();if(!d.last)return 0;return dnum(today())-dnum(d.last)<=1?(d.streak||0):0}
-function dSaveRun(){if(!S.daily||S.daily.practice)return;const d=dget();if(d.done===S.daily.date)return;d.run={date:S.daily.date,ans:S.ans.slice()};store.set('ds-daily',d)}
+function dSaveRun(){if(!S.daily||S.daily.practice)return;const d=dget();if(d.done===S.daily.date)return;d.run={date:S.daily.date,ans:S.ans.slice(),picks:(S.picks||[]).slice()};store.set('ds-daily',d)}
 function dRecord(){const t=S.daily.date,d=dget();if(d.done===t)return d;const sc=S.ans.filter(Boolean).length;
   d.streak=d.last&&dnum(t)-dnum(d.last)===1?(d.streak||0)+1:1;d.last=t;d.done=t;d.best=Math.max(d.best||0,d.streak);
   d.hist={...(d.hist||{}),[t]:sc};const ks=Object.keys(d.hist).sort();while(ks.length>60)delete d.hist[ks.shift()];
-  d.run={date:t,ans:S.ans.slice()};d.pend={player:S.name,day:t,answers:S.ans.map(Boolean)};store.set('ds-daily',d);dSubmit();return d}
+  d.run={date:t,ans:S.ans.slice(),picks:(S.picks||[]).slice()};d.pend={player:S.name,day:t,answers:S.ans.map(Boolean)};store.set('ds-daily',d);dSubmit();return d}
 /* the climb skips questions you have already met, so today's five count as seen there too */
 function dMarkSeen(){const s=store.get('ds-seen',[]),add=S.quiz.map(q=>q.id).filter(id=>!s.includes(id));if(add.length)store.set('ds-seen',s.concat(add))}
 /* starting a daily round parks any level exam in progress; home brings it back */
@@ -1384,13 +1547,12 @@ function dPark(){if(!S.daily&&S.quiz.length&&S.graded===false)S.held={quiz:S.qui
 function dLeave(){if(!S.daily)return;S.daily=null;const h=S.held;S.held=null;
   if(h){S.quiz=h.quiz;S.i=h.i;S.ans=h.ans;S.streak=h.streak;S.lv=h.lv;S.graded=false}else{S.quiz=[];S.ans=[];S.i=0}
   S.sel=[];S.locked=false;S.fbText='';S.enter=true}
-function dReset(){S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false}
-function startDaily(practice){const t=today();dPark();dReset();
-  if(practice){S.daily={date:t,practice:true};S.quiz=practiceQuiz(t);S.i=0;S.ans=[];return go('quiz')}
+function dReset(){S.picks=[];S.sel=[];S.locked=false;S.streak=0;S.fbText='';S.enter=true;S.busy=false}
+function startDaily(){const t=today();dPark();dReset();
   loadToday(t,true);
-  const d=dget(),run=d.run&&d.run.date===t?d.run:{ans:[]};S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=run.ans.slice(0,S.quiz.length);S.i=Math.min(S.ans.length,S.quiz.length-1);
+  const d=dget(),run=d.run&&d.run.date===t?d.run:{ans:[]};S.daily={date:t};S.quiz=dailyQuiz(t);S.ans=run.ans.slice(0,S.quiz.length);S.picks=(run.picks||[]).slice();S.i=Math.min(S.ans.length,S.quiz.length-1);
   go(S.ans.length>=S.quiz.length?'result':'quiz')}
-function showDaily(){const t=today(),d=dget();dPark();dReset();S.daily={date:t,seen:true};S.quiz=dailyQuiz(t);S.ans=(d.run&&d.run.date===t?d.run.ans:[]).slice();S.i=S.quiz.length-1;go('result')}
+function showDaily(){const t=today(),d=dget();dPark();dReset();S.daily={date:t,seen:true};S.quiz=dailyQuiz(t);S.ans=(d.run&&d.run.date===t?d.run.ans:[]).slice();S.picks=(d.run&&d.run.date===t&&d.run.picks||[]).slice();S.i=S.quiz.length-1;go('result')}
 const openDaily=()=>{if(dget().done===today()){sfx.click();showDaily()}else{sfx.charge();startDaily(false)}};
 const dIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 4.6c2 2.1 2.6 4.7 2.1 7.4-.4 2.4-1.5 4.4-3.2 6M16.8 4.6c-2 2.1-2.6 4.7-2.1 7.4.4 2.4 1.5 4.4 3.2 6" fill="none" stroke="#E03A3E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.6 1.4"/></svg>`;
 const okIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1404,16 +1566,16 @@ function yesterday(){const y=dstr(dnum(today())-1),d=dget(),sc=d.hist&&d.hist[y]
 function dailyResult(){
   const N=S.quiz.length,s=score(),pr=S.daily.practice,d=pr?dget():dRecord(),st=pr?dStreak():d.streak,t=S.daily.date;
   hdr.textContent=pr?'Practice round':'Daily Dodger';
-  const recap=`<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>`<li><span class="${S.ans[i]==null?'s':S.ans[i]?'y':'n'}">${S.ans[i]==null?'–':S.ans[i]?'✓':'✗'}</span><span>${esc(q.q)}</span></li>`).join('')}</ul></details>`;
+  const recap=recapHtml();
   const head=pr?`Practice: ${s} of ${N}.`:`You got ${s} of ${N} today.`,more=pr?`No score for practice. ${d.done===today()?`Today’s Daily Dodger: ${d.hist[d.done]}/5.`:'Today’s scored Daily Dodger is still waiting on the home screen.'}`:'Come back tomorrow for five new questions.';
   app.innerHTML=`<div class="res dres">`+mini(sMLB())+`<div class="wrap docked"><div class="scorerow"><div class="big ${s>=4?'win':''}" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
     <p class="lede">${more}${pr?'':` <b class="dstreak">${st}-day streak${st>1&&st>=(d.best||0)?', your best yet':''}.</b>`}${!pr&&d.taken===t?' <span class="warn">Someone named '+esc(S.name)+' already posted today, so this score stays on your phone.</span>':''}</p>${pr?'':`<div class="cardpv brd" id="cpv"></div>`}
-    <div class="row acts dacts">${pr?'':`<button class="btn share" id="share">${SHARE_I}Share it</button>`}<button class="btn ghost" id="prac">Extra BP (no score)</button></div>
+    <div class="row acts dacts">${pr?'':`<button class="btn share" id="share">${SHARE_I}Share it</button>`}<button class="btn ghost" id="prac">Home Run Derby</button></div>
     <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${recap}${yesterday()}${cta('<button class="btn pulse" id="hm">Back to the clubhouse</button>')}</div></div>`;
   if(!pr){const card={kicker:'Daily Dodger',big:`${s}/${N}`,sub:st>1?`${st}-day streak`:'Day 1 of a new streak',file:'daily-'+t,day:t};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Dodger share card');
     const cpv=document.getElementById('cpv');if(online())boardTabs(cpv,[['card','My card'],['today','Everyone today'],['streaks','Streaks']],S.ans);else cpv.appendChild(cardCv);
     document.getElementById('share').onclick=()=>shareCard(card,`Daily Dodger at Dodger School: ${s}/${N}${st>1?`, ${st}-day streak`:''}. Same 5 questions for everyone today. ${SITE}`)}
-  document.getElementById('prac').onclick=()=>{sfx.charge();startDaily(true)};
+  document.getElementById('prac').onclick=()=>{sfx.charge();derbyNew();go('derby')};
   document.getElementById('hm').onclick=()=>{sfx.click();dLeave();go('fork')};
   if(S.daily.seen){const el=document.getElementById('sc');el.textContent=el.dataset.final;return}
   S.daily.seen=true;dMarkSeen();saveState();const el=document.getElementById('sc');countUp(el,s);
@@ -1426,12 +1588,15 @@ const DEMO=!!window.claude;/* the claude.ai preview cannot reach other sites: it
 const online=()=>DEMO||!!(SB.url&&SB.key);
 const short=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?`${w[0]} ${w[w.length-1][0].toUpperCase()}.`:w[0]};
 const pkey=n=>String(n||'').trim().replace(/\s+/g,' ').toLowerCase();
+/* after a rename, rows posted under an earlier name are still yours and show your current name */
+const isMe=n=>{const k=pkey(n);return k===pkey(S.name)||store.get('ds-aka',[]).includes(k)};
+const shown=x=>isMe(x.player)?S.name:x.player;
 async function sb(path,opt={}){if(!SB.url||!SB.key)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
   try{const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('sb_')?{}:{Authorization:'Bearer '+SB.key}),'Content-Type':'application/json',...(opt.headers||{})}});
     if(!r.ok)return {err:r.status};const tx=await r.text();return {data:tx?JSON.parse(tx):null}}catch(e){return null}finally{clearTimeout(t)}}
 const DEMO_N=['Mike Delgado','Linda Ortiz','Ron Takahashi','Sue Kowalski','Dale Brenner','Marge Feeney','Hector Ruiz','Pat Lindqvist','Carol Dunn','Walt Simmons','Ida Moreno','Frank Pellegrini','Joyce Hart','Earl Banks','Nancy Cho','Buck Anders','Rita Vance','Lou Gentry'];
 function demoRows(day){const r=srng(day+'/demo'),hard=DMIX.map(d=>({e:.85,m:.65,h:.4}[d]));
-  const rows=DEMO_N.filter(n=>pkey(n)!==pkey(S.name)).slice(0,10+Math.floor(r()*8)).map(n=>{const a=hard.map(p=>r()<p);return {player:n,answers:a,score:a.filter(Boolean).length,streak:1+Math.floor(r()*r()*24)}});
+  const rows=DEMO_N.filter(n=>!isMe(n)).slice(0,10+Math.floor(r()*8)).map(n=>{const a=hard.map(p=>r()<p);return {player:n,answers:a,score:a.filter(Boolean).length,streak:1+Math.floor(r()*r()*24)}});
   const d=dget();if(d.done===day&&d.run)rows.push({player:S.name,answers:d.run.ans,score:d.run.ans.filter(Boolean).length,streak:d.streak||1,me:1});return rows}
 let dTodayC=null,dStrC=null;
 async function loadToday(day,force){if(!online())return null;if(!force&&dTodayC&&dTodayC.day===day&&Date.now()-dTodayC.at<6e4)return dTodayC.rows;
@@ -1448,19 +1613,19 @@ async function dSubmit(){const d=dget(),p=d.pend;if(!p||DEMO||!SB.url||!SB.key)r
   const r=await sb('daily_results',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(p)});if(!r)return;
   const d2=dget();delete d2.pend;if(r.err===409)d2.taken=p.day;else if(r.data&&r.data[0]){d2.srv=r.data[0].streak;d2.srvDay=p.day;if(d2.srv>(d2.streak||0)&&d2.last===p.day){d2.streak=d2.srv;d2.best=Math.max(d2.best||0,d2.srv)}}store.set('ds-daily',d2);dTodayC=null;dStrC=null}
 const pct=(rows,i)=>rows&&rows.length?Math.round(rows.filter(x=>x.answers&&x.answers[i]).length*100/rows.length):null;
-function crowdLine(i){if(!S.daily||S.daily.practice||!dTodayC||dTodayC.day!==S.daily.date)return '';const rows=dTodayC.rows.filter(x=>!x.me);
+function crowdLine(i){if(!S.daily||S.daily.practice||!dTodayC||dTodayC.day!==S.daily.date)return '';const rows=dTodayC.rows.filter(x=>!x.me&&!isMe(x.player));
   if(!rows.length)return `<span class="crowd">You’re one of the first fans in the box today.</span>`;
   return `<span class="crowd"><b>${pct(rows,i)}%</b> of ${rows.length} fan${rows.length>1?'s':''} got this one right today.</span>`}
 const sampleNote=()=>DEMO?'<p class="sample">Sample numbers in this preview only.</p>':'';
 function paneToday(rows,mine){if(!rows)return `<p class="pmsg">Couldn’t reach the scoreboard. Your score is saved on this phone.</p>`;
   if(!rows.length)return `<p class="pmsg">Nobody has finished today’s Daily Dodger yet. Be the first.</p>`;
-  const n=rows.length,avg=(rows.reduce((a,x)=>a+x.score,0)/n).toFixed(1),pass=rows.filter(x=>x.score>=4).map(x=>short(x.player)),shown=pass.slice(0,innerWidth<701?(innerHeight<700?3:5):8);
+  const n=rows.length,avg=(rows.reduce((a,x)=>a+x.score,0)/n).toFixed(1),pass=rows.filter(x=>x.score>=4).map(x=>short(shown(x))),shown=pass.slice(0,innerWidth<701?(innerHeight<700?3:5):8);
   return `<p class="bhead"><b>${n}</b> fan${n>1?'s':''} played today · average <b>${avg}</b>/5</p>
     <ul class="qbars">${DMIX.map((_,i)=>{const p=pct(rows,i),m=mine&&mine[i]!=null?(mine[i]?'y':'n'):'';return `<li><span class="ql">Q${i+1}</span><span class="qy ${m}">${m==='y'?'✓':m==='n'?'✗':''}</span><span class="qb"><i style="width:${p}%"></i></span><span class="qp">${p}%</span></li>`}).join('')}</ul>
     <p class="passed"><b>Passed today (4 or 5 right):</b> ${pass.length?esc(shown.join(', '))+(pass.length>shown.length?` and ${pass.length-shown.length} more`:''):'nobody yet'}</p>${sampleNote()}`}
 function paneStreaks(list){if(!list)return `<p class="pmsg">Couldn’t reach the scoreboard. Try again in a bit.</p>`;if(!list.length)return `<p class="pmsg">No streaks yet. Start one today.</p>`;
-  const me=pkey(S.name),top=list.slice(0,innerWidth<701?(innerHeight<700?4:5):7),mi=list.findIndex(x=>pkey(x.player)===me);
-  return `<p class="bhead">Longest Daily Dodger streaks going now</p><ol class="lb">${top.map((x,i)=>`<li class="${pkey(x.player)===me?'me':''}"><span>${i+1}</span><b>${esc(short(x.player))}</b><em>${x.streak} day${x.streak>1?'s':''}</em></li>`).join('')}</ol>
+  list=list.filter((x,i)=>!isMe(x.player)||list.findIndex(y=>isMe(y.player))===i);const top=list.slice(0,innerWidth<701?(innerHeight<700?4:5):7),mi=list.findIndex(x=>isMe(x.player));
+  return `<p class="bhead">Longest Daily Dodger streaks going now</p><ol class="lb">${top.map((x,i)=>`<li class="${isMe(x.player)?'me':''}"><span>${i+1}</span><b>${esc(short(shown(x)))}</b><em>${x.streak} day${x.streak>1?'s':''}</em></li>`).join('')}</ol>
     ${mi>=top.length?`<p class="passed">You’re <b>#${mi+1}</b> with ${list[mi].streak} day${list[mi].streak>1?'s':''}.</p>`:''}${sampleNote()}`}
 /* tabs: My card / Everyone today / Streaks */
 function boardTabs(el,tabs,mine){const draw=k=>{el.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const pn=el.querySelector('.pane');
@@ -1487,8 +1652,8 @@ function fork(){
         <span class="rb">${done?`Done today: ${d.hist[t]}/5. ${streakTxt(st)}. New questions tomorrow.`:prog?`You’re on question ${prog+1} of 5. Pick up where you left off.`:`Five questions, the same ones for every fan today. ${streakTxt(st)}`}</span>
         <span class="rgo">${done?'See my score':prog?'Finish today’s five':'Step in the box'}</span></button>
       <button class="road r-cert" id="fc"><span class="rk">The long season · 5 levels</span><span class="rt"><i class="ric">${seal}</i>Make the Majors</span>
-        <span class="rb">Rookie Ball to Chavez Ravine. Graduate with your <b>Diploma of True Blue Fandom</b>.</span>
-        <span class="rgo">${cont?`Back to ${esc(LV[cont].name)}`:'Start the climb'}</span></button>
+        <span class="rb">${isGrad()?'You graduated. Your <b>Trophy Room</b> is open, and the climb is always there for another lap.':'Rookie Ball to Chavez Ravine. Graduate with your <b>Diploma of True Blue Fandom</b>.'}</span>
+        <span class="rgo">${isGrad()&&(!cont||cont==='mlb')?'Trophy Room & clubhouse':cont?`Back to ${esc(LV[cont].name)}`:'Start the climb'}</span></button>
     </div>${online()?'<p class="fsb"><button class="linkish" id="fsb">See the streak leaderboard</button></p>':''}</div></div>`;
   dSubmit();const sbl=document.getElementById('fsb');if(sbl)sbl.onclick=()=>{sfx.click();go('board')};
   document.getElementById('fd').onclick=openDaily;
@@ -1532,7 +1697,7 @@ async function shareCard(info,text){
   try{if(cardFile&&navigator.canShare&&navigator.canShare({files:[cardFile]})){await navigator.share({files:[cardFile],text,title:'Dodger School'});if(msg)msg.textContent='Shared. Your group chat has been warned.';return}
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text,title:'Dodger School'});if(msg)msg.textContent='Shared.';return}}
   catch(e){if(e&&e.name==='AbortError'){if(msg)msg.textContent='Share cancelled.';return}}
-  const fn=`Daily Dodger ${info.day||''} - ${(S.name||'Fan').replace(/[^\w .-]/g,'')}.png`;let saved=false;
+  const fn=`${info.kicker||'Dodger School'} ${info.day||''} - ${(S.name||'Fan').replace(/[^\w .-]/g,'')}.png`;let saved=false;
   if(dl&&cardFile){try{await dl.save({filename:fn,data:cardFile});saved=true}catch(e){}}
   else{try{const u=(cardCv||document.createElement('canvas')).toDataURL('image/png'),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();saved=true}catch(e){}}
   shareFallback(text,saved?'Your card is in your downloads.':null);
@@ -1563,7 +1728,7 @@ async function share(L,s,N){
 }
 function shareFallback(text,saved){
   const box=document.getElementById('shr');if(!box)return;
-  box.innerHTML=`<div class="sharebox"><b>${saved||'Your phone’s share menu isn’t available here.'}</b><p>${saved?'Post the picture with this caption:':S.daily?'Press and hold the card to save it, then post it with this caption:':'Save the certificate above, then post it with this caption:'}</p>
+  box.innerHTML=`<div class="sharebox"><b>${saved||'Your phone’s share menu isn’t available here.'}</b><p>${saved?'Post the picture with this caption:':S.daily||S.view==='derby'?'Press and hold the card to save it, then post it with this caption:':(document.getElementById('save')?`Tap “${document.getElementById('save').textContent}” to save it, then post it with this caption:`:'Press and hold the certificate to save it, then post it with this caption:')}</p>
     <textarea id="cap" readonly rows="4">${esc(text)}</textarea>
     <div class="row"><button class="btn alt" id="cp">Copy caption</button><a class="btn ghost" id="sms" href="sms:?&body=${encodeURIComponent(text)}">Text it</a></div><p class="note" id="cpm"></p></div>`;
   const cap=document.getElementById('cap'),cpm=document.getElementById('cpm');
@@ -1625,6 +1790,190 @@ function cert(cv,L,name,s,N){
   x.fillStyle=C.c1;x.font='800 26px Bungee, sans-serif';x.fillText(C.seal[0],sx,sy-6);x.fillText(C.seal[1],sx,sy+24);
 }
 
+/* ---------- TROPHY ROOM: unlocked by the Majors diploma. Original drawings only, no team logos. ---------- */
+const isGrad=()=>!!store.get('ds-grad',null);
+const RO_='stroke="#0d1f33" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const rBall=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf6" ${RO_}/><path d="M${cx-r*.55} ${cy-r*.8}Q${cx-r*.15} ${cy} ${cx-r*.55} ${cy+r*.8}M${cx+r*.55} ${cy-r*.8}Q${cx+r*.15} ${cy} ${cx+r*.55} ${cy+r*.8}" fill="none" stroke="#E03A3E" stroke-width="${Math.max(1.6,r/7)}" stroke-dasharray="${(r/5).toFixed(1)} ${(r/7).toFixed(1)}"/>`;
+const rTxt=(x,y,t,sz,fill='#0d1f33',extra='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Bungee, sans-serif" font-size="${sz}" fill="${fill}" ${extra}>${t}</text>`;
+const rTrophy=(yr,plate)=>{let f='';for(let i=0;i<9;i++){const a=-70+i*17.5,rad=a*Math.PI/180,x=50+Math.sin(rad)*20,top=24-Math.cos(rad)*8+Math.abs(i-4)*2.6;f+=`<path d="M${x.toFixed(1)} 66V${top.toFixed(1)}" stroke="#b8860b" stroke-width="2"/><path d="M${x.toFixed(1)} ${top.toFixed(1)}l${i<4?-7:7} 3l${i<4?7:-7} 3Z" fill="#ffd24a" stroke="#8a6508" stroke-width="1.2"/>`}
+  return `<ellipse cx="50" cy="66" rx="24" ry="6" fill="#f0c23a" ${RO_}/>${f}<circle cx="50" cy="42" r="9" fill="#ffe07a" stroke="#8a6508" stroke-width="1.5"/><path d="M41 42h18M50 33v18" stroke="#b8860b" stroke-width="1.2"/><path d="M30 70h40l6 20H24Z" fill="#3b2a1e" ${RO_}/><rect x="36" y="75" width="28" height="11" rx="2" fill="${plate}" stroke="#8a6508" stroke-width="1.5"/>${rTxt(50,84,yr,9,'#3b2a1e')}`};
+const RELICS=[
+ {k:'gibson',n:'Kirk Gibson’s Bat',y:'1988',
+  art:`<g transform="rotate(-38 46 52)"><path d="M43 6Q47 3 51 6L54 66Q54 70 50 71H46Q42 70 42 66Z" fill="#d39a5e" ${RO_}/><path d="M43.5 58H52.5M43.4 62H52.6" stroke="#0d1f33" stroke-width="2"/><rect x="44" y="70" width="8" height="12" fill="#b07a44" ${RO_}/><ellipse cx="48" cy="84" rx="8.5" ry="3.5" fill="#b07a44" ${RO_}/></g>${rBall(76,74,11)}`,
+  t:'Game 1 of the 1988 World Series. Gibson could barely walk on two hurt legs, but he pinch-hit with two outs in the ninth and the Dodgers down 4–3, and hit a backdoor slider from Dennis Eckersley over the right-field wall. Vin Scully: “In a year that has been so improbable, the impossible has happened!” L.A. beat Oakland in five.'},
+ {k:'brooklyn',n:'A Brooklyn Cap',y:'1955',
+  art:`<path d="M20 64Q18 26 50 24Q82 26 80 64Z" fill="#1d3f7a" ${RO_}/><path d="M50 24V64M35 27Q30 44 32 64M65 27Q70 44 68 64" stroke="#16305e" stroke-width="2" fill="none"/><circle cx="50" cy="23" r="3.5" fill="#1d3f7a" ${RO_}/><path d="M14 64Q50 56 92 68Q90 78 62 77Q30 75 14 64Z" fill="#16305e" ${RO_}/><text x="50" y="56" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="25" fill="#fff">B</text>`,
+  t:'Brooklyn lost the World Series to the Yankees in 1941, 1947, 1949, 1952 and 1953. “Wait till next year” finally came true in 1955, when Johnny Podres shut out New York 2–0 in Game 7 at Yankee Stadium. It was the only title Brooklyn ever won.'},
+ {k:'scully',n:'Vin Scully’s Microphone',y:'1950–2016',
+  art:`<rect x="34" y="8" width="32" height="46" rx="16" fill="#c9d3de" ${RO_}/><path d="M36 22H64M35 31H65M35 40H65M37 48H63" stroke="#7d8a99" stroke-width="2"/><path d="M28 36V44Q28 62 50 62Q72 62 72 44V36" fill="none" ${RO_}/><path d="M50 62V84" ${RO_}/><ellipse cx="50" cy="88" rx="20" ry="5" fill="#3d4858" ${RO_}/><rect x="40" y="66" width="20" height="9" rx="2" fill="#005A9C" ${RO_}/>${rTxt(50,73.5,'VIN',6.5,'#fff')}`,
+  t:'Sixty-seven seasons calling Dodgers games, the longest run of any broadcaster with one team. He started in Brooklyn at 22, moved west with the club, and opened every broadcast with “It’s time for Dodger baseball!” The road into the ballpark is now Vin Scully Avenue.'},
+ {k:'fernando',n:'Fernando’s Screwball',y:'1981',
+  art:`<path d="M14 30Q30 18 44 26M10 48Q26 40 38 46M16 66Q28 62 38 66" fill="none" stroke="#7fb8ea" stroke-width="3" stroke-linecap="round"/>${rBall(60,48,24)}<path d="M84 28Q96 42 86 60" fill="none" stroke="#E03A3E" stroke-width="3" stroke-linecap="round"/><path d="M82 56l4 5l5-4" fill="none" stroke="#E03A3E" stroke-width="3" stroke-linecap="round"/>${rTxt(60,92,'34',14,'#005A9C')}`,
+  t:'A 20-year-old lefty from Etchohuaquila, Mexico, won his first eight starts of 1981 and set off Fernandomania. He was the first pitcher to win Rookie of the Year and the Cy Young in the same season, and the Dodgers won the World Series. His No. 34 was retired in 2023.'},
+ {k:'koufax',n:'Koufax’s Perfect Game Scorecard',y:'1965',
+  art:`<rect x="16" y="12" width="68" height="78" rx="3" fill="#fffaf0" ${RO_} transform="rotate(-4 50 50)"/><g transform="rotate(-4 50 50)">${rTxt(50,26,'CUBS',9,'#005A9C')}<path d="M22 32H78M22 44H78M22 56H78M22 68H78M40 32V80M58 32V80" stroke="#9fb3c8" stroke-width="1.5"/>${['K','K','K','K','K','K','K','K','K'].map((c,i)=>rTxt(31+(i%3)*18,42+Math.floor(i/3)*12,c,9,'#E03A3E')).join('')}${rTxt(50,86,'27 UP · 27 DOWN',6.5,'#0d1f33')}</g>`,
+  t:'On Sept. 9, 1965, Sandy Koufax retired all 27 Cubs at Dodger Stadium, striking out 14, for the fourth no-hitter of his career. He won three Cy Young Awards in four years, back when one award covered both leagues, then retired at 30.'},
+ {k:'jackie',n:'Jackie Robinson’s No. 42',y:'1947',
+  art:`<path d="M34 12L20 16L4 36L16 50L24 43V90H76V43L84 50L96 36L80 16L66 12Q50 26 34 12Z" fill="#fff" ${RO_}/><path d="M34 12Q50 26 66 12" fill="none" stroke="#005A9C" stroke-width="4"/>${rTxt(50,76,'42',30,'#005A9C','stroke="#0d1f33" stroke-width="1.2"')}`,
+  t:'On April 15, 1947, Jackie Robinson played first base for Brooklyn at Ebbets Field and broke baseball’s color barrier. He was the first Rookie of the Year, won the 1949 NL MVP and helped win the 1955 title. In 1997 every team retired 42, and every April 15 every player wears it.'},
+ {k:'lasorda',n:'Tommy Lasorda’s Blue Heart',y:'1976–1996',
+  art:`<path d="M50 84Q14 60 14 36Q14 18 32 18Q44 18 50 30Q56 18 68 18Q86 18 86 36Q86 60 50 84Z" fill="#005A9C" ${RO_}/><path d="M28 32Q30 26 36 25" fill="none" stroke="#7fb8ea" stroke-width="3" stroke-linecap="round"/><path d="M62 70Q62 78 66 84Q70 78 70 72Q70 68 66 64Q62 66 62 70Z" fill="#005A9C" ${RO_}/>`,
+  t:'He managed the Dodgers for 21 seasons and won the 1981 and 1988 World Series, part of more than 70 years with the organization as a player, scout, coach, manager and ambassador. “If you cut me, I bleed Dodger blue.” Hall of Fame, 1997.'},
+ {k:'kershaw',n:'Clayton Kershaw’s Glove',y:'2008–2025',
+  art:`<path d="M30 88Q20 60 24 34Q26 22 34 24Q36 12 45 14Q50 6 58 12Q66 10 68 20Q78 20 76 34L74 58Q84 50 92 58Q88 78 68 88Z" fill="#9a5a2e" ${RO_}/><path d="M36 26L38 60M47 16L48 58M58 14L58 58M68 22L66 58" stroke="#6b3d1e" stroke-width="2"/><path d="M74 58Q66 64 64 74" fill="none" stroke="#e8c79a" stroke-width="2.5" stroke-dasharray="3 3"/><rect x="30" y="76" width="34" height="10" rx="3" fill="#6b3d1e" ${RO_}/>${rTxt(47,84.5,'22',8,'#fff')}`,
+  t:'Drafted seventh overall in 2006, Kershaw pitched 18 seasons, all for the Dodgers. Three Cy Young Awards (2011, 2013, 2014), the 2014 NL MVP, a 15-strikeout no-hitter and his 3,000th strikeout in 2025. Vin Scully called his curveball “Public Enemy No. 1.”'},
+ {k:'ws2020',n:'2020 World Series Trophy',y:'2020',art:rTrophy('2020','#e7dec8'),
+  t:'In a 60-game season shortened by the pandemic, the Dodgers beat the Rays in six games at a neutral park in Arlington, Texas. It ended a 32-year wait for a title. Corey Seager was World Series MVP.'},
+ {k:'ws2024',n:'2024 World Series Trophy',y:'2024',art:rTrophy('2024','#dfe9f5'),
+  t:'Freddie Freeman ended Game 1 with the first walk-off grand slam in World Series history. The Dodgers beat the Yankees in five, coming back from five runs down in the clincher at Yankee Stadium. Freeman was MVP.'},
+ {k:'ws2025',n:'2025 World Series Trophy',y:'2025',art:rTrophy('2025','#ffe9e9'),
+  t:'The Dodgers beat the Blue Jays 5–4 in 11 innings of Game 7 in Toronto. Miguel Rojas tied it with a ninth-inning homer and Will Smith won it in the 11th. Yoshinobu Yamamoto won three games and was MVP. First repeat champion since the 1998–2000 Yankees.'},
+ {k:'ohtani',n:'Shohei Ohtani’s 50/50 Ball',y:'2024',
+  art:`<path d="M20 86H80L74 72H26Z" fill="#3b2a1e" ${RO_}/>${rBall(50,46,26)}${rTxt(50,51,'50/50',13,'#005A9C','stroke="#fff" stroke-width=".6"')}`,
+  t:'In his first Dodgers season Ohtani became the first player ever with 50 homers and 50 steals in a season, getting there with a 6-for-6, three-homer, 10-RBI game in Miami. He finished with 54 and 59 and was the unanimous NL MVP.'},
+ {k:'hershiser',n:'Orel Hershiser’s 59 Zeros',y:'1988',
+  art:`<rect x="10" y="20" width="80" height="58" rx="4" fill="#121212" ${RO_}/>${rTxt(50,36,'SCORELESS',8,'#9da7b3')}${rTxt(50,66,'59',30,'#ffb02e')}<path d="M24 84V78M76 84V78" ${RO_}/><rect x="16" y="84" width="68" height="6" rx="2" fill="#3d4858" ${RO_}/>`,
+  t:'From late August to the end of 1988, the Bulldog threw 59 straight scoreless innings, breaking Don Drysdale’s 1968 record. Then he was MVP of the NLCS and the World Series and won the Cy Young.'},
+ {k:'seat',n:'A 1962 Dodger Stadium Seat',y:'1962',
+  art:`<path d="M24 14H76Q80 14 80 18V52H20V18Q20 14 24 14Z" fill="#f6c343" ${RO_}/><path d="M18 56H82L78 66H22Z" fill="#e0a800" ${RO_}/><path d="M28 66V90M72 66V90M22 90H34M66 90H78" ${RO_}/><rect x="40" y="24" width="20" height="10" rx="2" fill="#fffaf0" ${RO_}/>${rTxt(50,32,'62',7.5)}`,
+  t:'Dodger Stadium opened on April 10, 1962, in Chavez Ravine. It is the third-oldest park in the majors, behind Fenway Park and Wrigley Field, and the biggest by capacity at about 56,000. The Dodgers spent their first four L.A. seasons at the Coliseum.'},
+ {k:'campy',n:'Roy Campanella’s Mask',y:'1948–1957',
+  art:`<path d="M26 20Q50 8 74 20Q82 50 70 78Q50 92 30 78Q18 50 26 20Z" fill="#3d3d3d" ${RO_}/><path d="M30 30H70M28 44H72M30 58H70M34 72H66M42 18V86M58 18V86" stroke="#c9d3de" stroke-width="3"/><path d="M26 20Q50 8 74 20Q82 50 70 78Q50 92 30 78Q18 50 26 20Z" fill="none" ${RO_}/>${rTxt(50,98,'39',10,'#005A9C')}`,
+  t:'Campy caught for Brooklyn and won three NL MVP awards, in 1951, 1953 and 1955. A car accident in January 1958 left him paralyzed before he could play in Los Angeles. In May 1959 more than 93,000 fans filled the Coliseum to honor him.'},
+ {k:'wills',n:'Maury Wills’ Stolen Base',y:'1962',
+  art:`<path d="M10 70Q30 58 50 66Q70 58 90 70Q70 82 50 78Q30 84 10 70Z" fill="#d9b48a" opacity=".8"/><path d="M50 40L84 58L50 76L16 58Z" fill="#fff" ${RO_}/><path d="M16 58V64L50 82L84 64V58" fill="#dfe6ee" ${RO_}/>${rTxt(50,30,'104',18,'#E03A3E','stroke="#0d1f33" stroke-width="1"')}`,
+  t:'Wills stole 104 bases in 1962, breaking Ty Cobb’s modern record of 96, and won the NL MVP. He made the steal a weapon again and won three World Series rings with the Dodgers, in 1959, 1963 and 1965.'}
+];
+function trophy(){
+  if(!isGrad())return go('home');
+  hdr.textContent='Trophy Room';const seen=store.get('ds-relics',[]);
+  app.innerHTML=`<div class="troom"><div class="wrap docked"><h2>The Trophy Room</h2><p class="lede">Graduates only. Tap a piece to learn why it matters to Dodger baseball.</p>
+    <div class="shelf">${RELICS.map((r,i)=>`<button class="relic ${seen.includes(r.k)?'':'new'}" data-i="${i}" style="--d:${(i*.035).toFixed(3)}s" aria-label="${esc(r.n)}, ${r.y}"><svg viewBox="0 0 100 100" aria-hidden="true">${r.art}</svg><span>${esc(r.n)}</span></button>`).join('')}</div>
+    <div class="sheet" id="sheet" hidden></div>
+    ${cta('<button class="btn pulse" id="hm">Back to the clubhouse</button>')}</div></div>`;
+  app.querySelectorAll('.relic').forEach(b=>b.onclick=()=>relic(+b.dataset.i));
+  document.getElementById('hm').onclick=()=>{sfx.click();go('home')};
+}
+function relic(i){
+  const r=RELICS[i],sh=document.getElementById('sheet');if(!sh)return;sfx.click();
+  const seen=store.get('ds-relics',[]);if(!seen.includes(r.k)){store.set('ds-relics',seen.concat(r.k));const b=app.querySelector(`.relic[data-i="${i}"]`);if(b)b.classList.remove('new')}
+  sh.hidden=false;sh.innerHTML=`<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="rn"><svg viewBox="0 0 100 100" aria-hidden="true">${r.art}</svg><div><span class="ry">${esc(r.y)}</span><h3 id="rn">${esc(r.n)}</h3><p>${esc(r.t)}</p></div>
+    <div class="row"><button class="btn ghost" id="rx">Back to the shelf</button><button class="btn alt" id="rnx">Next piece</button></div></div>`;
+  const close=()=>{sfx.click();sh.hidden=true;sh.innerHTML='';const b=app.querySelector(`.relic[data-i="${i}"]`);if(b)b.focus({preventScroll:true})};
+  document.getElementById('rx').onclick=close;sh.onclick=e=>{if(e.target===sh)close()};
+  document.getElementById('rnx').onclick=()=>relic((i+1)%RELICS.length);
+  document.getElementById('rx').focus({preventScroll:true});
+}
+
+/* ---------- HOME RUN DERBY: batter's-eye view, 10 pitches, time the swing. Just for fun, no Daily score. ---------- */
+const DPITCH=10;let dg=null,dgRaf=0;
+function derbyNew(){S.derby={n:0,log:[],hr:0,ft:0,long:0,done:false}}
+function derby(){
+  if(!S.derby)derbyNew();const D=S.derby;hdr.textContent='Home Run Derby';
+  if(D.done)return derbyEnd();
+  app.innerHTML=`<div class="derby"><div class="wrap docked"><div class="dhud"><div><small>Pitch</small><b id="dpn">${Math.min(D.n+1,DPITCH)}/${DPITCH}</b></div><div><small>Homers</small><b id="dhr">${D.hr}</b></div><div><small>Distance</small><b id="dft">${D.ft.toLocaleString()}</b></div></div>
+    <div class="dstage" id="dst"><canvas id="dcv" aria-label="Batter’s view of the pitcher. Tap to swing."></canvas><div class="dcall" id="dcall" aria-live="polite">Step in</div></div>
+    <div class="dots ddots">${Array.from({length:DPITCH},(_,i)=>`<i class="${D.log[i]||''}"></i>`).join('')}</div>
+    <p class="note dtip">Swing when the ball reaches the box. Early or late and it’s foul or a whiff.</p>
+    ${cta('<button class="btn swing" id="dsw">Swing</button>')}</div></div>`;
+  const cv=document.getElementById('dcv'),st=document.getElementById('dst');
+  dg={cv,x:cv.getContext('2d'),W:0,H:0,ph:'wait',t0:0,p:0,swing:-1,flight:null,bg:null,pitchT:0};
+  const size=()=>{const r=st.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);dg.W=r.width;dg.H=r.height;cv.width=r.width*d;cv.height=r.height*d;dg.x.setTransform(d,0,0,d,0,0);dg.bg=null};
+  size();dg.size=size;
+  const go=e=>{if(e){e.preventDefault()}dSwing()};
+  st.addEventListener('pointerdown',go);document.getElementById('dsw').onclick=()=>dSwing();
+  cancelAnimationFrame(dgRaf);dgRaf=requestAnimationFrame(dFrame);
+  dg.pitchT=setTimeout(dPitch,1000);
+}
+window.addEventListener('resize',()=>{if(S.view==='derby'&&dg&&dg.size)dg.size()});
+/* the background (sky, lights, crowd, field) is drawn once per size and reused */
+function dBg(){const{W,H}=dg,c=document.createElement('canvas'),d=Math.min(2,window.devicePixelRatio||1);c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);
+  const hz=H*.43,g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#06122b');g.addColorStop(1,'#1a4580');x.fillStyle=g;x.fillRect(0,0,W,hz);
+  for(let i=0;i<40;i++){x.fillStyle=`rgba(255,255,255,${(.2+Math.random()*.5).toFixed(2)})`;x.fillRect(Math.random()*W,Math.random()*hz*.45,1.4,1.4)}
+  [[W*.1,H*.05],[W*.9,H*.05]].forEach(([lx,ly])=>{const rg=x.createRadialGradient(lx,ly,2,lx,ly,W*.28);rg.addColorStop(0,'#fff6c8cc');rg.addColorStop(1,'#fff6c800');x.fillStyle=rg;x.fillRect(lx-W*.3,ly-W*.3,W*.6,W*.6);
+    x.fillStyle='#0d1f33';x.fillRect(lx-1.5,ly,3,hz*.62);x.fillStyle='#fffbe6';for(let k=0;k<8;k++)x.fillRect(lx-14+(k%4)*7.5,ly-6+Math.floor(k/4)*6,5,4)});
+  const cTop=H*.2,cBot=H*.37,cols=['#e9edf2','#005A9C','#7fb8ea','#ffd24a','#E03A3E','#f3ead8','#1d3f7a'];
+  x.fillStyle='#132c55';x.fillRect(0,cTop,W,cBot-cTop);
+  for(let y=cTop+3;y<cBot;y+=5)for(let xx=(y%2)*3;xx<W;xx+=6){x.fillStyle=cols[Math.floor(Math.random()*cols.length)];x.beginPath();x.arc(xx,y,1.9,0,7);x.fill()}
+  x.fillStyle='#005A9C';x.fillRect(0,cBot,W,hz-cBot);x.fillStyle='#ffd24a';x.fillRect(0,cBot,W,2.5);
+  x.font=`${Math.round(H*.035)}px Bungee, sans-serif`;x.textAlign='center';x.fillStyle='#fff';[['330',.08],['375',.3],['395',.5],['375',.7],['330',.92]].forEach(([t,k])=>x.fillText(t,W*k,cBot+(hz-cBot)*.75));
+  const gg=x.createLinearGradient(0,hz,0,H);gg.addColorStop(0,'#2f7a3c');gg.addColorStop(1,'#3f9a4c');x.fillStyle=gg;x.fillRect(0,hz,W,H-hz);
+  x.fillStyle='#ffffff10';for(let i=-6;i<7;i+=2){x.beginPath();x.moveTo(W/2+i*W*.05,hz);x.lineTo(W/2+(i+1)*W*.05,hz);x.lineTo(W/2+(i+1)*W*.42,H);x.lineTo(W/2+i*W*.42,H);x.fill()}
+  x.fillStyle='#c98b56';x.beginPath();x.ellipse(W/2,H*.53,W*.08,H*.022,0,0,7);x.fill();
+  x.beginPath();x.moveTo(0,H);x.quadraticCurveTo(W/2,H*.72,W,H);x.fill();
+  x.fillStyle='#fff';x.beginPath();const px=W/2,py=H*.975,pw=W*.07;x.moveTo(px-pw,py-6);x.lineTo(px+pw,py-6);x.lineTo(px+pw,py);x.lineTo(px,py+8);x.lineTo(px-pw,py);x.fill();
+  dg.bg=c}
+const DZONE=()=>({x:dg.W/2,y:dg.H*.79,w:Math.min(dg.W*.24,120),h:dg.H*.17});
+function dPitch(){if(S.view!=='derby'||!dg)return;const D=S.derby;if(D.n>=DPITCH)return;
+  const slow=Math.random()<.28,z=DZONE();dg.ph='windup';dg.t0=performance.now();dg.swing=-1;dg.flight=null;
+  dg.dur=slow?850+Math.random()*120:560+Math.random()*120;dg.mph=slow?Math.round(82+Math.random()*6):Math.round(93+Math.random()*7);
+  dg.tx=z.x+(Math.random()-.5)*z.w*.5;dg.ty=z.y+(Math.random()-.5)*z.h*.4;document.getElementById('dcall').textContent='';
+}
+function dSwing(){if(!dg||S.view!=='derby'||dg.swing>=0)return;if(dg.ph!=='pitch'&&dg.ph!=='windup')return;
+  dg.swing=performance.now();dg.swingP=dg.ph==='pitch'?dg.p:-1;noise(.12,{vol:.12,f:1800,q:.6});
+  const e=dg.swingP-1;
+  if(dg.swingP<0||e<-.22||e>.22)return dOut('m',pick(['Whiff! Way out in front.','Whiff! Swung at a rumor.','Whiff! The ball boy giggled.']),true);
+  const a=Math.abs(e);
+  if(a<=.07)return dHome(440+Math.round(Math.random()*45),e);
+  if(a<=.14){if(Math.random()<.7)return dHome(385+Math.round(Math.random()*45),e);return dOut('f','Off the wall! Long single, no homer.')}
+  return dOut('f',e<0?pick(['Pulled foul!','Foul into the seats down the line.']):pick(['Fouled back.','Late. Foul into the camera well.']))}
+function dHome(ft,e){const D=S.derby;dg.ph='flight';sfx.crack();noise(1.6,{vol:.16,f:900,q:.4,at:.15});
+  const dir=Math.max(-1,Math.min(1,-e*14+(Math.random()-.5)*.5));dg.flight={t0:performance.now(),x0:dg.bx,y0:dg.by,x1:dg.W/2+dir*dg.W*.36,y1:dg.H*.24,ft};
+  D.log[D.n]='h';D.n++;D.hr++;D.ft+=ft;D.long=Math.max(D.long,ft);
+  setTimeout(()=>{if(S.view!=='derby')return;const c=document.getElementById('dcall');if(c)c.textContent=`${ft} FT!`;const [cx,cy]=center(document.getElementById('dst'));if(ft>=455){org.promote();burst(cx,cy-60,50,FXC.mlb,9)}dHud()},950);
+  dNext(2300)}
+function dOut(cls,text,whiff){const D=S.derby;dg.ph='out';if(whiff)sfx.whiff();else sfx.foul?sfx.foul():tone(240,.08,{type:'triangle',vol:.12});
+  if(cls==='f')dg.p=Math.max(dg.p,1.3);D.log[D.n]=cls;D.n++;const c=document.getElementById('dcall');if(c)c.textContent=text;dHud();dNext(1400)}
+function dHud(){const D=S.derby,q=id=>document.getElementById(id);if(!q('dhr'))return;q('dhr').textContent=D.hr;q('dft').textContent=D.ft.toLocaleString();q('dpn').textContent=`${Math.min(D.n+1,DPITCH)}/${DPITCH}`;
+  document.querySelectorAll('.ddots i').forEach((d,i)=>d.className=D.log[i]||'')}
+function dNext(ms){clearTimeout(dg.pitchT);dg.pitchT=setTimeout(()=>{if(S.view!=='derby')return;if(S.derby.n>=DPITCH){S.derby.done=true;derbyEnd();return}dPitch()},ms)}
+function dFrame(t){if(S.view!=='derby'||!dg||!dg.cv.isConnected){dgRaf=0;return}
+  const{x,W,H}=dg;if(!dg.bg)dBg();x.drawImage(dg.bg,0,0,W,H);
+  const mx=W/2,my=H*.5,ph=dg.ph,el=t-dg.t0,s=H*.075;
+  /* pitcher */
+  let arm=0;if(ph==='windup'){arm=Math.min(1,el/650);if(el>=700){dg.ph='pitch';dg.t0=t}}else if(ph==='pitch')arm=1.4;
+  x.save();x.translate(mx,my);x.fillStyle='#e9edf2';x.strokeStyle='#0d1f33';x.lineWidth=1.5;
+  x.fillRect(-s*.18,-s*.55,s*.36,s*.5);x.strokeRect(-s*.18,-s*.55,s*.36,s*.5);x.fillStyle='#005A9C';x.fillRect(-s*.2,-s*.05,s*.4,s*.08);
+  x.fillStyle='#cfd8e2';x.fillRect(-s*.16,0,s*.13,s*.42);x.fillRect(s*.03,0,s*.13,s*.42);
+  x.fillStyle='#e8b98f';x.beginPath();x.arc(0,-s*.7,s*.14,0,7);x.fill();x.fillStyle='#005A9C';x.beginPath();x.arc(0,-s*.74,s*.15,Math.PI,0);x.fill();x.fillRect(0,-s*.76,s*.22,s*.05);
+  x.strokeStyle='#e9edf2';x.lineWidth=s*.1;x.lineCap='round';x.beginPath();x.moveTo(s*.16,-s*.48);const aa=-1.9+arm*2.6;x.lineTo(s*.16+Math.cos(aa)*s*.42,-s*.48+Math.sin(aa)*s*.42);x.stroke();
+  x.beginPath();x.moveTo(-s*.16,-s*.48);x.lineTo(-s*.34,-s*.25);x.stroke();x.restore();
+  /* strike zone */
+  const z=DZONE();x.strokeStyle='#ffffff55';x.setLineDash([6,5]);x.lineWidth=2;x.strokeRect(z.x-z.w/2,z.y-z.h/2,z.w,z.h);x.setLineDash([]);
+  /* ball */
+  if(ph==='pitch'||ph==='out'&&dg.p<1.25){const p=dg.p=ph==='pitch'?(t-dg.t0)/dg.dur:dg.p+.02;
+    if(ph==='pitch'&&p>1.2){dOut('m','Strike! Watched it go by.',false)}
+    const k=Math.min(p,1.25),bx=mx+(dg.tx-mx)*k,by=my-s*.6+(dg.ty-(my-s*.6))*k+Math.sin(k*Math.PI)*-H*.03,r=1.5+H*.045*Math.pow(Math.max(0,k),2.3);dg.bx=bx;dg.by=by;
+    x.fillStyle='#0004';x.beginPath();x.ellipse(bx,Math.max(by+r,my+(H-my)*k*.9),r*.8,r*.25,0,0,7);x.fill();
+    x.fillStyle='#fff';x.beginPath();x.arc(bx,by,r,0,7);x.fill();if(r>5){x.strokeStyle='#E03A3E';x.lineWidth=Math.max(1,r*.12);x.beginPath();x.arc(bx-r*.9,by,r*.75,-.9,.9);x.stroke();x.beginPath();x.arc(bx+r*.9,by,r*.75,Math.PI-.9,Math.PI+.9);x.stroke()}}
+  if(ph==='windup'||ph==='pitch'){x.font=`${Math.round(H*.035)}px Bungee, sans-serif`;x.textAlign='right';x.fillStyle='#ffd24a';if(ph==='pitch'&&dg.p>.3)x.fillText(`${dg.mph} MPH`,W-10,H*.47)}
+  /* home run flight */
+  const f=dg.flight;if(f){const k=Math.min(1,(t-f.t0)/1100),e=1-Math.pow(1-k,2),fx=f.x0+(f.x1-f.x0)*e,fy=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*H*.25,r=Math.max(2,22*(1-e)+2);
+    x.strokeStyle='#ffd24a88';x.lineWidth=3;x.beginPath();for(let j=0;j<=12;j++){const kk=k*j/12,ee=1-Math.pow(1-kk,2);const tx=f.x0+(f.x1-f.x0)*ee,ty=f.y0+(f.y1-f.y0)*ee-Math.sin(kk*Math.PI)*H*.25;j?x.lineTo(tx,ty):x.moveTo(tx,ty)}x.stroke();
+    if(k<1){x.fillStyle='#fff';x.beginPath();x.arc(fx,fy,r,0,7);x.fill()}else{x.fillStyle='#ffd24a';x.beginPath();x.arc(f.x1,f.y1,6+Math.sin(t/80)*2,0,7);x.fill()}}
+  /* bat */
+  const sw=dg.swing>=0?Math.min(1,(t-dg.swing)/150):0,ang=-1.4-sw*1.95;x.save();x.translate(W*.84,H*1.01);x.rotate(ang);
+  const bl=H*.42,bg=x.createLinearGradient(0,0,bl,0);bg.addColorStop(0,'#7a4a24');bg.addColorStop(1,'#d39a5e');x.fillStyle=bg;x.strokeStyle='#0d1f33';x.lineWidth=2;
+  x.beginPath();x.moveTo(0,-4);x.lineTo(bl*.55,-6);x.quadraticCurveTo(bl,-H*.024,bl,0);x.quadraticCurveTo(bl,H*.024,bl*.55,6);x.lineTo(0,4);x.closePath();x.fill();x.stroke();x.restore();
+  dgRaf=requestAnimationFrame(dFrame)}
+function derbyEnd(){cancelAnimationFrame(dgRaf);const D=S.derby,best=store.get('ds-derby',{hr:0,ft:0}),rec=D.hr>best.hr||D.hr===best.hr&&D.ft>best.ft;if(rec&&!D.saved){store.set('ds-derby',{hr:D.hr,ft:D.ft,long:D.long})}D.saved=true;
+  const b2=store.get('ds-derby',best),day=today();hdr.textContent='Home Run Derby';
+  const card={kicker:'Home Run Derby',big:`${D.hr} HR`,sub:D.hr?`${D.ft.toLocaleString()} ft total · longest ${D.long} ft`:'Ten swings, zero souvenirs',file:'derby-'+day,day};prepCard(card);cardCv.setAttribute('aria-label','Your Home Run Derby share card');
+  const line=D.hr>=7?'The light towers are still shaking.':D.hr>=4?'The pavilion wants its baseballs back.':D.hr>=1?'A souvenir or two. Respectable.':'Zero homers. The bullpen cart driver is calling you “Skip.”';
+  app.innerHTML=`<div class="res dres"><div class="wrap docked"><div class="scorerow"><div class="big ${D.hr>=4?'win':''}" id="sc" data-final="${D.hr} HR">${D.hr} HR</div><h2 style="margin:0">${D.ft?`${D.ft.toLocaleString()} feet of homers.`:'No homers this round.'}</h2></div>
+    <p class="lede">${line}${D.long?` Longest: <b>${D.long} ft</b>.`:''} ${rec&&D.hr?'<b class="dstreak">New personal best!</b>':`Your best: ${b2.hr} HR, ${(b2.ft||0).toLocaleString()} ft.`}</p>
+    <div class="cardpv" id="cpv"></div>
+    <div class="row acts dacts"><button class="btn share" id="share">${SHARE_I}Share it</button><button class="btn ghost" id="again">Play again</button></div>
+    <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>
+    ${cta('<button class="btn pulse" id="hm">Back to the clubhouse</button>')}</div></div>`;
+  document.getElementById('cpv').appendChild(cardCv);
+  document.getElementById('share').onclick=()=>shareCard(card,`Home Run Derby at Dodger School: ${D.hr} homer${D.hr===1?'':'s'}${D.ft?`, ${D.ft.toLocaleString()} ft, longest ${D.long} ft`:''}. Beat that. ${SITE}`);
+  document.getElementById('again').onclick=()=>{sfx.charge();derbyNew();render()};
+  document.getElementById('hm').onclick=()=>{sfx.click();S.derby=null;dLeave();go('fork')};
+  countUp(document.getElementById('sc'),D.hr);settleDocks();
+  if(D.hr>=4){org.promote();fireworks(FXC.mlb,D.hr>=7?6:3)}else sfx.whiff();
+}
+
 /* ---------- BACKFIELDS MINI-GAME: hit 3 of 6 ---------- */
 const PITCHES=6,HITS=3;let raf=0,P=null;
 function freshBP(){const m=S.minors;if(!m||m.hits>=HITS||m.hits+PITCHES-m.n<HITS)S.minors={n:0,hits:0,log:[]}}
@@ -1676,12 +2025,14 @@ function bpDone(won){
 
 document.addEventListener('keydown',e=>{
   if(S.view==='minors'&&(e.code==='Space'||e.key===' ')){e.preventDefault();swing();return}
+  if(S.view==='derby'&&(e.code==='Space'||e.key===' ')){e.preventDefault();dSwing();return}
   if(S.view==='quiz'&&!S.locked&&!e.metaKey&&!e.ctrlKey&&/^[1-4a-dA-D]$/.test(e.key)){const i='abcd'.indexOf(e.key.toLowerCase());const n=i>=0?i:+e.key-1;if(n<S.quiz[S.i].o.length)choose(n)}
 });
-document.getElementById('home').onclick=()=>{cancelAnimationFrame(raf);go(S.name?'home':'signin')};
+document.getElementById('home').onclick=()=>{cancelAnimationFrame(raf);if(dg)clearTimeout(dg.pitchT);go(S.name?'home':'signin')};
 
 window.claude?.hot?.snapshot?.(()=>({S:{...S,view:S.view==='minors'?'result':S.view}}));
-const start=d=>{if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('ds-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','draft','welcome'].includes(sv.view)){S.saved=sv;S.view='welcome'}}render()};
+const start=d=>{if(!isGrad()){const sv=store.get('ds-state',null);if(sv&&sv.lv==='mlb'&&sv.graded&&Array.isArray(sv.ans)&&sv.ans.filter(Boolean).length>=LV.mlb.need&&!sv.daily)store.set('ds-grad',{day:today(),s:sv.ans.filter(Boolean).length,N:sv.ans.length})}
+  if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('ds-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','draft','welcome'].includes(sv.view)){S.saved=sv;S.view='welcome'}}render()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
