@@ -38,6 +38,7 @@ main{flex:1}
 .home .howto{margin:6px 0 0}
 .home h1{font-size:clamp(30px,3.3vw,42px)}
 .wrap{max-width:880px;margin:0 auto;padding:clamp(22px,4vw,40px) max(4vw,16px) 56px}
+.boot{text-align:center;padding-top:30vh}.boot .btn{margin-top:18px}
 h1{font:400 clamp(30px,4.8vw,50px)/1.1 Bungee,sans-serif;color:#fff;margin:0 0 14px;text-shadow:4px 4px 0 var(--ink);text-wrap:balance}
 h2{font:400 clamp(24px,3.6vw,36px)/1.12 Bungee,sans-serif;color:#fff;margin:0 0 10px;text-shadow:3px 3px 0 var(--ink);text-wrap:balance}
 h3{font:400 22px/1.15 Bungee,sans-serif;color:var(--gold);margin:30px 0 6px;text-shadow:2px 2px 0 var(--ink)}
@@ -1269,7 +1270,7 @@ function build(lv){
 /* review list: what you picked next to the right answer */
 function recapHtml(){const P=S.picks||[];return `<details><summary>Review your answers</summary><ul class="recap">${S.quiz.map((q,i)=>{const a=S.ans[i],right=correctSet(q).map(k=>q.o[k]).join(', '),p=P[i];
   return `<li><span class="${a==null?'s':a?'y':'n'}">${a==null?'–':a?'✓':'✗'}</span><span>${esc(q.q)}${a==null?'':a?`<em><b>YOU</b>${esc(right)}</em>`:`<i class="you"><b>YOU</b>${p&&p.length?esc(p.join(', ')):'No answer'}</i><em><b>ANSWER</b>${esc(right)}</em>`}</span></li>`}).join('')}</ul></details>`}
-const correctSet=q=>{const c=Array.isArray(q.c)?q.c:[q.c];return q.map.map((orig,i)=>c.includes(orig)?i:-1).filter(i=>i>=0)};
+const correctSet=q=>{if(q.c==null)return [];const c=Array.isArray(q.c)?q.c:[q.c];return q.map.map((orig,i)=>c.includes(orig)?i:-1).filter(i=>i>=0)};
 const score=()=>S.ans.filter(Boolean).length;
 const mini=html=>html.replace('class="scene ','class="scene mini ');
 /* The slide-in on button bars is decoration only: once it should be over, pin the bars in place even if the animation stalled. */
@@ -1290,8 +1291,13 @@ const BACK={
     mlb:'Your second shot at the big leagues. The crowd remembers you. Get 9 of 12 to stick this time and graduate from Dodger School.'}};
 function introFor(lv,up){const seen=store.get('ds-visited',{})[lv];if(!up)return BACK.down[lv]||LV[lv].intro;if(seen&&BACK.up[lv])return BACK.up[lv];return LV[lv].intro}
 function startQuiz(lv){S.daily=null;S.held=null;S.lv=lv;store.set('ds-lv',lv);const v=store.get('ds-visited',{});v[lv]=1;store.set('ds-visited',v);S.quiz=build(lv);S.i=0;S.ans=[];S.picks=[];S.sel=[];S.locked=false;S.streak=0;S.graded=false;S.pending=null;S.fbText='';S.enter=true;S.busy=false;go('quiz')}
-function render(){clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome','fork'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');document.body.classList.toggle('board-v',S.view==='board');document.body.classList.toggle('calm',['result','flight','board','trophy','derby'].includes(S.view));({board,signin,draft,welcome,fork,home,quiz,result,flight,minors,trophy,derby}[S.view]||home)();settleDocks();saveState()}
-function saveState(){if(['signin','draft','welcome','fork','board','trophy','derby'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false})}
+let ansHold=false;
+function render(){
+  if(!ansHold&&(S.view==='quiz'||S.view==='result')&&S.quiz&&S.quiz.length){const need=S.quiz.filter((q,i)=>S.ans[i]!=null||(i===S.i&&S.locked));
+    if(S.view==='result'&&S.daily)need.push(...dailyIds(dstr(dnum(today())-1)).map(qById));
+    if(need.some(q=>q&&q.c==null)){ansHold=true;needAns(need).finally(()=>{render();ansHold=false});return}}
+  clearTimeout(draftT);hdr.onclick=hdr.onkeydown=null;hdr.classList.remove('tap');hdr.removeAttribute('role');hdr.removeAttribute('tabindex');document.body.classList.toggle('quizzing',S.view==='quiz');document.body.classList.toggle('drafting',['draft','signin','welcome','fork'].includes(S.view));document.body.classList.toggle('batting',S.view==='minors');document.body.classList.toggle('board-v',S.view==='board');document.body.classList.toggle('calm',['result','flight','board','trophy','derby'].includes(S.view));({board,signin,draft,welcome,fork,home,quiz,result,flight,minors,trophy,derby}[S.view]||home)();settleDocks();saveState()}
+function saveState(){if(['signin','draft','welcome','fork','board','trophy','derby'].includes(S.view))return;const{saved,...rest}=S;store.set('ds-state',{...rest,view:S.view==='minors'?'result':S.view,busy:false,waitAns:false})}
 function resetProgress(all){['ds-state','ds-lv','ds-visited','ds-seen'].concat(all?['ds-name','ds-daily','ds-grad','ds-relics','ds-aka','ds-derby']:[]).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   S={view:all?'signin':'draft',lv:'rk',quiz:[],i:0,ans:[],sel:[],locked:false,name:all?'':S.name,minors:null,trips:0,flight:null}}
 function confirmReset(row,yes){sfx.click();row.outerHTML=`<div class="sure" id="sure" role="alertdialog" aria-labelledby="sq"><p id="sq"><b>Are you sure?</b> This erases your levels and resets your flights to the minors. Your name stays.</p><div class="row"><button class="btn" id="sy">Yes, start over</button><button class="btn ghost" id="sn2">Cancel</button></div></div>`;
@@ -1426,14 +1432,17 @@ function quiz(){
   const nx=document.getElementById('nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
   settleDocks();
   saveState();
+  if(q.c==null)needAns([q]);
 }
 function choose(i,el){
-  if(S.locked)return;const q=S.quiz[S.i];
+  if(S.locked||S.waitAns)return;const q=S.quiz[S.i];
   if(q.t==='ms'){sfx.click();S.sel=S.sel.includes(i)?S.sel.filter(x=>x!==i):S.sel.concat(i);return quiz()}
   S.sel=[i];S.fxAt=el?center(el):[innerWidth/2,innerHeight/2];lock();
 }
-function lock(){
-  const ok=correctSet(S.quiz[S.i]),got=S.sel.length===ok.length&&S.sel.every(i=>ok.includes(i));
+async function lock(){
+  const q0=S.quiz[S.i];if(S.locked||S.waitAns)return;
+  if(q0.c==null){S.waitAns=true;const have=await needAns([q0]);S.waitAns=false;if(S.locked||S.quiz[S.i]!==q0)return;if(!have){noSignal();return quiz()}}
+  const ok=correctSet(q0),got=S.sel.length===ok.length&&S.sel.every(i=>ok.includes(i));
   S.picks=S.picks||[];S.picks[S.i]=S.sel.map(i=>S.quiz[S.i].o[i]);S.ans[S.i]=got;S.locked=true;dSaveRun();S.fbText='';S.streak=got?(S.streak||0)+1:0;S.bump=got?'c':'m';quiz();
   const [x,y]=S.fxAt||[innerWidth/2,innerHeight/2],st=S.streak,cols=FXC[S.lv]||FXC.mlb;
   if(got){sfx[st>=3?'hot':'right']();flyBall(x,y);flash('#f6c34366');
@@ -1560,7 +1569,7 @@ const streakTxt=n=>n?`Streak: ${n} day${n>1?'s':''}`:'Streak: 0, start a new one
 function dailyCard(){const t=today(),d=dget(),done=d.done===t,st=dStreak(),prog=!done&&d.run&&d.run.date===t?d.run.ans.length:0;
   const line=done?`Done: ${d.hist[t]}/5 · ${streakTxt(st)}. New one tomorrow.`:prog?`You’re on question ${prog+1} of 5. Tap to finish.`:`5 questions · ${streakTxt(st)}`;
   return `<button class="daily ${done?'done':''}" id="dly"><span class="dic">${done?okIcon:dIcon}</span><span><b>Daily Dodger</b><small>${line}</small></span><span class="dgo">${done?'See it':prog?'Finish':'Go'}</span></button>`}
-const ansText=q=>(Array.isArray(q.c)?q.c:[q.c]).map(i=>q.t==='tf'?['True','False'][i]:q.o[i]).join(', ');
+const ansText=q=>q.c==null?'…':(Array.isArray(q.c)?q.c:[q.c]).map(i=>q.t==='tf'?['True','False'][i]:q.o[i]).join(', ');
 function yesterday(){const y=dstr(dnum(today())-1),d=dget(),sc=d.hist&&d.hist[y];
   return `<details><summary>Yesterday’s answers${sc!=null?` (you got ${sc}/5)`:''}</summary><ul class="recap">${dailyIds(y).map(id=>{const q=qById(id);return `<li><span class="s">?</span><span>${esc(q.q)}<em>${esc(ansText(q))}</em></span></li>`}).join('')}</ul></details>`}
 function dailyResult(){
@@ -1594,6 +1603,21 @@ const shown=x=>isMe(x.player)?S.name:x.player;
 async function sb(path,opt={}){if(!SB.url||!SB.key)return null;const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);
   try{const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('sb_')?{}:{Authorization:'Bearer '+SB.key}),'Content-Type':'application/json',...(opt.headers||{})}});
     if(!r.ok)return {err:r.status};const tx=await r.text();return {data:tx?JSON.parse(tx):null}}catch(e){return null}finally{clearTimeout(t)}}
+/* ---------- QUESTION BANK (Supabase, supabase/questions.sql). Questions arrive without answers; each answer is fetched only when it is needed. The built-in banks above stay as the fallback. ---------- */
+const QBK='ds-qbank';
+function useBank(rows){const by={};DORDER.forEach(k=>by[k]=[]);
+  for(const r of rows)if(by[r.lv])by[r.lv].push(r.t==='tf'?{id:r.id,d:r.d,t:r.t,q:r.q}:{id:r.id,d:r.d,t:r.t,q:r.q,o:r.o});
+  if(DORDER.some(k=>!by[k].length))return false;DORDER.forEach(k=>LV[k].bank=by[k]);dCache={};QLV=null;return true}
+const hasBank=()=>DORDER.every(k=>LV[k].bank.length);
+async function loadBank(){if(DEMO)return hasBank();const r=await sb('rpc/get_questions',{method:'POST',body:'{}'});
+  if(r&&Array.isArray(r.data)&&useBank(r.data)){try{localStorage.setItem(QBK,JSON.stringify({at:Date.now(),rows:r.data}))}catch(e){}return true}
+  return hasBank()}
+/* fills in q.c (answer) and q.w (explanation) on questions that do not have them yet */
+async function needAns(list){const miss=[...new Set(list.filter(q=>q&&q.c==null).map(q=>q.id))];if(!miss.length)return true;
+  const r=DEMO?null:await sb('rpc/get_answers',{method:'POST',body:JSON.stringify({ids:miss.slice(0,12)})});
+  if(r&&Array.isArray(r.data)){const m={};r.data.forEach(x=>m[x.id]=x);for(const q of S.quiz.concat((S.held&&S.held.quiz)||[],list))if(q&&q.c==null&&m[q.id]){q.c=m[q.id].c;q.w=m[q.id].w}}
+  return list.every(q=>!q||q.c!=null)}
+const noSignal=()=>{sfx.wrong();cornerPop('NO SIGNAL! TAP AGAIN','bad')};
 const DEMO_N=['Mike Delgado','Linda Ortiz','Ron Takahashi','Sue Kowalski','Dale Brenner','Marge Feeney','Hector Ruiz','Pat Lindqvist','Carol Dunn','Walt Simmons','Ida Moreno','Frank Pellegrini','Joyce Hart','Earl Banks','Nancy Cho','Buck Anders','Rita Vance','Lou Gentry'];
 function demoRows(day){const r=srng(day+'/demo'),hard=DMIX.map(d=>({e:.85,m:.65,h:.4}[d]));
   const rows=DEMO_N.filter(n=>!isMe(n)).slice(0,10+Math.floor(r()*8)).map(n=>{const a=hard.map(p=>r()<p);return {player:n,answers:a,score:a.filter(Boolean).length,streak:1+Math.floor(r()*r()*24)}});
@@ -2033,7 +2057,12 @@ document.getElementById('home').onclick=()=>{cancelAnimationFrame(raf);if(dg)cle
 window.claude?.hot?.snapshot?.(()=>({S:{...S,view:S.view==='minors'?'result':S.view}}));
 const start=d=>{if(!isGrad()){const sv=store.get('ds-state',null);if(sv&&sv.lv==='mlb'&&sv.graded&&Array.isArray(sv.ans)&&sv.ans.filter(Boolean).length>=LV.mlb.need&&!sv.daily)store.set('ds-grad',{day:today(),s:sv.ans.filter(Boolean).length,N:sv.ans.length})}
   if(d&&d.S&&d.S.view&&LV[d.S.lv]){S=d.S}else if(S.name){const sv=store.get('ds-state',null);if(sv&&sv.view&&LV[sv.lv]&&!['signin','draft','welcome'].includes(sv.view)){S.saved=sv;S.view='welcome'}}render()};
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+/* questions: use the saved copy (or the built-in one) right away and refresh from the database in the background; wait only when there is no bank at all */
+const boot=d=>{if(!DEMO){const c=store.get(QBK,null);if(c&&Array.isArray(c.rows))useBank(c.rows)}
+  if(hasBank()){loadBank();return start(d)}
+  const wait=()=>{app.innerHTML=`<div class="wrap boot"><p class="lede">Warming up in the bullpen…</p></div>`;loadBank().then(ok=>{if(ok)return start(d);
+    app.innerHTML=`<div class="wrap boot"><p class="lede">Can’t reach the ballpark right now. Check your signal.</p><button class="btn pulse" id="rt">Try again</button></div>`;document.getElementById('rt').onclick=wait})};wait()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
 </body>
