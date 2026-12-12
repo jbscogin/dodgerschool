@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dodger School</title>
-<meta name="claude:search" content="A retro game-show Dodgers trivia game. Players climb from Rookie Ball to the Majors answering baseball questions and earn printable certificates, or play the Daily Dodger: five questions a day with streaks and a share card.">
+<meta name="claude:search" content="A retro game-show Dodgers trivia game. Players climb from Rookie Ball to the Majors answering baseball questions and earn printable certificates, or play the Daily Dodger: three questions a day with streaks and a share card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Bungee&family=Homemade+Apple&family=Kristi&family=Monsieur+La+Doulaise&family=Mrs+Saint+Delafield&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -391,7 +391,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 @media(max-width:700px) and (max-height:700px){.daily small{font-size:13.5px}.cardpv canvas{width:min(210px,32vh)}}
 .warn{display:block;color:#ffd38a;font-size:.9em;margin-top:4px}
 .crowd{display:block;margin-top:6px;padding-top:6px;border-top:2px dashed #0d1f3333;font-weight:600}
-.fsb{margin:18px 0 0}.fsb .linkish{font-size:17px;color:var(--gold)}
+.fsb{position:relative;z-index:1;margin:32px 0 0}.fsb .linkish{font-size:17px;color:var(--gold)}
 .tabs{display:flex;gap:7px;margin:0 0 9px;flex-wrap:wrap}
 .tab{font:400 13px/1 Bungee,sans-serif;padding:9px 12px;min-height:38px;border:3px solid var(--ink);border-radius:999px;background:#24384f;color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .tab.on{background:var(--gold);color:var(--ink)}
@@ -1379,7 +1379,7 @@ function home(){
   const who=S.name?`<p class="who">Playing as <b>${esc(S.name)}</b>. <button class="linkish" id="chg">Not you? Change name</button></p>`:'';
   app.innerHTML=sMLB().replace('class="scene ','class="scene hero ').replace('xMidYMid slice','xMidYMax slice')+`<div class="wrap"><div class="home">
     <div><h1>${grad?'Welcome back, graduate':'Welcome to the organization'}, <span class="nm">${esc(S.name?S.name.split(' ')[0]:'rookie')}</span></h1>${dailyCard()}
-    <p class="lede">${grad?(lap?'Your diploma is on the wall and you’re climbing again. The Trophy Room stays open the whole way.':'You made it from Rookie Ball to the Majors. Your Trophy Room is open, or run the climb again for fun.'):'You’re five stops from a Major League debut. Here’s how the climb works.'}</p>
+    ${grad?`<p class="lede">${lap?'Your diploma is on the wall and you’re climbing again. The Trophy Room stays open the whole way.':'You made it from Rookie Ball to the Majors. Your Trophy Room is open, or run the climb again for fun.'}</p>`:''}
     ${grad?'':back}<div class="row hgo">${main}</div>${grad?`<div class="row" id="sorow">${lap?'<button class="btn ghost" id="htr">Trophy Room</button>':'<button class="btn ghost" id="again2">Climb again from Rookie Ball</button>'}</div>`:started?`<div class="row" id="sorow"><button class="btn ghost" id="so">Start over in Rookie Ball</button></div>`:''}</div>
     <ol class="howto">
       <li><b>1</b><span><strong>Start in Rookie Ball.</strong> Every minor league level is ${total('rk')} questions. Get ${LV.rk.need} right to earn a promotion.</span></li>
@@ -1520,7 +1520,9 @@ function flight(){
 }
 
 /* ---------- DAILY DODGER: same 5 for everyone on a Los Angeles calendar day ---------- */
-const DZ='America/Los_Angeles',D0='2026-12-01',DMIX=['e','m','e','m','h'],DGAP=30,DORDER=['rk','a','aa','aaa','mlb'];
+const DZ='America/Los_Angeles',D0='2026-12-01',DCUT='2026-12-13',DGAP=30,DORDER=['rk','a','aa','aaa','mlb'];
+/* Daily Dodger was 5 questions through Dec 12, 2026, and is 3 from Dec 13 (Jeff) */
+const dmix=day=>day>=DCUT?['e','m','h']:['e','m','e','m','h'],DN=day=>dmix(day).length,dPass=n=>n>=5?4:n;
 const today=()=>{try{const p=new Intl.DateTimeFormat('en-US',{timeZone:DZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),g=t=>p.find(v=>v.type===t).value;return `${g('year')}-${g('month')}-${g('day')}`}catch(e){return new Date(Date.now()-8*36e5).toISOString().slice(0,10)}};
 const dnum=d=>Math.round(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5),dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
 const hseed=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)%2147483645+1};
@@ -1537,7 +1539,7 @@ function dailyIds(date){
   for(let n=a;n<=z;n++){const ds=dstr(n);let ids=dCache.days[ds];
     if(!ids){const r=srng(ds),block=new Set(recent.flat()),tp=new Set();ids=[];
       const ok=q=>!ids.includes(q.id)&&!(TOPIC[q.id]||[]).some(t=>tp.has(t));
-      for(const d of DMIX){let pool=by[d].filter(q=>ok(q)&&!block.has(q.id));if(!pool.length)pool=by[d].filter(ok);
+      for(const d of dmix(ds)){let pool=by[d].filter(q=>ok(q)&&!block.has(q.id));if(!pool.length)pool=by[d].filter(ok);
         const q=pool[Math.floor(r()*pool.length)];ids.push(q.id);(TOPIC[q.id]||[]).forEach(t=>tp.add(t))}
       dCache.days[ds]=ids}
     recent.push(ids);if(recent.length>=DGAP)recent.shift()}
@@ -1571,28 +1573,28 @@ const dIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12"
 const okIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const streakTxt=n=>n?`Streak: ${n} day${n>1?'s':''}`:'Streak: 0, start a new one today!';
 function dailyCard(){const t=today(),d=dget(),done=d.done===t,st=dStreak(),prog=!done&&d.run&&d.run.date===t?d.run.ans.length:0;
-  const line=done?`Done: ${d.hist[t]}/5 · ${streakTxt(st)}. New one tomorrow.`:prog?`You’re on question ${prog+1} of 5. Tap to finish.`:`5 questions · ${streakTxt(st)}`;
+  const line=done?`Done: ${d.hist[t]}/${DN(t)} · ${streakTxt(st)}. New one tomorrow.`:prog?`You’re on question ${prog+1} of ${DN(t)}. Tap to finish.`:`${DN(t)} questions · ${streakTxt(st)}`;
   return `<button class="daily ${done?'done':''}" id="dly"><span class="dic">${done?okIcon:dIcon}</span><span><b>Daily Dodger</b><small>${line}</small></span><span class="dgo">${done?'See it':prog?'Finish':'Go'}</span></button>`}
 const ansText=q=>(Array.isArray(q.c)?q.c:[q.c]).map(i=>q.t==='tf'?['True','False'][i]:q.o[i]).join(', ');
 function yesterday(){const y=dstr(dnum(today())-1),d=dget(),sc=d.hist&&d.hist[y];
-  return `<details><summary>Yesterday’s answers${sc!=null?` (you got ${sc}/5)`:''}</summary><ul class="recap">${dailyIds(y).map(id=>{const q=qById(id);return `<li><span class="s">?</span><span>${esc(q.q)}<em>${esc(ansText(q))}</em></span></li>`}).join('')}</ul></details>`}
+  return `<details><summary>Yesterday’s answers${sc!=null?` (you got ${sc}/${DN(y)})`:''}</summary><ul class="recap">${dailyIds(y).map(id=>{const q=qById(id);return `<li><span class="s">?</span><span>${esc(q.q)}<em>${esc(ansText(q))}</em></span></li>`}).join('')}</ul></details>`}
 function dailyResult(){
   const N=S.quiz.length,s=score(),pr=S.daily.practice,d=pr?dget():dRecord(),st=pr?dStreak():d.streak,t=S.daily.date;
   hdr.textContent=pr?'Practice round':'Daily Dodger';
   const recap=recapHtml();
-  const head=pr?`Practice: ${s} of ${N}.`:`You got ${s} of ${N} today.`,more=pr?`No score for practice. ${d.done===today()?`Today’s Daily Dodger: ${d.hist[d.done]}/5.`:'Today’s scored Daily Dodger is still waiting on the home screen.'}`:'Come back tomorrow for five new questions.';
-  app.innerHTML=`<div class="res dres">`+mini(sMLB())+`<div class="wrap docked"><div class="scorerow"><div class="big ${s>=4?'win':''}" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
+  const head=pr?`Practice: ${s} of ${N}.`:`You got ${s} of ${N} today.`,more=pr?`No score for practice. ${d.done===today()?`Today’s Daily Dodger: ${d.hist[d.done]}/${DN(d.done)}.`:'Today’s scored Daily Dodger is still waiting on the home screen.'}`:'Come back tomorrow for new questions.';
+  app.innerHTML=`<div class="res dres">`+mini(sMLB())+`<div class="wrap docked"><div class="scorerow"><div class="big ${s>=dPass(N)?'win':''}" id="sc" data-final="${s}/${N}" data-rest="/${N}">0/${N}</div><h2 style="margin:0">${head}</h2></div>
     <p class="lede">${more}${pr?'':` <b class="dstreak">${st}-day streak${st>1&&st>=(d.best||0)?', your best yet':''}.</b>`}${!pr&&d.taken===t?' <span class="warn">Someone named '+esc(S.name)+' already posted today, so this score stays on your phone.</span>':''}</p>${pr?'':`<div class="cardpv brd" id="cpv"></div>`}
     <div class="row acts dacts">${pr?'':`<button class="btn share" id="share">${SHARE_I}Share it</button>`}<button class="btn ghost" id="prac">Home Run Derby</button></div>
     <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>${recap}${yesterday()}${cta('<button class="btn pulse" id="hm">Back to the clubhouse</button>')}</div></div>`;
   if(!pr){const card={kicker:'Daily Dodger',big:`${s}/${N}`,sub:st>1?`${st}-day streak`:'Day 1 of a new streak',file:'daily-'+t,day:t};prepCard(card);cardCv.setAttribute('aria-label','Your Daily Dodger share card');
     const cpv=document.getElementById('cpv');if(online())boardTabs(cpv,[['card','My card'],['today','Everyone today'],['streaks','Streaks']],S.ans);else cpv.appendChild(cardCv);
-    document.getElementById('share').onclick=()=>shareCard(card,`Daily Dodger at Dodger School: ${s}/${N}${st>1?`, ${st}-day streak`:''}. Same 5 questions for everyone today. ${SITE}`)}
+    document.getElementById('share').onclick=()=>shareCard(card,`Daily Dodger at Dodger School: ${s}/${N}${st>1?`, ${st}-day streak`:''}. Same ${N} questions for everyone today. ${SITE}`)}
   document.getElementById('prac').onclick=()=>{sfx.charge();derbyNew();go('derby')};
   document.getElementById('hm').onclick=()=>{sfx.click();dLeave();go('fork')};
   if(S.daily.seen){const el=document.getElementById('sc');el.textContent=el.dataset.final;return}
   S.daily.seen=true;dMarkSeen();saveState();const el=document.getElementById('sc');countUp(el,s);
-  setTimeout(()=>{if(s>=4){org.promote();fireworks(FXC.mlb,s===N?6:3)}else sfx.whiff()},RM?0:950);
+  setTimeout(()=>{if(s>=dPass(N)){org.promote();fireworks(FXC.mlb,s===N?6:3)}else sfx.whiff()},RM?0:950);
 }
 
 /* ---------- SCOREBOARD (Supabase). Project "dodger-school". Publishable key only: safe in a public page. Never put a secret key here. Blank = offline. ---------- */
@@ -1608,7 +1610,7 @@ async function sb(path,opt={}){if(!SB.url||!SB.key)return null;const c=new Abort
   try{const r=await fetch(SB.url.replace(/\/$/,'')+'/rest/v1/'+path,{...opt,signal:c.signal,headers:{apikey:SB.key,...(SB.key.startsWith('sb_')?{}:{Authorization:'Bearer '+SB.key}),'Content-Type':'application/json',...(opt.headers||{})}});
     if(!r.ok)return {err:r.status};const tx=await r.text();return {data:tx?JSON.parse(tx):null}}catch(e){return null}finally{clearTimeout(t)}}
 const DEMO_N=['Mike Delgado','Linda Ortiz','Ron Takahashi','Sue Kowalski','Dale Brenner','Marge Feeney','Hector Ruiz','Pat Lindqvist','Carol Dunn','Walt Simmons','Ida Moreno','Frank Pellegrini','Joyce Hart','Earl Banks','Nancy Cho','Buck Anders','Rita Vance','Lou Gentry'];
-function demoRows(day){const r=srng(day+'/demo'),hard=DMIX.map(d=>({e:.85,m:.65,h:.4}[d]));
+function demoRows(day){const r=srng(day+'/demo'),hard=dmix(day).map(d=>({e:.85,m:.65,h:.4}[d]));
   const rows=DEMO_N.filter(n=>!isMe(n)).slice(0,10+Math.floor(r()*8)).map(n=>{const a=hard.map(p=>r()<p);return {player:n,answers:a,score:a.filter(Boolean).length,streak:1+Math.floor(r()*r()*24)}});
   const d=dget();if(d.done===day&&d.run)rows.push({player:S.name,answers:d.run.ans,score:d.run.ans.filter(Boolean).length,streak:d.streak||1,me:1});return rows}
 let dTodayC=null,dStrC=null;
@@ -1624,18 +1626,18 @@ async function loadStreaks(){if(!online())return null;const t=today(),y=dstr(dnu
 async function dSubmit(){const d=dget(),p=d.pend;if(!p||DEMO||!SB.url||!SB.key)return;
   if(dnum(today())-dnum(p.day)>1){delete d.pend;store.set('ds-daily',d);return}
   const r=await sb('daily_results',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(p)});if(!r)return;
-  const d2=dget();delete d2.pend;if(r.err===409)d2.taken=p.day;else if(r.data&&r.data[0]){d2.srv=r.data[0].streak;d2.srvDay=p.day;if(d2.srv>(d2.streak||0)&&d2.last===p.day){d2.streak=d2.srv;d2.best=Math.max(d2.best||0,d2.srv)}}store.set('ds-daily',d2);dTodayC=null;dStrC=null}
+  if(r.err&&r.err!==409)return;/* rejected: keep it pending and retry next visit */const d2=dget();delete d2.pend;if(r.err===409)d2.taken=p.day;else if(r.data&&r.data[0]){d2.srv=r.data[0].streak;d2.srvDay=p.day;if(d2.srv>(d2.streak||0)&&d2.last===p.day){d2.streak=d2.srv;d2.best=Math.max(d2.best||0,d2.srv)}}store.set('ds-daily',d2);dTodayC=null;dStrC=null}
 const pct=(rows,i)=>rows&&rows.length?Math.round(rows.filter(x=>x.answers&&x.answers[i]).length*100/rows.length):null;
 function crowdLine(i){if(!S.daily||S.daily.practice||!dTodayC||dTodayC.day!==S.daily.date)return '';const rows=dTodayC.rows.filter(x=>!x.me&&!isMe(x.player));
   if(!rows.length)return `<span class="crowd">You’re one of the first fans in the box today.</span>`;
   return `<span class="crowd"><b>${pct(rows,i)}%</b> of ${rows.length} fan${rows.length>1?'s':''} got this one right today.</span>`}
 const sampleNote=()=>DEMO?'<p class="sample">Sample numbers in this preview only.</p>':'';
-function paneToday(rows,mine){if(!rows)return `<p class="pmsg">Couldn’t reach the scoreboard. Your score is saved on this phone.</p>`;
+function paneToday(rows,mine,day){const DM=dmix(day||today()),n5=DM.length,pn=dPass(n5);if(!rows)return `<p class="pmsg">Couldn’t reach the scoreboard. Your score is saved on this phone.</p>`;
   if(!rows.length)return `<p class="pmsg">Nobody has finished today’s Daily Dodger yet. Be the first.</p>`;
-  const n=rows.length,avg=(rows.reduce((a,x)=>a+x.score,0)/n).toFixed(1),pass=rows.filter(x=>x.score>=4).map(x=>short(shown(x))),shown=pass.slice(0,innerWidth<701?(innerHeight<700?3:5):8);
-  return `<p class="bhead"><b>${n}</b> fan${n>1?'s':''} played today · average <b>${avg}</b>/5</p>
-    <ul class="qbars">${DMIX.map((_,i)=>{const p=pct(rows,i),m=mine&&mine[i]!=null?(mine[i]?'y':'n'):'';return `<li><span class="ql">Q${i+1}</span><span class="qy ${m}">${m==='y'?'✓':m==='n'?'✗':''}</span><span class="qb"><i style="width:${p}%"></i></span><span class="qp">${p}%</span></li>`}).join('')}</ul>
-    <p class="passed"><b>Passed today (4 or 5 right):</b> ${pass.length?esc(shown.join(', '))+(pass.length>shown.length?` and ${pass.length-shown.length} more`:''):'nobody yet'}</p>${sampleNote()}`}
+  const n=rows.length,avg=(rows.reduce((a,x)=>a+x.score,0)/n).toFixed(1),pass=rows.filter(x=>x.score>=pn).map(x=>short(shown(x))),shown=pass.slice(0,innerWidth<701?(innerHeight<700?3:5):8);
+  return `<p class="bhead"><b>${n}</b> fan${n>1?'s':''} played today · average <b>${avg}</b>/${n5}</p>
+    <ul class="qbars">${DM.map((_,i)=>{const p=pct(rows,i),m=mine&&mine[i]!=null?(mine[i]?'y':'n'):'';return `<li><span class="ql">Q${i+1}</span><span class="qy ${m}">${m==='y'?'✓':m==='n'?'✗':''}</span><span class="qb"><i style="width:${p}%"></i></span><span class="qp">${p}%</span></li>`}).join('')}</ul>
+    <p class="passed"><b>${n5>=5?'Passed today (4 or 5 right):':`Perfect today (${n5} for ${n5}):`}</b> ${pass.length?esc(shown.join(', '))+(pass.length>shown.length?` and ${pass.length-shown.length} more`:''):'nobody yet'}</p>${sampleNote()}`}
 function paneStreaks(list){if(!list)return `<p class="pmsg">Couldn’t reach the scoreboard. Try again in a bit.</p>`;if(!list.length)return `<p class="pmsg">No streaks yet. Start one today.</p>`;
   list=list.filter((x,i)=>!isMe(x.player)||list.findIndex(y=>isMe(y.player))===i);const top=list.slice(0,innerWidth<701?(innerHeight<700?4:5):7),mi=list.findIndex(x=>isMe(x.player));
   return `<p class="bhead">Longest Daily Dodger streaks going now</p><ol class="lb">${top.map((x,i)=>`<li class="${isMe(x.player)?'me':''}"><span>${i+1}</span><b>${esc(short(shown(x)))}</b><em>${x.streak} day${x.streak>1?'s':''}</em></li>`).join('')}</ol>
@@ -1644,7 +1646,7 @@ function paneStreaks(list){if(!list)return `<p class="pmsg">Couldn’t reach the
 function boardTabs(el,tabs,mine){const draw=k=>{el.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const pn=el.querySelector('.pane');
     if(k==='card'){pn.innerHTML='';if(cardCv)pn.appendChild(cardCv);return}
     pn.innerHTML='<p class="pmsg">Checking the scoreboard…</p>';
-    (k==='today'?loadToday(S.daily?S.daily.date:today(),true).then(r=>paneToday(r,mine)):loadStreaks().then(paneStreaks)).then(h=>{if(document.body.contains(pn)&&el.querySelector('.tab.on').dataset.k===k)pn.innerHTML=h})};
+    (k==='today'?loadToday(S.daily?S.daily.date:today(),true).then(r=>paneToday(r,mine,S.daily?S.daily.date:today())):loadStreaks().then(paneStreaks)).then(h=>{if(document.body.contains(pn)&&el.querySelector('.tab.on').dataset.k===k)pn.innerHTML=h})};
   el.innerHTML=`<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" data-k="${k}">${l}</button>`).join('')}</div><div class="pane"></div>`;
   el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{sfx.click();draw(b.dataset.k)});draw(tabs[0][0])}
 function board(){hdr.textContent='Scoreboard';
@@ -1662,8 +1664,8 @@ function fork(){
     <h1>What’s the play, <span class="nm fnm" style="--nl:${Math.max(5,[...(S.name||'rookie').split(' ')[0]].length+1)}">${esc((S.name||'rookie').split(' ')[0])}?</span></h1><p class="lede">Your cleats are laced. Two ways to spend today at the ballpark.</p>
     <div class="forks">
       <button class="road r-day ${done?'done':''}" id="fd"><span class="rk">Quick at-bat · 2 minutes</span><span class="rt"><i class="ric">${done?okIcon:dIcon}</i>Daily Dodger</span>
-        <span class="rb">${done?`Done today: ${d.hist[t]}/5. ${streakTxt(st)}. New questions tomorrow.`:prog?`You’re on question ${prog+1} of 5. Pick up where you left off.`:`Five questions, the same ones for every fan today. ${streakTxt(st)}`}</span>
-        <span class="rgo">${done?'See my score':prog?'Finish today’s five':'Step in the box'}</span></button>
+        <span class="rb">${done?`Done today: ${d.hist[t]}/${DN(t)}. ${streakTxt(st)}. New questions tomorrow.`:prog?`You’re on question ${prog+1} of ${DN(t)}. Pick up where you left off.`:`${DN(t)===3?'Three':'Five'} questions, the same ones for every fan today. ${streakTxt(st)}`}</span>
+        <span class="rgo">${done?'See my score':prog?`Finish today’s ${DN(t)===3?'three':'five'}`:'Step in the box'}</span></button>
       <button class="road r-cert" id="fc"><span class="rk">The long season · 5 levels</span><span class="rt"><i class="ric">${seal}</i>Make the Majors</span>
         <span class="rb">${isGrad()?'You graduated. Your <b>Trophy Room</b> is open, and the climb is always there for another lap.':'Rookie Ball to Chavez Ravine. Graduate with your <b>Diploma of True Blue Fandom</b>.'}</span>
         <span class="rgo">${isGrad()&&(!cont||cont==='mlb')?'Trophy Room & clubhouse':cont?`Back to ${esc(LV[cont].name)}`:'Start the climb'}</span></button>
