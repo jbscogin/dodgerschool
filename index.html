@@ -426,12 +426,21 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .dhud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#121212;border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);margin-bottom:10px;overflow:hidden}
 .dhud div{text-align:center;padding:4px;border-right:2px solid #2c2c2c}.dhud div:last-child{border:0}
 .dhud small{display:block;font:600 11px/1.2 Archivo,sans-serif;color:#9da7b3}.dhud b{font:400 22px/1.15 Bungee,sans-serif;color:#ffb02e;text-shadow:0 0 10px #ffb02e99;font-variant-numeric:tabular-nums}
-.dstage{position:relative;height:clamp(250px,calc(100dvh - 340px),520px);border:4px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#0a2149}
-.dstage canvas{display:block;width:100%;height:100%}
-.dcall{position:absolute;left:0;right:0;top:7%;text-align:center;font:400 clamp(20px,6vw,34px)/1.1 Bungee,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink);pointer-events:none;padding:0 10px}
+.dstage{position:relative;height:clamp(250px,calc(100dvh - 340px),520px);border:4px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#3f9a4c}
+.dstage canvas{position:relative;display:block;width:100%;height:100%}
+.dstage .scene{position:absolute;left:0;top:0;width:100%;height:43.5%;border:0}
+.dcall{position:absolute;left:0;right:0;top:5%;text-align:center;font:400 clamp(20px,6vw,34px)/1.1 Bungee,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink);pointer-events:none;padding:0 10px}
 .ddots{justify-content:center;margin:10px 0 4px}.dots i.f{background:var(--gold)}
 .dtip{text-align:center;margin:4px 0 0;font-size:14px}
 @media(max-width:700px){.derby .wrap{padding-top:10px}.dhud b{font-size:18px}.ddots i{width:20px;height:20px;border-width:2px}.dtip{font-size:12.5px;line-height:1.3}}
+/* derby results on phones: everything centered, the share card grows to fill the screen above the bottom bar */
+.dby .dpb{display:block;margin-top:4px}
+@media(max-width:700px){
+ .dby .wrap{text-align:center}.dby .scorerow{justify-content:center;gap:12px}.dby .scorerow h2{font-size:clamp(17px,5.2vw,22px);line-height:1.1;text-align:left;max-width:9.5em}
+ .dby .lede{display:block;font-size:15px;line-height:1.35;margin:6px 0 10px}
+ .dres.dby .cardpv{display:flex;justify-content:center;margin:0 0 14px}.dres.dby .cardpv canvas{width:clamp(150px,calc(100dvh - 432px),min(84vw,340px))}
+ .dby .dacts{justify-content:center}.dby #msg:empty{display:none}
+}
 /* ---------- TROPHY ROOM ---------- */
 .troom{min-height:100%;background:radial-gradient(ellipse 80% 60% at 50% 0,#7a5639 0,#4a3324 55%,#2e2016 100%)}
 .troom h2{margin-bottom:4px}.troom .lede{color:#e9dcc6;font-size:16px;margin-bottom:14px}
@@ -1057,7 +1066,7 @@ function pav(x0,tile,roof,wallc){
   return `<path d="${top}V300H${x0}Z" fill="${wallc}"/><g transform="translate(${x0} 270)"><rect width="420" height="30" fill="url(#cr)"/></g><path d="${col}" stroke="#fff" stroke-width="2" opacity=".4"/><rect x="${x0}" y="264" width="420" height="7" fill="${INK}" opacity=".3"/>${R}`}
 const SV=(cls,body,label)=>`<svg class="scene ${cls||''}" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}">${body}</svg>`;
 
-function sMLB(cls){
+function sMLB(cls,bk){
   const r=rng(11),cols=['#ffffff','#005A9C','#E03A3E','#0d1f33','#f6c343','#7fb8ea','#ffffff'];
   let city='';for(let x=470;x<728;){const w=11+r()*12,h=14+r()*20+40*Math.max(0,1-Math.abs(x+w/2-600)/105);city+=`<rect x="${f0(x)}" y="${f0(250-h)}" width="${f0(w)}" height="${f0(h)}"/>`;x+=w+1}
   const trees=dots(r,30,r=>[448+r()*304,249+r()*12],['#4f7a45','#5d8a50','#456e3e'],9);
@@ -1078,9 +1087,9 @@ function sMLB(cls){
   ${pav(25,0,'#f4f7fa','#0a4f8f')}${pav(755,0,'#f4f7fa','#0a4f8f')}${hex(235)}${hex(965)}
   <g font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="30" fill="#f6c343" text-anchor="middle"><text x="235" y="206">CLASS IS</text><text x="965" y="206">IN SESSION</text></g>
   </g>${wall('#005A9C','#ffd24a')}${fpole(60,1)}${fpole(1140,-1)}
-  ${field('url(#grass)','#c98b5a','#3f9a4b')}${team('#fff','#005A9C')}
+  ${bk?'':`${field('url(#grass)','#c98b5a','#3f9a4b')}${team('#fff','#005A9C')}
   <g class="px" data-d="24">${corners(r,cols,['#f2c230','#ee8a2c','#2bb3b1','#5fa3dd'])}</g>
-  <g class="mo"><circle r="10" fill="#fff" stroke="#e04848" stroke-width="2"><animateMotion dur="3.2s" repeatCount="1" fill="freeze" path="M600 400 Q660 20 1080 120"/></circle></g>`,'A sunny ballpark with hexagonal scoreboards, palm trees and a packed crowd');
+  <g class="mo"><circle r="10" fill="#fff" stroke="#e04848" stroke-width="2"><animateMotion dur="3.2s" repeatCount="1" fill="freeze" path="M600 400 Q660 20 1080 120"/></circle></g>`}`,'A sunny ballpark with hexagonal scoreboards, palm trees and a packed crowd');
 }
 function sAA(cls){
   const r=rng(41),cols=['#ffffff','#005A9C','#7fb8ea','#0d1f33','#ffffff','#ffd24a'];let fw='',st='';
@@ -1885,7 +1894,7 @@ function derby(){
   if(!S.derby)derbyNew();const D=S.derby;hdr.textContent='Home Run Derby';
   if(D.done)return derbyEnd();
   app.innerHTML=`<div class="derby"><div class="wrap docked"><div class="dhud"><div><small>Pitch</small><b id="dpn">${Math.min(D.n+1,DPITCH)}/${DPITCH}</b></div><div><small>Homers</small><b id="dhr">${D.hr}</b></div><div><small>Distance</small><b id="dft">${D.ft.toLocaleString()}</b></div></div>
-    <div class="dstage" id="dst"><canvas id="dcv" aria-label="Batter’s view of the pitcher. Tap to swing."></canvas><div class="dcall" id="dcall" aria-live="polite">Step in</div></div>
+    <div class="dstage" id="dst">${sMLB('',1).replace('viewBox="0 0 1200 420"','viewBox="335 0 530 314"').replace('xMidYMid slice','xMidYMax slice').replace('role="img"','aria-hidden="true"')}<canvas id="dcv" aria-label="Batter’s view of the pitcher. Tap to swing."></canvas><div class="dcall" id="dcall" aria-live="polite">Step in</div></div>
     <div class="dots ddots">${Array.from({length:DPITCH},(_,i)=>`<i class="${D.log[i]||''}"></i>`).join('')}</div>
     <p class="note dtip">Swing when the ball reaches the box. Early or late and it’s foul or a whiff.</p>
     ${cta('<button class="btn swing" id="dsw">Swing</button>')}</div></div>`;
@@ -1899,26 +1908,59 @@ function derby(){
   dg.pitchT=setTimeout(dPitch,1000);
 }
 window.addEventListener('resize',()=>{if(S.view==='derby'&&dg&&dg.size)dg.size()});
-/* the background (sky, lights, crowd, field) is drawn once per size and reused */
+/* the ballpark above the wall is the Majors scene (SVG, behind the canvas); the field is drawn once per size and reused */
+const DHZ=.435;
 function dBg(){const{W,H}=dg,c=document.createElement('canvas'),d=Math.min(2,window.devicePixelRatio||1);c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.scale(d,d);
-  const hz=H*.43,g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#06122b');g.addColorStop(1,'#1a4580');x.fillStyle=g;x.fillRect(0,0,W,hz);
-  for(let i=0;i<40;i++){x.fillStyle=`rgba(255,255,255,${(.2+Math.random()*.5).toFixed(2)})`;x.fillRect(Math.random()*W,Math.random()*hz*.45,1.4,1.4)}
-  [[W*.1,H*.05],[W*.9,H*.05]].forEach(([lx,ly])=>{const rg=x.createRadialGradient(lx,ly,2,lx,ly,W*.28);rg.addColorStop(0,'#fff6c8cc');rg.addColorStop(1,'#fff6c800');x.fillStyle=rg;x.fillRect(lx-W*.3,ly-W*.3,W*.6,W*.6);
-    x.fillStyle='#0d1f33';x.fillRect(lx-1.5,ly,3,hz*.62);x.fillStyle='#fffbe6';for(let k=0;k<8;k++)x.fillRect(lx-14+(k%4)*7.5,ly-6+Math.floor(k/4)*6,5,4)});
-  const cTop=H*.2,cBot=H*.37,cols=['#e9edf2','#005A9C','#7fb8ea','#ffd24a','#E03A3E','#f3ead8','#1d3f7a'];
-  x.fillStyle='#132c55';x.fillRect(0,cTop,W,cBot-cTop);
-  for(let y=cTop+3;y<cBot;y+=5)for(let xx=(y%2)*3;xx<W;xx+=6){x.fillStyle=cols[Math.floor(Math.random()*cols.length)];x.beginPath();x.arc(xx,y,1.9,0,7);x.fill()}
-  x.fillStyle='#005A9C';x.fillRect(0,cBot,W,hz-cBot);x.fillStyle='#ffd24a';x.fillRect(0,cBot,W,2.5);
-  x.font=`${Math.round(H*.035)}px Bungee, sans-serif`;x.textAlign='center';x.fillStyle='#fff';[['330',.08],['375',.3],['395',.5],['375',.7],['330',.92]].forEach(([t,k])=>x.fillText(t,W*k,cBot+(hz-cBot)*.75));
-  const gg=x.createLinearGradient(0,hz,0,H);gg.addColorStop(0,'#2f7a3c');gg.addColorStop(1,'#3f9a4c');x.fillStyle=gg;x.fillRect(0,hz,W,H-hz);
-  x.fillStyle='#ffffff10';for(let i=-6;i<7;i+=2){x.beginPath();x.moveTo(W/2+i*W*.05,hz);x.lineTo(W/2+(i+1)*W*.05,hz);x.lineTo(W/2+(i+1)*W*.42,H);x.lineTo(W/2+i*W*.42,H);x.fill()}
-  x.fillStyle='#c98b56';x.beginPath();x.ellipse(W/2,H*.53,W*.08,H*.022,0,0,7);x.fill();
-  x.beginPath();x.moveTo(0,H);x.quadraticCurveTo(W/2,H*.72,W,H);x.fill();
-  x.fillStyle='#fff';x.beginPath();const px=W/2,py=H*.975,pw=W*.07;x.moveTo(px-pw,py-6);x.lineTo(px+pw,py-6);x.lineTo(px+pw,py);x.lineTo(px,py+8);x.lineTo(px-pw,py);x.fill();
+  const hz=H*DHZ,my=H*.575;
+  const gg=x.createLinearGradient(0,hz,0,H);gg.addColorStop(0,'#2f8a3e');gg.addColorStop(1,'#46a352');x.fillStyle=gg;x.fillRect(0,hz,W,H-hz);
+  x.fillStyle='#ffffff12';for(let i=-7;i<8;i+=2){x.beginPath();x.moveTo(W/2+i*W*.05,hz);x.lineTo(W/2+(i+1)*W*.05,hz);x.lineTo(W/2+(i+1)*W*.42,H);x.lineTo(W/2+i*W*.42,H);x.fill()}
+  x.fillStyle='#8a5a34';x.fillRect(0,hz,W,3);x.fillStyle='#c98b5a';x.fillRect(0,hz+1,W,H*.012);
+  x.font=`${Math.max(9,Math.round(H*.026))}px Bungee, sans-serif`;x.textAlign='center';x.fillStyle='#fff';[['375',.14],['395',.5],['375',.86]].forEach(([t,k])=>x.fillText(t,W*k,hz-H*.008));
+  /* infield dirt arc, mound, rubber */
+  x.fillStyle='#c98b5a';x.beginPath();x.ellipse(W/2,H*.5,W*.62,H*.03,0,0,7);x.fill();
+  x.fillStyle='#3a9648';x.beginPath();x.ellipse(W/2,H*.54,W*.5,H*.036,0,0,7);x.fill();
+  x.fillStyle='#b97c4c';x.beginPath();x.ellipse(W/2,my+H*.012,W*.15,H*.03,0,0,7);x.fill();x.fillStyle='#d39a66';x.beginPath();x.ellipse(W/2,my+H*.006,W*.13,H*.022,0,0,7);x.fill();
+  x.fillStyle='#fff';x.fillRect(W/2-W*.022,my-1.5,W*.044,3);
+  /* home plate circle, batter's boxes, plate */
+  x.fillStyle='#c98b5a';x.beginPath();x.moveTo(0,H);x.lineTo(0,H*.93);x.quadraticCurveTo(W/2,H*.76,W,H*.93);x.lineTo(W,H);x.fill();
+  x.strokeStyle='#ffffffcc';x.lineWidth=2.5;[-1,1].forEach(k=>{x.beginPath();x.moveTo(W/2+k*W*.15,H*.9);x.lineTo(W/2+k*W*.2,H+2);x.moveTo(W/2+k*W*.15,H*.9);x.lineTo(W/2+k*W*.36,H*.9);x.stroke()});
+  x.fillStyle='#fff';x.strokeStyle='#0d1f33';x.lineWidth=1.5;x.beginPath();const px=W/2,py=H*.972,pw=W*.075;x.moveTo(px-pw,py-7);x.lineTo(px+pw,py-7);x.lineTo(px+pw,py);x.lineTo(px,py+9);x.lineTo(px-pw,py);x.closePath();x.fill();x.stroke();
   dg.bg=c}
+/* pitcher: right-hander seen from the plate, so the throwing arm is on screen left. Each pose lists joints in body-heights from the feet. */
+const DPOSE=[
+ /* set      */{t:0,  hip:[0,-.47],sh:[0,-.78],hd:[0,-.9], te:[-.13,-.62],th:[-.01,-.66],ge:[.13,-.62],gh:[.02,-.66],lk:[.06,-.24],lf:[.06,0],  bk:[-.06,-.24],bf:[-.06,0]},
+ /* leg kick */{t:.34,hip:[-.01,-.47],sh:[-.02,-.79],hd:[-.02,-.91],te:[-.14,-.66],th:[-.02,-.72],ge:[.12,-.66],gh:[.01,-.72],lk:[.1,-.52],lf:[.13,-.3],bk:[-.06,-.24],bf:[-.06,0]},
+ /* cocked   */{t:.72,hip:[.01,-.42],sh:[0,-.73],hd:[.02,-.85],te:[-.25,-.76],th:[-.27,-.99],ge:[.2,-.7], gh:[.27,-.58],lk:[.13,-.2], lf:[.15,.035],bk:[-.08,-.2], bf:[-.09,0]},
+ /* release  */{t:1,  hip:[.03,-.4], sh:[.04,-.7], hd:[.08,-.8], te:[-.13,-.9], th:[-.17,-1.1], ge:[.16,-.62],gh:[.1,-.52], lk:[.14,-.2], lf:[.15,.04], bk:[-.09,-.2], bf:[-.11,-.02]},
+ /* follow   */{t:1.4,hip:[.04,-.38],sh:[.07,-.62],hd:[.1,-.71], te:[.02,-.5],  th:[.14,-.34], ge:[.17,-.56],gh:[.1,-.5],  lk:[.14,-.19],lf:[.15,.04], bk:[-.13,-.26],bf:[-.2,-.14]}];
+function dPose(q){let a=DPOSE[0],b=DPOSE[DPOSE.length-1];if(q<=0)return a;if(q>=b.t)return b;for(let i=1;i<DPOSE.length;i++)if(q<=DPOSE[i].t){a=DPOSE[i-1];b=DPOSE[i];break}
+  let k=(q-a.t)/(b.t-a.t);k=k*k*(3-2*k);const o={};for(const j in a)if(j!=='t')o[j]=[a[j][0]+(b[j][0]-a[j][0])*k,a[j][1]+(b[j][1]-a[j][1])*k];return o}
+function dPitcher(x,mx,fy,h,P){const X=j=>mx+P[j][0]*h,Y=j=>fy+P[j][1]*h,INKC='#0d1f33';
+  const limb=(pts,w,col)=>{[[INKC,w+3],[col,w]].forEach(([c,lw])=>{x.strokeStyle=c;x.lineWidth=lw;x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke()})};
+  x.save();x.lineCap='round';x.lineJoin='round';
+  x.fillStyle='#0003';x.beginPath();x.ellipse(mx+h*.03,fy+h*.03,h*.24,h*.035,0,0,7);x.fill();
+  const hw=h*.075,sw=h*.115,lw=h*.085,aw=h*.06;
+  const legL=[[X('hip')-hw*.6,Y('hip')],[X('bk'),Y('bk')],[X('bf'),Y('bf')]],legR=[[X('hip')+hw*.6,Y('hip')],[X('lk'),Y('lk')],[X('lf'),Y('lf')]];
+  limb(legL,lw,'#e9edf2');limb(legR,lw,'#f6f8fa');
+  [[X('bf'),Y('bf'),1],[X('lf'),Y('lf'),1.15]].forEach(([a,b,k])=>{x.fillStyle=INKC;x.beginPath();x.ellipse(a,b+h*.012,h*.05*k,h*.026*k,0,0,7);x.fill()});
+  const tA=(side)=>[X('sh')+side*sw,Y('sh')];
+  /* glove arm behind the torso, torso, belt */
+  limb([tA(1),[X('ge'),Y('ge')],[X('gh'),Y('gh')]],aw,'#005A9C');
+  x.fillStyle='#f6f8fa';x.strokeStyle=INKC;x.lineWidth=1.5;x.beginPath();x.moveTo(X('sh')-sw,Y('sh'));x.lineTo(X('sh')+sw,Y('sh'));x.lineTo(X('hip')+hw*1.15,Y('hip'));x.lineTo(X('hip')-hw*1.15,Y('hip'));x.closePath();x.fill();x.stroke();
+  x.fillStyle='#005A9C';x.fillRect(X('hip')-hw*1.15,Y('hip')-h*.022,hw*2.3,h*.03);
+  x.strokeStyle='#005A9C';x.lineWidth=Math.max(1,h*.012);x.beginPath();x.moveTo(X('sh'),Y('sh')+h*.02);x.lineTo(X('hip'),Y('hip')-h*.03);x.stroke();
+  /* glove */
+  x.fillStyle='#7a4a24';x.strokeStyle=INKC;x.lineWidth=1.5;x.beginPath();x.arc(X('gh'),Y('gh'),h*.052,0,7);x.fill();x.stroke();
+  /* head and cap */
+  x.fillStyle='#e8b98f';x.beginPath();x.arc(X('hd'),Y('hd'),h*.062,0,7);x.fill();x.stroke();
+  x.fillStyle='#005A9C';x.beginPath();x.arc(X('hd'),Y('hd')-h*.012,h*.066,Math.PI,0);x.closePath();x.fill();x.stroke();x.beginPath();x.ellipse(X('hd'),Y('hd')-h*.012,h*.075,h*.016,0,0,Math.PI);x.fill();x.stroke();
+  /* throwing arm on top */
+  limb([tA(-1),[X('te'),Y('te')],[X('th'),Y('th')]],aw,'#005A9C');
+  x.fillStyle='#e8b98f';x.strokeStyle=INKC;x.lineWidth=1.2;x.beginPath();x.arc(X('th'),Y('th'),h*.03,0,7);x.fill();x.stroke();
+  x.restore();return[X('th'),Y('th')]}
 const DZONE=()=>({x:dg.W/2,y:dg.H*.79,w:Math.min(dg.W*.24,120),h:dg.H*.17});
 function dPitch(){if(S.view!=='derby'||!dg)return;const D=S.derby;if(D.n>=DPITCH)return;
-  const slow=Math.random()<.28,z=DZONE();dg.ph='windup';dg.t0=performance.now();dg.swing=-1;dg.flight=null;
+  const slow=Math.random()<.28,z=DZONE();dg.ph='windup';dg.t0=performance.now();dg.swing=-1;dg.flight=null;dg.p=0;dg.rel=0;
   dg.dur=slow?850+Math.random()*120:560+Math.random()*120;dg.mph=slow?Math.round(82+Math.random()*6):Math.round(93+Math.random()*7);
   dg.tx=z.x+(Math.random()-.5)*z.w*.5;dg.ty=z.y+(Math.random()-.5)*z.h*.4;document.getElementById('dcall').textContent='';
 }
@@ -1941,29 +1983,27 @@ function dHud(){const D=S.derby,q=id=>document.getElementById(id);if(!q('dhr'))r
   document.querySelectorAll('.ddots i').forEach((d,i)=>d.className=D.log[i]||'')}
 function dNext(ms){clearTimeout(dg.pitchT);dg.pitchT=setTimeout(()=>{if(S.view!=='derby')return;if(S.derby.n>=DPITCH){S.derby.done=true;derbyEnd();return}dPitch()},ms)}
 function dFrame(t){if(S.view!=='derby'||!dg||!dg.cv.isConnected){dgRaf=0;return}
-  const{x,W,H}=dg;if(!dg.bg)dBg();x.drawImage(dg.bg,0,0,W,H);
-  const mx=W/2,my=H*.5,ph=dg.ph,el=t-dg.t0,s=H*.075;
-  /* pitcher */
-  let arm=0;if(ph==='windup'){arm=Math.min(1,el/650);if(el>=700){dg.ph='pitch';dg.t0=t}}else if(ph==='pitch')arm=1.4;
-  x.save();x.translate(mx,my);x.fillStyle='#e9edf2';x.strokeStyle='#0d1f33';x.lineWidth=1.5;
-  x.fillRect(-s*.18,-s*.55,s*.36,s*.5);x.strokeRect(-s*.18,-s*.55,s*.36,s*.5);x.fillStyle='#005A9C';x.fillRect(-s*.2,-s*.05,s*.4,s*.08);
-  x.fillStyle='#cfd8e2';x.fillRect(-s*.16,0,s*.13,s*.42);x.fillRect(s*.03,0,s*.13,s*.42);
-  x.fillStyle='#e8b98f';x.beginPath();x.arc(0,-s*.7,s*.14,0,7);x.fill();x.fillStyle='#005A9C';x.beginPath();x.arc(0,-s*.74,s*.15,Math.PI,0);x.fill();x.fillRect(0,-s*.76,s*.22,s*.05);
-  x.strokeStyle='#e9edf2';x.lineWidth=s*.1;x.lineCap='round';x.beginPath();x.moveTo(s*.16,-s*.48);const aa=-1.9+arm*2.6;x.lineTo(s*.16+Math.cos(aa)*s*.42,-s*.48+Math.sin(aa)*s*.42);x.stroke();
-  x.beginPath();x.moveTo(-s*.16,-s*.48);x.lineTo(-s*.34,-s*.25);x.stroke();x.restore();
+  const{x,W,H}=dg;if(!dg.bg)dBg();x.clearRect(0,0,W,H);x.drawImage(dg.bg,0,0,W,H);
+  const mx=W/2,fy=H*.575,ph=dg.ph,el=t-dg.t0,h=H*.25,WIND=780;
+  /* pitcher: set, leg kick, arm cocked, over-the-top release, follow-through, then back to the set */
+  if(ph==='windup'&&el>=WIND){dg.ph='pitch';dg.t0=t;dg.rel=t;dg.p=0}
+  let q=0,P;if(dg.ph==='windup')q=el/WIND;else if(dg.rel){const a=t-dg.rel;if(a<240)q=1+.4*a/240;else if(a<1000)q=1.4;else if(a<1350){const k=(a-1000)/350,A=DPOSE[4],B=DPOSE[0];P={};for(const j in B)if(j!=='t')P[j]=[A[j][0]+(B[j][0]-A[j][0])*k,A[j][1]+(B[j][1]-A[j][1])*k]}}
+  const hand=dPitcher(x,mx,fy,h,P||dPose(q));
+  if(dg.ph==='windup'&&q>.3){x.fillStyle='#fff';x.beginPath();x.arc(hand[0],hand[1]-h*.02,Math.max(1.6,h*.022),0,7);x.fill()}
+  if(dg.ph==='pitch'&&!dg.p){dg.sx=hand[0];dg.sy=hand[1]}
   /* strike zone */
-  const z=DZONE();x.strokeStyle='#ffffff55';x.setLineDash([6,5]);x.lineWidth=2;x.strokeRect(z.x-z.w/2,z.y-z.h/2,z.w,z.h);x.setLineDash([]);
+  const z=DZONE();x.strokeStyle='#ffffff66';x.setLineDash([6,5]);x.lineWidth=2;x.strokeRect(z.x-z.w/2,z.y-z.h/2,z.w,z.h);x.setLineDash([]);
   /* ball */
-  if(ph==='pitch'||ph==='out'&&dg.p<1.25){const p=dg.p=ph==='pitch'?(t-dg.t0)/dg.dur:dg.p+.02;
-    if(ph==='pitch'&&p>1.2){dOut('m','Strike! Watched it go by.',false)}
-    const k=Math.min(p,1.25),bx=mx+(dg.tx-mx)*k,by=my-s*.6+(dg.ty-(my-s*.6))*k+Math.sin(k*Math.PI)*-H*.03,r=1.5+H*.045*Math.pow(Math.max(0,k),2.3);dg.bx=bx;dg.by=by;
-    x.fillStyle='#0004';x.beginPath();x.ellipse(bx,Math.max(by+r,my+(H-my)*k*.9),r*.8,r*.25,0,0,7);x.fill();
-    x.fillStyle='#fff';x.beginPath();x.arc(bx,by,r,0,7);x.fill();if(r>5){x.strokeStyle='#E03A3E';x.lineWidth=Math.max(1,r*.12);x.beginPath();x.arc(bx-r*.9,by,r*.75,-.9,.9);x.stroke();x.beginPath();x.arc(bx+r*.9,by,r*.75,Math.PI-.9,Math.PI+.9);x.stroke()}}
-  if(ph==='windup'||ph==='pitch'){x.font=`${Math.round(H*.035)}px Bungee, sans-serif`;x.textAlign='right';x.fillStyle='#ffd24a';if(ph==='pitch'&&dg.p>.3)x.fillText(`${dg.mph} MPH`,W-10,H*.47)}
+  if(dg.ph==='pitch'||dg.ph==='out'&&dg.p<1.25){const p=dg.p=dg.ph==='pitch'?Math.max(.0001,(t-dg.t0)/dg.dur):dg.p+.02;
+    if(dg.ph==='pitch'&&p>1.2){dOut('m','Strike! Watched it go by.',false)}
+    const k=Math.min(p,1.25),sx=dg.sx,sy=dg.sy,bx=sx+(dg.tx-sx)*k,by=sy+(dg.ty-sy)*k+Math.sin(k*Math.PI)*-H*.025,r=Math.max(1.6,h*.022)+H*.045*Math.pow(Math.max(0,k),2.3);dg.bx=bx;dg.by=by;
+    x.fillStyle='#0004';x.beginPath();x.ellipse(bx,Math.max(by+r,fy+(H-fy)*k*.9),r*.8,r*.25,0,0,7);x.fill();
+    x.fillStyle='#fff';x.strokeStyle='#0d1f3366';x.lineWidth=1;x.beginPath();x.arc(bx,by,r,0,7);x.fill();x.stroke();if(r>5){x.strokeStyle='#E03A3E';x.lineWidth=Math.max(1,r*.12);x.beginPath();x.arc(bx-r*.9,by,r*.75,-.9,.9);x.stroke();x.beginPath();x.arc(bx+r*.9,by,r*.75,Math.PI-.9,Math.PI+.9);x.stroke()}}
+  if(dg.ph==='pitch'&&dg.p>.3){const fs=Math.round(H*.036);x.font=`${fs}px Bungee, sans-serif`;x.textAlign='right';x.lineWidth=4;x.strokeStyle='#0d1f33';x.lineJoin='round';x.strokeText(`${dg.mph} MPH`,W-10,H*.5);x.fillStyle='#ffd24a';x.fillText(`${dg.mph} MPH`,W-10,H*.5)}
   /* home run flight */
-  const f=dg.flight;if(f){const k=Math.min(1,(t-f.t0)/1100),e=1-Math.pow(1-k,2),fx=f.x0+(f.x1-f.x0)*e,fy=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*H*.25,r=Math.max(2,22*(1-e)+2);
-    x.strokeStyle='#ffd24a88';x.lineWidth=3;x.beginPath();for(let j=0;j<=12;j++){const kk=k*j/12,ee=1-Math.pow(1-kk,2);const tx=f.x0+(f.x1-f.x0)*ee,ty=f.y0+(f.y1-f.y0)*ee-Math.sin(kk*Math.PI)*H*.25;j?x.lineTo(tx,ty):x.moveTo(tx,ty)}x.stroke();
-    if(k<1){x.fillStyle='#fff';x.beginPath();x.arc(fx,fy,r,0,7);x.fill()}else{x.fillStyle='#ffd24a';x.beginPath();x.arc(f.x1,f.y1,6+Math.sin(t/80)*2,0,7);x.fill()}}
+  const f=dg.flight;if(f){const k=Math.min(1,(t-f.t0)/1100),e=1-Math.pow(1-k,2),fx=f.x0+(f.x1-f.x0)*e,fy2=f.y0+(f.y1-f.y0)*e-Math.sin(k*Math.PI)*H*.25,r=Math.max(2,22*(1-e)+2);
+    x.strokeStyle='#ffd24acc';x.lineWidth=3;x.beginPath();for(let j=0;j<=12;j++){const kk=k*j/12,ee=1-Math.pow(1-kk,2);const tx=f.x0+(f.x1-f.x0)*ee,ty=f.y0+(f.y1-f.y0)*ee-Math.sin(kk*Math.PI)*H*.25;j?x.lineTo(tx,ty):x.moveTo(tx,ty)}x.stroke();
+    if(k<1){x.fillStyle='#fff';x.strokeStyle='#0d1f33';x.lineWidth=1;x.beginPath();x.arc(fx,fy2,r,0,7);x.fill();x.stroke()}else{x.fillStyle='#ffd24a';x.strokeStyle='#0d1f33';x.lineWidth=1.5;x.beginPath();x.arc(f.x1,f.y1,6+Math.sin(t/80)*2,0,7);x.fill();x.stroke()}}
   /* bat */
   const sw=dg.swing>=0?Math.min(1,(t-dg.swing)/150):0,ang=-1.4-sw*1.95;x.save();x.translate(W*.84,H*1.01);x.rotate(ang);
   const bl=H*.42,bg=x.createLinearGradient(0,0,bl,0);bg.addColorStop(0,'#7a4a24');bg.addColorStop(1,'#d39a5e');x.fillStyle=bg;x.strokeStyle='#0d1f33';x.lineWidth=2;
@@ -1973,8 +2013,8 @@ function derbyEnd(){cancelAnimationFrame(dgRaf);const D=S.derby,best=store.get('
   const b2=store.get('ds-derby',best),day=today();hdr.textContent='Home Run Derby';
   const card={kicker:'Home Run Derby',big:`${D.hr} HR`,sub:D.hr?`${D.ft.toLocaleString()} ft total · longest ${D.long} ft`:'Ten swings, zero souvenirs',file:'derby-'+day,day};prepCard(card);cardCv.setAttribute('aria-label','Your Home Run Derby share card');
   const line=D.hr>=7?'The light towers are still shaking.':D.hr>=4?'The pavilion wants its baseballs back.':D.hr>=1?'A souvenir or two. Respectable.':'Zero homers. The bullpen cart driver is calling you “Skip.”';
-  app.innerHTML=`<div class="res dres"><div class="wrap docked"><div class="scorerow"><div class="big ${D.hr>=4?'win':''}" id="sc" data-final="${D.hr} HR">${D.hr} HR</div><h2 style="margin:0">${D.ft?`${D.ft.toLocaleString()} feet of homers.`:'No homers this round.'}</h2></div>
-    <p class="lede">${line}${D.long?` Longest: <b>${D.long} ft</b>.`:''} ${rec&&D.hr?'<b class="dstreak">New personal best!</b>':`Your best: ${b2.hr} HR, ${(b2.ft||0).toLocaleString()} ft.`}</p>
+  app.innerHTML=`<div class="res dres dby"><div class="wrap docked"><div class="scorerow"><div class="big ${D.hr>=4?'win':''}" id="sc" data-final="${D.hr} HR">${D.hr} HR</div><h2 style="margin:0">${D.ft?`${D.ft.toLocaleString()} feet of homers.`:'No homers this round.'}</h2></div>
+    <p class="lede">${line}${D.long?` Longest: <b>${D.long} ft</b>.`:''} <span class="dpb">${rec&&D.hr?'<b class="dstreak">New personal best!</b>':`Your best: ${b2.hr} HR, ${(b2.ft||0).toLocaleString()} ft.`}</span></p>
     <div class="cardpv" id="cpv"></div>
     <div class="row acts dacts"><button class="btn share" id="share">${SHARE_I}Share it</button><button class="btn ghost" id="again">Play again</button></div>
     <p class="note" id="msg" aria-live="polite"></p><div id="shr"></div>
