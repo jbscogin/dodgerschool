@@ -6,12 +6,16 @@ create table if not exists public.daily_results (
   player     text    not null check (char_length(btrim(player)) between 1 and 40),
   pkey       text    generated always as (lower(regexp_replace(btrim(player), '\s+', ' ', 'g'))) stored,
   day        date    not null,
-  answers    boolean[] not null check (cardinality(answers) = 5 and array_position(answers, null) is null),
+  answers    boolean[] not null check (cardinality(answers) in (3, 5) and array_position(answers, null) is null),
   score      smallint not null default 0,
   streak     integer  not null default 1,
   created_at timestamptz not null default now(),
   unique (pkey, day)                      -- one scored round per name per day (a repeat returns 409)
 );
+-- Dec 2026: the Daily Dodger went from 5 questions to 3. This lets an existing table accept both.
+alter table public.daily_results drop constraint if exists daily_results_answers_check;
+alter table public.daily_results add constraint daily_results_answers_check
+  check (cardinality(answers) in (3, 5) and array_position(answers, null) is null);
 create index if not exists daily_results_day_idx on public.daily_results (day);
 
 -- The server works out score and streak, so a player cannot post a fake streak.
