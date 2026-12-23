@@ -406,7 +406,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 @media(max-width:700px) and (max-height:700px){.daily small{font-size:13.5px}.cardpv canvas{width:min(210px,32vh)}}
 .warn{display:block;color:#ffd38a;font-size:.9em;margin-top:4px}
 .crowd{display:block;margin-top:6px;padding-top:6px;border-top:2px dashed #0d1f3333;font-weight:600}
-.fsb{position:relative;z-index:1;margin:32px 0 0}.fsb .linkish{font-size:17px;color:var(--gold)}
+.fsb{position:relative;z-index:1;margin:32px 0 0}.draft .fsb{margin-top:28px}.fsb .linkish{font-size:17px;color:var(--gold)}
 .tabs{display:flex;gap:7px;margin:0 0 9px;flex-wrap:wrap}
 .tab{font:400 13px/1 Bungee,sans-serif;padding:9px 12px;min-height:38px;border:3px solid var(--ink);border-radius:999px;background:#24384f;color:#fff;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
 .tab.on{background:var(--gold);color:var(--ink)}
@@ -441,7 +441,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .dhud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#121212;border:3px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);margin-bottom:10px;overflow:hidden}
 .dhud div{text-align:center;padding:4px;border-right:2px solid #2c2c2c}.dhud div:last-child{border:0}
 .dhud small{display:block;font:600 11px/1.2 Archivo,sans-serif;color:#9da7b3}.dhud b{font:400 22px/1.15 Bungee,sans-serif;color:#ffb02e;text-shadow:0 0 10px #ffb02e99;font-variant-numeric:tabular-nums}
-.dstage{position:relative;height:clamp(250px,calc(100dvh - 340px),520px);border:4px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#3f9a4c}
+.dstage{position:relative;height:clamp(218px,calc(100dvh - 376px),520px);border:4px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#3f9a4c}
 .dstage canvas{position:relative;display:block;width:100%;height:100%}
 .dstage .scene{position:absolute;left:0;top:0;width:100%;height:43.5%;border:0}
 .dcall{position:absolute;left:0;right:0;top:5%;text-align:center;font:400 clamp(20px,6vw,34px)/1.1 Bungee,sans-serif;color:#fff;text-shadow:3px 3px 0 var(--ink);pointer-events:none;padding:0 10px}
@@ -493,6 +493,18 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  /* keep the cards, their shadows and the tilted corners inside the dotted border */
  .forkpg{padding:0 13px 0 9px;width:100%}.draft .forkpg h1,.draft .forkpg .lede,.forkpg .fsb{margin-left:auto;margin-right:auto;position:relative;left:-2px}
  .forkpg .fsb{margin-top:18px}
+}
+/* set by fitQuiz() when a long question would not fit the phone screen */
+@media(max-width:700px){
+ body.tight.quizzing .scene.mini{display:none}
+ body.tight.quizzing .wrap{padding:6px 12px 18px}
+ body.tight .bar{margin-bottom:6px}body.tight .card{padding:10px 12px 11px}
+ body.tight .card .tag{margin-bottom:5px;padding:4px 7px}
+ body.tight.quizzing .card .q{font-size:16px;line-height:1.22;margin-bottom:8px}
+ body.tight .opts{gap:6px}body.tight .opt{min-height:42px;padding:4px 10px;font-size:15px;line-height:1.2}body.tight .opt .k{width:26px;height:26px;font-size:12px}
+ body.tight .dock{margin-top:10px;padding-top:6px}body.tight .dock .fb{padding:7px 11px;font-size:14px;line-height:1.32}body.tight .dock .fb strong{font-size:15px;margin-bottom:2px}
+ body.tight .dock .next{margin-top:8px}body.tight .dock .next .btn{min-height:48px}
+ body.tight .crowd{font-size:13px}
 }
 /* short phones (or tall browser bars): tighten the hub so it never scrolls */
 @media(max-width:700px) and (max-height:650px){
@@ -1454,6 +1466,8 @@ const FB={
   aa:{y:['Correct. Tell a Giants fan. Loudly.','Yes! Bragging rights unlocked.','Right. Somewhere in S.F., a foghorn weeps.','Correct. Go get it out of the ocean.'],n:['Wrong. A real Dodger fan knows this one.','Nope. Study up before you trash talk.','Missed it. The Giants fans are pretending not to care.','Wrong. That one should have been a layup.']},
   a:{y:['Correct. Still stings, doesn’t it?','Right. A Giants fan just high-fived a stranger.','Correct. Painful, but correct.','Yep. Write it down. Then burn it.'],n:['Wrong. Denial is a river in Chavez Ravine.','Nope. Even the sea lions knew that one.','Missed it. The garlic fries saw that.','Wrong. Selective memory, huh?']}
 };
+/* phone quiz fits one screen: only a question that would overflow gets the tighter spacing */
+function fitQuiz(){const c=document.body.classList;c.remove('tight');if(innerWidth<=700&&document.documentElement.scrollHeight>innerHeight+2)c.add('tight')}
 function quiz(){
   const L=curL(),N=S.quiz.length,q=S.quiz[S.i],ok=correctSet(q),right=score(),wrong=S.ans.length-right,st=S.streak||0;
   hdr.textContent=S.daily?(S.daily.practice?'Practice round':'Daily Dodger'):L.name;
@@ -1475,7 +1489,7 @@ function quiz(){
     <div class="bar"><i style="width:${(S.i+(S.locked?1:0))/N*100}%"></i></div>
     <div class="card ${S.enter?'enter':''} ${S.locked?(got?'hit':'miss'):''}"><div class="qhead"><span class="tag ${q.d}">${tagFor(q)}</span><span class="hint">${hint}</span></div>
     <p class="q">${esc(q.q)}</p><div class="opts ${q.t==='tf'?'tf':''} ${S.locked?'done':''}">${optHtml}</div></div>${fb}</div>`;
-  if(S.enter)settle();S.enter=false;S.bump='';
+  fitQuiz();if(S.enter)settle();S.enter=false;S.bump='';
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
   const lk=document.getElementById('lock');if(lk)lk.onclick=()=>{S.fxAt=center(lk);lock()};
   const nx=document.getElementById('nx');if(nx){nx.onclick=next;nx.focus({preventScroll:true})}
