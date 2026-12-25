@@ -900,6 +900,37 @@ const T=[
 ];
 
 /* ---------- LEAGUES ---------- */
+/* Easier Single-A exam (early players found it too hard). The climb asks only the AKEEP questions from R plus the RX ones below.
+   R itself stays whole, in order and with its difficulty tags, because the Daily Dodger draws from it. RX is climb-only: not in the Daily or the database. */
+const AKEEP=new Set('r1 r2 r3 r4 r5 r102 r132 r200 r201 r202 r203 r204 r205 r6 r9 r10 r13 r105 r206 r207 r208 r209 r211 r212 r213 r214 r215'.split(' '));
+const RX=[
+{id:'r300',d:'e',t:'mc',q:'Giants pitcher Juan Marichal and Dodgers catcher John Roseboro had an ugly brawl in 1965. How did things end up years later?',o:['They became friends','They became in-laws','They opened a taco stand','They had a rematch on pay-per-view'],c:0,w:'They made peace and became friends. Rivalry with a happy ending.'},
+{id:'r301',d:'e',t:'mc',q:'Closer Brian Wilson pitched for the Giants and later the Dodgers. What was he famous for?',o:['A giant black beard','A monocle','Pitching barefoot','A pet parrot'],c:0,w:'“Fear the Beard.” It moved to L.A. in 2013, so we fear it less now.'},
+{id:'r302',d:'e',t:'mc',q:'When Bobby Thomson’s 1951 homer broke Dodger hearts, where did the Dodgers call home?',o:['Brooklyn','Los Angeles','Philadelphia','Las Vegas'],c:0,w:'Brooklyn. The heartbreak made the trip west with the team in 1958.'},
+{id:'r303',d:'e',t:'mc',q:'What did the Giants’ radio announcer yell over and over after Bobby Thomson’s homer beat the Dodgers in 1951?',o:['“The Giants win the pennant!”','“Holy guacamole!”','“It’s time for Dodger baseball!”','“Somebody call Brooklyn!”'],c:0,w:'“The Giants win the pennant!” Russ Hodges made sure nobody missed it.'},
+{id:'r304',d:'e',t:'tf',q:'The Giants beat out the Dodgers to win the NL West in 2021.',c:0,w:'True, by a single game. The Dodgers won 106 and still finished second.'},
+{id:'r305',d:'e',t:'mc',q:'Which Giants slugger set the single-season home run record against the Dodgers in 2001?',o:['Barry Bonds','Buster Posey','Willie Mays','Babe Ruth'],c:0,w:'Barry Bonds. He finished the year with 73, and Dodger pitchers were very generous.'},
+{id:'r306',d:'e',t:'mc',q:'What do the Giants call a home run that one of their hitters sends into the water at their ballpark?',o:['A Splash Hit','A Belly Flop','A Fish Stick','A Wet One'],c:0,w:'A Splash Hit. They keep a count on the wall.'},
+{id:'r307',d:'e',t:'mc',q:'The Dodgers dreaded road trips to the Giants’ old home, Candlestick Park. What was it famous for?',o:['Cold, howling wind','Palm trees and sunshine','A retractable roof','Free parking'],c:0,w:'The wind. Bring a parka, even in July.'},
+{id:'r308',d:'e',t:'mc',q:'The Giants’ mascot is named Lou Seal. What kind of animal is Lou?',o:['A seal','A walrus','A sea otter','A very wet dog'],c:0,w:'A seal. Say the name out loud. Fog City gives away one free question.'},
+{id:'r309',d:'e',t:'mc',q:'Dodger fans never wear these colors in October by accident. What are the Giants’ team colors?',o:['Orange and black','Blue and white','Green and gold','Red and yellow'],c:0,w:'Orange and black. Fine for Halloween, and only for Halloween.'},
+{id:'r310',d:'e',t:'mc',q:'Before San Francisco, which city did the Giants play in while they tormented the Brooklyn Dodgers?',o:['New York','Boston','Chicago','Seattle'],c:0,w:'New York. They were neighbors who could not stand each other. Some things never change.'},
+{id:'r311',d:'e',t:'mc',q:'What was the nickname of long-haired Giants ace Tim Lincecum?',o:['The Freak','The Barber','The Professor','The Big Unit'],c:0,w:'The Freak, for a huge windup from a small frame.'},
+{id:'r312',d:'e',t:'mc',q:'Giants third baseman Pablo Sandoval got his nickname from which animated movie?',o:['Kung Fu Panda','Finding Nemo','Shrek','The Lion King'],c:0,w:'Kung Fu Panda. Giants fans wore panda hats, and nobody stopped them.'},
+{id:'r313',d:'e',t:'tf',q:'The Giants beat the Dodgers in the first Major League game ever played on the West Coast.',c:0,w:'True. April 15, 1958, in San Francisco, 8 to 0. Not a great welcome to California.'},
+{id:'r314',d:'e',t:'mc',q:'In 1962 the Giants’ grounds crew soaked the infield to slow down a speedy Dodger. Who was he?',o:['Maury Wills','Tommy Lasorda','Mike Piazza','Fernando Valenzuela'],c:0,w:'Maury Wills, who stole 104 bases that year anyway.'},
+{id:'r315',d:'e',t:'mc',q:'On the last day of the 1982 season, Joe Morgan homered for the Giants against the Dodgers. What did it do?',o:['Knocked the Dodgers out of the race','Landed in Tommy Lasorda’s pasta','Won the Dodgers the division','Broke the Hollywood Sign'],c:0,w:'It ended the Dodgers’ season. Giants fans still bring it up, and the pasta was unharmed.'},
+{id:'r316',d:'e',t:'mc',q:'Buster Posey spent his career bothering the Dodgers from which position?',o:['Catcher','Shortstop','Center field','Left field'],c:0,w:'Catcher. Crouching, calm and very annoying.'},
+{id:'r317',d:'e',t:'mc',q:'Which of these is the Giants’ home ballpark today?',o:['Oracle Park','Dodger Stadium','Wrigley Field','Fenway Park'],c:0,w:'Oracle Park. Lovely view. Wrong team.'},
+{id:'r318',d:'e',t:'mc',q:'Which smelly snack is the Giants’ ballpark famous for?',o:['Garlic fries','Blue cheese churros','Onion ice cream','Sardine nachos'],c:0,w:'Garlic fries. You can smell them from the bridge. Still not a Dodger Dog.'},
+{id:'r319',d:'e',t:'mc',q:'Which Tony Bennett song plays after the Giants win at home?',o:['“I Left My Heart in San Francisco”','“I Love L.A.”','“New York, New York”','“Take Me Out to the Ball Game”'],c:0,w:'“I Left My Heart in San Francisco.” Dodger fans know it as the walk-to-the-car song.'},
+{id:'r320',d:'e',t:'mc',q:'In 2021, Giants outfielder Mike Tauchman stopped a walk-off homer at Dodger Stadium. How?',o:['He reached over the wall and caught it','He asked the umpire nicely','He threw his glove at it','He closed the gate'],c:0,w:'He leaped and pulled it back over the wall. The Giants won in extra innings.'},
+{id:'r321',d:'e',t:'tf',q:'Giants fans wear Dodger blue to home games as a sign of respect.',c:1,w:'False. Very, very false.'},
+{id:'r322',d:'e',t:'mc',q:'The 1951 Giants reportedly had secret help catching the Dodgers. What did they use to steal catchers’ signs?',o:['A telescope','A psychic','A carrier pigeon','A drone'],c:0,w:'A telescope in the clubhouse at the Polo Grounds, according to reports decades later.'},
+{id:'r323',d:'e',t:'mc',q:'After the 1956 season, the Dodgers traded Jackie Robinson to the Giants. What did he do?',o:['He retired and never played for them','He won the MVP as a Giant','He became their manager','He switched to football'],c:0,w:'He retired and never wore the uniform. A Dodger to the end.'},
+{id:'r324',d:'m',t:'mc',q:'Which Giants legend is Barry Bonds’ godfather?',o:['Willie Mays','Willie McCovey','Juan Marichal','Tony Bennett'],c:0,w:'Willie Mays, who played alongside Barry’s dad, Bobby.'},
+{id:'r325',d:'m',t:'mc',q:'In September 2025, Giants catcher Patrick Bailey beat the Dodgers in the 10th inning with what?',o:['A walk-off grand slam','A walk-off walk','A bunt','A steal of home'],c:0,w:'A walk-off grand slam. The Dodgers got over it by winning the World Series that fall.'}
+];
 const D=[
 {id:'d1',d:'e',t:'mc',q:'In 2004, Steve Finley clinched the NL West against the Giants with what?',o:['A walk-off grand slam','A suicide squeeze','A steal of home','A bases-loaded walk'],c:0,w:'A walk-off grand slam in the 9th. Giants fans went home quietly.'},
 {id:'d2',d:'e',t:'tf',q:'The first time the Dodgers and Giants ever met in the postseason, in 2021, the Dodgers won.',c:0,w:'True. Dodgers in five. The 107-win Giants went home early.'},
@@ -971,7 +1002,7 @@ const LV={
   aa:{bank:D,mix:{e:1,m:2,h:2},need:4,name:'Double-A',team:'Rancho Revenge',code:'REV',city:'Rancho Revenge',scene:c=>sAA(c),
     intro:'Welcome to the Rancho Revenge, where every night feels like 1993. Every question is a Dodgers win over the Giants, so enjoy this one. Get 4 of 5 to move up to Triple-A.',
     cert:{c1:'#003a70',c2:'#e0a800',title:'DOUBLE-A CERTIFICATE OF BRAGGING RIGHTS',l1:'relived the Dodgers’ greatest wins over the Giants, scored {s} out of {n}, and is promoted to Triple-A',l2:'and is hereby licensed to remind any Giants fan about 1993, 2021 and the ocean.',l3:'P.S. Eight World Series titles since 1958. Read that number to a Giants fan. Slowly.',l4:'Not valid in San Francisco. Especially not in McCovey Cove.',seal:['BEAT','S.F.'],sign:'Clayton Kershaw',sig:{f:'Mrs Saint Delafield',sz:90,w:400,ink:'#8c2b20',rot:-.07,dy:-16,b:.9,fl:'rubric'},role:'DODGERS PITCHER',leg:['NEVER FORGET','BOBBY THOMSON, 1951','“The Giants win the pennant!” Still smug.']}},
-  a:{bank:R,mix:{e:1,m:2,h:2},need:4,name:'Single-A',team:'Fog City Sea Lions',code:'FOG',city:'Fog City',scene:c=>sFog(c),
+  a:{bank:R,keep:AKEEP,extra:RX,mix:{e:4,m:1},need:4,name:'Single-A',team:'Fog City Sea Lions',code:'FOG',city:'Fog City',scene:c=>sFog(c),
     intro:'Your first promotion lands you in Fog City, deep in Giants country. The locals quiz every new Dodger prospect on the times the Giants beat L.A. It builds character. Get 4 of 5 to escape to Double-A.',
     cert:{c1:'#1c1c1c',c2:'#FD5A1E',title:'SINGLE-A CERTIFICATE OF HUMBLE PIE',l1:'survived Giants Week with {s} out of {n} and is promoted to Double-A, where revenge is served',l2:'and hereby admits the Giants have lived rent-free in Dodger heads since 1951.',l3:'P.S. 2010, 2012, 2014. Three rings in five years. Look it up.',l4:'Valid only while wearing orange. Void in Chavez Ravine. Beat L.A.',seal:['BEAT','L.A.'],sign:'Max Muncy',sig:{f:'Homemade Apple',sz:44,w:360,ink:'#3d5f9a',rot:-.015,dy:-6,a:.8,fl:'dot'},role:'DODGERS INFIELDER',leg:['IN THE WORDS OF','MAX MUNCY, 2019','“Go get it out of the ocean.”']}},
   rk:{bank:T,mix:{e:3,m:2},need:4,name:'Rookie Ball',team:'Tumbleweed Junction Jackrabbits',code:'TWJ',city:'Tumbleweed Junction',scene:c=>sA(c),
@@ -1306,12 +1337,15 @@ const TOPICS={
   decoy:'g4 g16 g18 g105 g112',jarrin:'m128 m151 g115 g129',ohtani5050:'m7 g19',ohtani25:'g206 q222',ippei:'g205 q215',hersh88:'h3 m129 q211 q212',drysdale:'q211 d207',kershawnh:'q221 dd101',ws65:'q209 d12',ws59:'q208 h11',ws2017:'q205 g142',muncy18:'q225 q210',owners:'q229 q230 m10',mon81:'q213 q214',bums:'q206 m14',numbers:'q200 q201 q207 g202 g108',bochy:'r202 r207 r208 r209 r200',posey:'r132 r214',marichal:'r16 r220 r218',y1989:'r212 r213',mays:'r3 r203 r205',bondsc:'r204 t19',y2022:'d201 d202 dd105 dd130',organ:'g111 g122 g213',walkup:'g124 g125 g126',
   finley04:'d1 d15 dd106',nlds21:'d2 d5 d6 d7 d16 dd112 dd116 dd133 r105 r115 r116 d203 d204 d206',muncy19:'d3 d11',titles:'d4 dd104 dd111 dd134 r4',y1993:'d8 d13 dd107 dd118 dd125 dd126',koufax63:'dd100 dd108 dd109 dd119',nohit:'dd121 dd122 dd123 dd124',erskine56:'dd115 dd132',y2014:'dd102 dd110',y1959:'dd113 dd128 dd129',y1965:'d12 dd114 dd127',y1934:'dd117 dd131',
   t1951:'r1 r6 r7 r8 r13 r106 r107 r118 r119',y2021:'r102 r114 d5 d200',bonds:'r15 r100 r127 r128 r131',y1958:'r5 r9 r121 r122',y1962:'r10 r11 r108 r109 r123',y1982:'r14 r111 r126',y1954:'r103 r118 r120',y1971:'r110 r118 r124',tauch21:'r104 r130'};
-const TOPIC={};for(const t in TOPICS)TOPICS[t].split(' ').forEach(id=>(TOPIC[id]=TOPIC[id]||[]).push(t));
+/* extra same-moment groups for the Single-A exam only; kept apart so the Daily Dodger's picks never move */
+const ATOPICS={x1951:'r1 r6 r13 r215 r302 r303 r322',x1958:'r5 r9 r310 r313',x1962:'r10 r314',x2021:'r102 r105 r304 r320',xbonds:'r204 r305 r324',xpark:'r201 r306 r317 r318 r319',xmac:'r201 r206',xmays:'r3 r203 r205 r324',xposey:'r132 r214 r316',xrings:'r4 r132 r200 r202 r207 r208 r209'};
+const byId=m=>{const r={};for(const t in m)m[t].split(' ').forEach(id=>(r[id]=r[id]||[]).push(t));return r};
+const TOPIC=byId(TOPICS),ATOPIC=byId(ATOPICS);
 function build(lv){
-  const L=LV[lv];let seen=store.get('ds-seen',[]);const out={},used=new Set();
-  const tk=q=>TOPIC[q.id]||[],clash=q=>tk(q).some(t=>used.has(t));
+  const L=LV[lv],bank=L.keep?L.bank.filter(q=>L.keep.has(q.id)).concat(L.extra):L.bank;let seen=store.get('ds-seen',[]);const out={},used=new Set();
+  const tk=q=>(TOPIC[q.id]||[]).concat(lv==='a'&&ATOPIC[q.id]||[]),clash=q=>tk(q).some(t=>used.has(t));
   for(const d in L.mix){
-    const pool=L.bank.filter(q=>q.d===d),want=L.mix[d],got=[];
+    const pool=bank.filter(q=>q.d===d),want=L.mix[d],got=[];
     let fresh=pool.filter(q=>!seen.includes(q.id));
     if(fresh.length<want){seen=seen.filter(id=>!pool.some(q=>q.id===id));fresh=pool}
     const take=(list,strict)=>{for(const q of shuf(list)){if(got.length>=want)return;if(got.includes(q)||(strict&&clash(q)))continue;got.push(q);tk(q).forEach(t=>used.add(t))}};
@@ -1676,7 +1710,7 @@ async function sb(path,opt={}){if(!SB.url||!SB.key)return null;const c=new Abort
 const QBK='ds-qbank';
 /* For any id that is also in this file, the wording and answer here win over the database and over a saved copy, so a correction
    goes live with the page. The database still decides which questions are in play, their order, and any extra ones. */
-const BUILTIN={};[T,R,D,G,Q].forEach(b=>b.forEach(q=>BUILTIN[q.id]=q));
+const BUILTIN={};[T,R,RX,D,G,Q].forEach(b=>b.forEach(q=>BUILTIN[q.id]=q));
 /* brings questions in a saved round up to date, keeping the order the player saw */
 function freshen(list){return (list||[]).map(q=>{const b=q&&BUILTIN[q.id];if(!b||b.t!==q.t)return q;
   if(q.t==='tf')return {...q,q:b.q,c:b.c,w:b.w};if(!q.map||b.o.length!==q.map.length)return q;return {...q,q:b.q,o:q.map.map(i=>b.o[i]),c:b.c,w:b.w}})}
