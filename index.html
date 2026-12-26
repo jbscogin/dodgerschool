@@ -393,8 +393,8 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
  .daily{margin:2px 0 12px;padding:7px 10px 7px 8px;gap:10px;border-width:3px;border-left-width:12px;box-shadow:4px 4px 0 var(--ink)}
  .daily .dic{width:40px;height:40px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}.daily .dic svg{width:24px;height:24px}
  .daily b{font-size:17px}.daily small{font-size:14px;line-height:1.25;margin-top:2px}
- .daily .dgo{font-size:0;width:34px;height:34px;padding:0;display:grid;place-items:center;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
- .daily .dgo::after{content:"";width:9px;height:9px;border:solid #fff;border-width:3.5px 3.5px 0 0;transform:translateX(-2px) rotate(45deg)}
+ .daily .dgo{font-size:0;width:34px;height:34px;padding:0;position:relative;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+ .daily .dgo::after{content:"";position:absolute;top:50%;left:50%;width:9px;height:9px;border:solid #fff;border-width:3.5px 3.5px 0 0;transform:translate(-50%,-50%) translateX(-3px) rotate(45deg)}
  .dstreak{font-size:17px;margin:0 0 8px}
  .cardpv{float:none;margin:4px 0 12px;display:flex;justify-content:center}.cardpv canvas{width:min(250px,36vh);border-width:3px;box-shadow:4px 4px 0 var(--ink)}
  .forks{grid-template-columns:minmax(0,1fr);gap:16px}.forkpg .lede{margin-bottom:14px;font-size:16px}
